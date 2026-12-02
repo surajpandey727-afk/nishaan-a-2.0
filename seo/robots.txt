@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /insights/article-template/
+Disallow: /admin
+
+Sitemap: https://nishaan-a.com/sitemap.xml

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;family=Source+Code+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FEFEEC;color:#231F20;font-family:'ITC Avant Garde Gothic Pro','Century Gothic','Questrial','Poppins',sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:#231F20;color:#FEFEEC}
+:focus-visible{outline:2px solid #231F20;outline-offset:4px;border-radius:2px}
+a{color:#231F20;text-decoration:none}
+a:hover{color:#DB3D1D}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</helmet>
+
+<div style="position:relative">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" fill="#3E000C"></rect>
+<text x="256" y="300" text-anchor="middle" font-family="Century Gothic, Questrial, sans-serif" font-size="210" font-weight="700" fill="#F7EFEC">n</text>
+<rect x="154" y="352" width="204" height="4" fill="#F7EFEC" opacity="0.55"></rect>
+</svg>
+</template>
+
+<!-- FLOATING HEADER — hides on scroll down, returns on scroll up -->
+<header style="position:fixed;top:0;left:0;right:0;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,2.2vw,26px) clamp(20px,4vw,48px);transform:{{ hdrTransform }};opacity:{{ hdrOpacity }};transition:transform 0.55s cubic-bezier(.22,1,.36,1),opacity 0.4s ease;will-change:transform">
+<span></span>
+<button onClick="{{ toggleNav }}" aria-label="Open navigation" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;padding:0;transition:opacity 0.3s" style-hover="opacity:0.6">
+<svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect width="24" height="1" fill="{{ navIconColor }}"></rect><rect y="11" width="24" height="1" fill="{{ navIconColor }}"></rect></svg>
+</button>
+</header>
+
+<!-- SIDEBAR NAV -->
+
+<nav style="position:fixed;top:0;right:0;bottom:0;z-index:201;width:360px;max-width:86vw;background:#FEFEEC;border-left:1px solid rgba(35,31,32,0.16);transform:{{ navTransform }};transition:transform 0.5s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;align-items:flex-start;padding:clamp(84px,9vw,104px) clamp(28px,3.4vw,44px) clamp(28px,3.4vw,44px)">
+<button onClick="{{ closeNav }}" aria-label="Close navigation" style="position:absolute;top:clamp(16px,2.2vw,26px);right:clamp(20px,2.6vw,32px);width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer" style-hover="opacity:0.6">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#231F20" stroke-width="1" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"></line><line x1="16" y1="4" x2="4" y2="16"></line></svg>
+</button>
+<div style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.18em;margin-bottom:28px">MENU</div>
+<a href="#about" onClick="{{ navClick }}" style="width:100%;text-align:left;font-size:clamp(24px,2.4vw,32px);color:#231F20;font-weight:700;padding:18px 0;border-bottom:1px solid rgba(35,31,32,0.12);text-decoration:none;opacity:{{ navIO }};transform:{{ navIT }};transition:opacity 0.45s ease 0.08s,transform 0.45s cubic-bezier(.22,1,.36,1) 0.08s,color 0.2s" style-hover="color:#231F20">About</a>
+<a href="#work" onClick="{{ navClick }}" style="width:100%;text-align:left;font-size:clamp(24px,2.4vw,32px);color:#231F20;font-weight:700;padding:18px 0;border-bottom:1px solid rgba(35,31,32,0.12);text-decoration:none;opacity:{{ navIO }};transform:{{ navIT }};transition:opacity 0.45s ease 0.16s,transform 0.45s cubic-bezier(.22,1,.36,1) 0.16s,color 0.2s" style-hover="color:#231F20">Case Studies</a>
+<a href="#contact" onClick="{{ goContact }}" style="width:100%;text-align:left;font-size:clamp(24px,2.4vw,32px);color:#231F20;font-weight:700;padding:18px 0;text-decoration:none;opacity:{{ navIO }};transform:{{ navIT }};transition:opacity 0.45s ease 0.24s,transform 0.45s cubic-bezier(.22,1,.36,1) 0.24s,color 0.2s" style-hover="color:#231F20">Contact</a>
+<div style="margin-top:auto;text-align:left;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(35,31,32,0.4);letter-spacing:0.12em">Mumbai · London</div>
+</nav>
+
+<!-- FOOTER — fixed beneath, uncovered as content scrolls away -->
+<footer id="contact" style="position:fixed;left:0;right:0;bottom:0;min-height:66vh;max-height:100vh;z-index:0;background:#3E000C;overflow:hidden">
+<div style="min-height:66vh;display:flex;flex-direction:column;padding:clamp(30px,3.4vw,48px) clamp(24px,6vw,80px) clamp(22px,2.4vw,32px)">
+
+<div style="max-width:1180px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,72px);align-items:flex-start;flex-shrink:0">
+
+<div style="flex:1 1 400px;min-width:0;max-width:580px;display:flex;flex-direction:column">
+<h2 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;color:#F7EFEC;letter-spacing:-0.015em">Make an enquiry</h2>
+<form onSubmit="{{ onEnquire }}" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px)">
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="enq-email" style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.65);letter-spacing:0.18em;text-transform:uppercase">*Email</label>
+<input id="enq-email" type="email" name="email" autoComplete="email" placeholder="you@company.com" value="{{ enqValue }}" onChange="{{ onEnqChange }}" style="width:100%;background:none;border:none;border-bottom:1px solid rgba(247,239,236,0.4);border-radius:0;padding:10px 2px;font-family:inherit;font-size:17px;line-height:1.5;color:#F7EFEC;outline:none;transition:border-color 0.25s ease" style-focus="border-bottom-color:#F7EFEC">
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="enq-msg" style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.65);letter-spacing:0.18em;text-transform:uppercase">*Message</label>
+<textarea id="enq-msg" name="message" rows="3" placeholder="What are you trying to work out?" value="{{ msgValue }}" onChange="{{ onMsgChange }}" style="width:100%;background:none;border:none;border-bottom:1px solid rgba(247,239,236,0.4);border-radius:0;padding:10px 2px;font-family:inherit;font-size:17px;line-height:1.5;color:#F7EFEC;outline:none;transition:border-color 0.25s ease;resize:vertical;min-height:72px;max-height:180px;box-sizing:border-box" style-focus="border-bottom-color:#F7EFEC"></textarea>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<span aria-live="polite" style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.08em;color:{{ enqNoteColor }}">{{ enqNote }}</span>
+<button type="submit" style="flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 clamp(28px,2.6vw,36px);border:1px solid rgba(247,239,236,0.5);border-radius:999px;background:none;font-family:inherit;font-size:16px;font-weight:500;color:#F7EFEC;cursor:pointer;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#F7EFEC;color:#3E000C;border-color:#F7EFEC">Submit</button>
+</div>
+</form>
+</div>
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:clamp(20px,2.4vw,30px);padding-top:clamp(6px,1vw,12px)">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.45);letter-spacing:0.2em;text-transform:uppercase">Contact</span>
+<a href="mailto:team@nishaan-a.com" style="font-size:18px;font-weight:500;color:#F7EFEC;text-decoration:none;align-self:flex-start;padding-bottom:3px;background-image:linear-gradient(#F7EFEC,#F7EFEC);background-size:0% 1px;background-position:left bottom;background-repeat:no-repeat;transition:background-size 0.4s ease" style-hover="background-size:100% 1px">team@nishaan-a.com</a>
+</div>
+
+</div>
+
+</div>
+
+<div style="max-width:1180px;width:100%;margin:clamp(32px,3.6vw,52px) auto 0;flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,28px)">
+<img src="public/brand/logo_ivory_crop.png" alt="Nishaan-a" style="height:clamp(22px,2.2vw,30px);width:auto;display:block;flex-shrink:0">
+<a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" aria-label="Nishaan-a on LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;text-decoration:none;opacity:0.9;transition:opacity 0.25s ease" style-hover="opacity:1">
+<span style="display:block;width:30px;height:30px;border-radius:9px;overflow:hidden;line-height:0"><iframe src="public/vendor/brand-orb-linkedin.html" title="" aria-hidden="true" tabIndex="-1" sandbox="allow-scripts" loading="lazy" style="width:56px;height:56px;border:0;display:block;background:#050608;transform:scale(0.5357);transform-origin:0 0;pointer-events:none;filter:brightness(2) saturate(1.15)"></iframe></span>
+</a>
+<a href="#privacy" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.5);letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:color 0.25s" style-hover="color:#F7EFEC">Privacy</a>
+<a href="#terms" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.5);letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:color 0.25s" style-hover="color:#F7EFEC">Terms</a>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.4);letter-spacing:0.08em">© 2026 Nishaan-a. All rights reserved.</span>
+</div>
+
+</div>
+</footer>
+
+<!-- SCROLLING CONTENT — travels over the footer -->
+<div style="position:relative;z-index:1;background:#FEFEEC">
+
+<!-- LANDING: particle typeface over oxblood -->
+<section id="landing" style="position:relative;height:100vh;height:100dvh;background:#3E000C;display:flex;align-items:center;justify-content:center;overflow:hidden">
+<canvas id="particle-canvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:{{ canvasOpacity }}"></canvas>
+<div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:{{ strapGap }};pointer-events:none">
+<img id="hero-mark" src="public/brand/logo_ivory_crop.png" alt="Nishaan-a" draggable="false" style="max-height:{{ markHeight }};max-width:72vw;height:auto;width:auto;display:block;user-select:none;-webkit-user-select:none;opacity:{{ logoOpacity }}">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:{{ strapSize }};font-weight:400;color:#F7EFEC;letter-spacing:{{ strapTracking }};text-transform:uppercase;line-height:1.3;text-align:center">Before the Brief</span>
+</div>
+<div onClick="{{ closeNav }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.55); opacity: {{ navOverlayOpacity }}; pointer-events: {{ navPE }}; transition: opacity 0.35s ease; left: 22px; top: 64px"></div></section>
+
+<!-- ABOUT -->
+<section id="about" style="position:relative;background:#FEFEEC;padding:clamp(56px,7vw,96px) clamp(24px,6vw,80px);border-top:1px solid rgba(35,31,32,0.14);overflow:hidden">
+<div style="max-width:1180px;margin:0 auto">
+<h2 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20;transform:{{ aboutHeadT }};opacity:{{ aboutHeadO }};transition:transform 0.9s cubic-bezier(.22,1,.36,1),opacity 0.9s ease">About <span style="color:#231F20">nishaan-a</span></h2>
+<p style="margin:0;font-size:clamp(19px,1.9vw,23px);line-height:1.55;color:#231F20;font-weight:400;text-align:justify;hyphens:auto;-webkit-hyphens:auto;transform:{{ aboutBodyT }};opacity:{{ aboutBodyO }};transition:transform 0.9s cubic-bezier(.22,1,.36,1) 0.1s,opacity 0.9s ease 0.1s">nishaan-a sits where management consulting and marketing consulting meet: close enough to a business to understand its mechanics, close enough to its market to know what actually works in it. We test what a business claims, and what its people can actually move on, before it's acted on, backed by dedicated data and analytics expertise. Based between Mumbai and London.</p>
+</div>
+</section>
+
+<!-- WORK — narrative accordion -->
+<section id="work" style="position:relative;background:#FEFEEC;padding:clamp(56px,7vw,96px) clamp(24px,6vw,80px) clamp(64px,8vw,110px);border-top:1px solid rgba(35,31,32,0.14);overflow:hidden">
+<div style="max-width:1180px;margin:0 auto">
+<h2 style="margin:0 0 clamp(20px,2.2vw,30px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20;transform:{{ workHeadT }};opacity:{{ workHeadO }};transition:transform 0.9s cubic-bezier(.22,1,.36,1),opacity 0.9s ease">Case Studies</h2>
+
+<div style="border-top:1px solid rgba(35,31,32,0.14)">
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,14px);padding:clamp(30px,3.4vw,46px) 0 clamp(22px,2.4vw,32px)">
+<h3 style="margin:0;font-size:clamp(27px,3.5vw,46px);font-weight:700;line-height:1.06;letter-spacing:-0.022em;color:#231F20;text-wrap:balance">Chuk</h3>
+<div style="display:flex;flex-direction:column;gap:5px">
+<p style="margin:0;font-size:clamp(15px,1.35vw,17px);font-weight:700;line-height:1.4;color:#231F20;letter-spacing:-0.002em">Compostable Tableware<span aria-hidden="true" style="display:inline-block;padding:0 0.6em;color:rgba(35,31,32,0.3);font-weight:400"> / </span>B2C</p>
+<p style="margin:0;font-size:clamp(14px,1.2vw,16px);font-weight:400;line-height:1.4;color:rgba(35,31,32,0.5)">Brand Repositioning, Phase 1<span aria-hidden="true" style="display:inline-block;padding:0 0.6em;color:rgba(35,31,32,0.3);font-weight:400"> / </span>2024</p>
+</div>
+</div>
+<div>
+<div style="padding:0 0 clamp(30px,3.4vw,48px);display:flex;flex-direction:column;gap:clamp(26px,3vw,40px)">
+
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);opacity:{{ chukBodyO }};transform:{{ chukBodyT }};transition:opacity 0.85s ease 0.14s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.14s">
+<span style="font-size:22px;line-height:1.3;color:#231F20;letter-spacing:-0.005em;font-weight:700">Challenge</span>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">Chuk, the eco-friendly, compostable tableware brand from Pakka, one of Asia's largest manufacturers of food packaging, had a strong B2B business and stagnating revenue, with no clear direction to grow.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);opacity:{{ chukBodyO }};transform:{{ chukBodyT }};transition:opacity 0.85s ease 0.26s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.26s">
+<span style="font-size:22px;line-height:1.3;color:#231F20;letter-spacing:-0.005em;font-weight:700">Shift</span>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">The B2B space Chuk depended on had turned into a crowded, low-margin market. B2C was wide open, held only by lower-quality, unbranded players. We recommended the pivot, then ran research across 50 respondents and 2,500+ data points, in three cities, to find out who'd actually buy it, and why.</p>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">The answer was simple: Chuk's customers weren't buying tableware. They were buying a way to look evolved. Purchases were occasion-driven. Price rarely came up, and pricing low would have undercut the very thing they were paying for. So Chuk raised its prices, expanded into new retail, and let “the evolved choice” become how it shows up on shelf and on quick commerce.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);opacity:{{ chukBodyO }};transform:{{ chukBodyT }};transition:opacity 0.85s ease 0.38s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.38s">
+<span style="font-size:22px;line-height:1.3;color:#231F20;letter-spacing:-0.005em;font-weight:700">Outcome</span>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">B2C revenue grew 160% YoY, from ₹25 million to ₹65 million, as the repositioning took hold. Retail presence followed, expanding to 12 chains, and Chuk itself shifted internally, from a B2B supplier to a consumer brand in its own right.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:clamp(12px,1.3vw,16px);opacity:{{ chukBodyO }};transform:{{ chukBodyT }};transition:opacity 0.85s ease 0.5s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.5s">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:500;color:rgba(35,31,32,0.45);letter-spacing:0.2em;text-transform:uppercase">Scope</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Consumer Research</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Category POV</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Pricing Strategy</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Retail Positioning</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Brand Framework</span>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:rgba(35,31,32,0.14);border:1px solid rgba(35,31,32,0.14);opacity:{{ chukBodyO }};transform:{{ chukBodyT }};transition:opacity 0.85s ease 0.5s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.5s">
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">160%</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">YoY Growth</span>
+</div>
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">₹25M → ₹65M</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">B2C Revenue</span>
+</div>
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">12</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">Retail Chains</span>
+</div>
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">2,500+</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">Data Points</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="border-top:1px solid rgba(35,31,32,0.14);border-bottom:1px solid rgba(35,31,32,0.14)">
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,14px);padding:clamp(30px,3.4vw,46px) 0 clamp(22px,2.4vw,32px)">
+<h3 style="margin:0;font-size:clamp(27px,3.5vw,46px);font-weight:700;line-height:1.06;letter-spacing:-0.022em;color:#231F20;text-wrap:balance">Where Indian enterprise meets the world.</h3>
+<div style="display:flex;flex-direction:column;gap:5px">
+<p style="margin:0;font-size:clamp(15px,1.35vw,17px);font-weight:700;line-height:1.4;color:#231F20;letter-spacing:-0.002em">Cross-Border Professional Services<span aria-hidden="true" style="display:inline-block;padding:0 0.6em;color:rgba(35,31,32,0.3);font-weight:400"> / </span>B2B</p>
+<p style="margin:0;font-size:clamp(14px,1.2vw,16px);font-weight:400;line-height:1.4;color:rgba(35,31,32,0.5)">Brand Strategy, Phase 1<span aria-hidden="true" style="display:inline-block;padding:0 0.6em;color:rgba(35,31,32,0.3);font-weight:400"> / </span>2026</p>
+</div>
+</div>
+<div>
+<div style="padding:0 0 clamp(30px,3.4vw,48px);display:flex;flex-direction:column;gap:clamp(26px,3vw,40px)">
+
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);opacity:{{ vcBodyO }};transform:{{ vcBodyT }};transition:opacity 0.85s ease 0.14s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.14s">
+<span style="font-size:22px;line-height:1.3;color:#231F20;letter-spacing:-0.005em;font-weight:700">Challenge</span>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">Valuecent Consultancy, a 13-year-old cross-border firm and established Big Four subcontractor, was converting roughly one in ten deals. It described itself as an “accounting outsourcing platform,” giving buyers nothing to evaluate beyond price.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);opacity:{{ vcBodyO }};transform:{{ vcBodyT }};transition:opacity 0.85s ease 0.26s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.26s">
+<span style="font-size:22px;line-height:1.3;color:#231F20;letter-spacing:-0.005em;font-weight:700">Shift</span>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">Valuecent Consultancy wasn't losing on price. Choosing an unfamiliar name put a CFO's own judgment on the line, not just the engagement, and Valuecent's positioning gave them nothing else to weigh against that risk.</p>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">Two of eight offices were still completing registration, the kind of gap a CFO's own diligence would have found first. Every credible alternative in the market was either built for multinationals coming into India, or had advisory depth with no real presence where Indian businesses were actually going. Valuecent had occupied the space in between for thirteen years, with no name for it.</p>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">So we named that space as its own category and retired the “cheap execution” language. We also protected Valuecent from two claims that wouldn't have survived contact with a CFO: a Big Four challenger position, while still taking subcontracted work from Big Four itself, and a tech-led depth the business hadn't built yet.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);opacity:{{ vcBodyO }};transform:{{ vcBodyT }};transition:opacity 0.85s ease 0.38s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.38s">
+<span style="font-size:22px;line-height:1.3;color:#231F20;letter-spacing:-0.005em;font-weight:700">Outcome</span>
+<p style="margin:0;font-size:18px;line-height:1.62;color:rgba(35,31,32,0.86);text-align:justify;hyphens:auto;-webkit-hyphens:auto">Valuecent Consultancy locked a category no other Indian-origin firm had claimed, the only Indian firm built specifically to take Indian businesses global, and moved out of price-led competition for the first time. Phase 2, the visual identity work, is now underway with PROWESS.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:clamp(12px,1.3vw,16px);opacity:{{ vcBodyO }};transform:{{ vcBodyT }};transition:opacity 0.85s ease 0.5s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.5s">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:500;color:rgba(35,31,32,0.45);letter-spacing:0.2em;text-transform:uppercase">Scope</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Structural Diagnosis</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Competitive Intelligence</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Category POV</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Positioning Territories</span>
+<span style="display:inline-flex;align-items:center;padding:9px 17px;border:1px solid rgba(35,31,32,0.22);border-radius:999px;font-family:inherit;font-size:clamp(12px,1.05vw,13px);font-weight:700;line-height:1;letter-spacing:0.005em;color:rgba(35,31,32,0.78);white-space:nowrap;transition:border-color 0.3s ease,color 0.3s ease" style-hover="border-color:rgba(35,31,32,0.55);color:#231F20">Brand Framework</span>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:rgba(35,31,32,0.14);border:1px solid rgba(35,31,32,0.14);opacity:{{ vcBodyO }};transform:{{ vcBodyT }};transition:opacity 0.85s ease 0.5s,transform 0.85s cubic-bezier(.22,1,.36,1) 0.5s">
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">1 in 10</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">Conversion</span>
+</div>
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">13</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">Years</span>
+</div>
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">8</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">Offices</span>
+</div>
+<div style="background:#FEFEEC;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(22px,2.4vw,30px);color:#231F20;font-weight:300;line-height:1.15">New</span>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.45);letter-spacing:0.12em;text-transform:uppercase">Category Created</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+
+<!-- reserves the scroll distance that uncovers the footer -->
+<div id="footer-reveal" aria-hidden="true" style="position:relative;z-index:0;height:{{ footerSpacer }};pointer-events:none"></div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;strapGap&quot;: {
+    &quot;editor&quot;: &quot;range&quot;,
+    &quot;default&quot;: 92,
+    &quot;min&quot;: 8,
+    &quot;max&quot;: 220,
+    &quot;step&quot;: 4,
+    &quot;unit&quot;: &quot;px&quot;,
+    &quot;tsType&quot;: &quot;number&quot;,
+    &quot;section&quot;: &quot;Hero&quot;
+  },
+  &quot;markHeight&quot;: {
+    &quot;editor&quot;: &quot;range&quot;,
+    &quot;default&quot;: 58,
+    &quot;min&quot;: 30,
+    &quot;max&quot;: 72,
+    &quot;step&quot;: 1,
+    &quot;unit&quot;: &quot;vh&quot;,
+    &quot;tsType&quot;: &quot;number&quot;,
+    &quot;section&quot;: &quot;Hero&quot;
+  },
+  &quot;strapSize&quot;: {
+    &quot;editor&quot;: &quot;range&quot;,
+    &quot;default&quot;: 20,
+    &quot;min&quot;: 12,
+    &quot;max&quot;: 34,
+    &quot;step&quot;: 1,
+    &quot;unit&quot;: &quot;px&quot;,
+    &quot;tsType&quot;: &quot;number&quot;,
+    &quot;section&quot;: &quot;Hero&quot;
+  },
+  &quot;strapTracking&quot;: {
+    &quot;editor&quot;: &quot;range&quot;,
+    &quot;default&quot;: 0.26,
+    &quot;min&quot;: 0,
+    &quot;max&quot;: 0.5,
+    &quot;step&quot;: 0.02,
+    &quot;unit&quot;: &quot;em&quot;,
+    &quot;tsType&quot;: &quot;number&quot;,
+    &quot;section&quot;: &quot;Hero&quot;
+  }
+}">
+
+class Component extends DCLogic {
+  state = { navOpen:false, hdrHidden:false, marked:false, footerH:0,
+            enq:'', msg:'', enqNote:'', enqBad:false };
+  _sp = 0; _lastY = 0; _revealed = {};
+
+  componentDidMount() {
+    // justify + hyphens:auto only engages with a language declared on <html>
+    if (!document.documentElement.lang) document.documentElement.lang = 'en-GB';
+
+    // The footer sizes to its own content, so the spacer that reserves the
+    // reveal distance must track its measured height — not a guessed vh value.
+    const foot = document.getElementById('contact');
+    if (foot && window.ResizeObserver) {
+      this._fro = new ResizeObserver((es) => {
+        const px = Math.ceil(es[0].contentRect.height);
+        if (px && px !== this.state.footerH) this.setState({ footerH: px });
+      });
+      this._fro.observe(foot);
+    }
+
+    this._lastY = window.scrollY;
+    window.addEventListener('scroll', this._onScroll, { passive:true });
+
+    this._io = new IntersectionObserver((es) => {
+      let hit = false;
+      es.forEach(e => { if (e.isIntersecting && !this._revealed[e.target.id]) { this._revealed[e.target.id] = true; hit = true; } });
+      if (hit) this.forceUpdate();
+    }, { threshold:0.15 });
+    ['about','work'].forEach(id => { const el = document.getElementById(id); if (el) this._io.observe(el); });
+
+    this._initParticles();
+  }
+
+  _onScroll = () => {
+    const y = window.scrollY;
+    const dy = y - this._lastY;
+    if (Math.abs(dy) > 6) {
+      const hide = dy > 0 && y > 120;
+      if (hide !== this.state.hdrHidden) this.setState({ hdrHidden: hide });
+      this._lastY = y;
+    }
+    const el = document.getElementById('landing');
+    if (el) {
+      const r = el.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, -r.top / (r.height * 0.6)));
+      if (Math.abs(p - this._sp) > 0.01) { this._sp = p; this.forceUpdate(); }
+    }
+  };
+
+  _initParticles() {
+    const c = document.getElementById('particle-canvas');
+    if (!c || this._pStarted) return;
+    this._pStarted = true;
+    const ctx = c.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const img = new Image();
+    let parts = [], W = 0, H = 0, t0 = 0, step = 1, box = null;
+    let mask = null, mctx = null, comp = null, cctx = null;
+    let grain = 1.1, shard = 0.8;
+
+    const build = () => {
+      const r = c.getBoundingClientRect();
+      W = r.width; H = r.height;
+      // The canvas can be measured before it has a layout box (image served
+      // from cache beats first layout). Bail rather than sizing a 0x0 buffer.
+      if (!img.naturalWidth || W < 2 || H < 2) return false;
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Source is cropped to its ink, so aspect here is the mark's own aspect.
+      // Fit it to whichever of width/height binds first — the mark dominates the landing.
+      const ar = img.naturalWidth / img.naturalHeight;
+      // Measure the real <img>: it carries the tweakable height and the column
+      // gap, so shards land exactly where the static mark will sit.
+      const el = document.getElementById('hero-mark');
+      const er = el ? el.getBoundingClientRect() : null;
+      const dh = Math.round(er && er.height > 2 ? er.height : Math.min(H * 0.66, W * 0.72 / ar));
+      const dw = Math.round(dh * ar);
+      const off = document.createElement('canvas');
+      off.width = dw; off.height = dh;
+      const octx = off.getContext('2d', { willReadFrequently:true });
+      octx.drawImage(img, 0, 0, dw, dh);
+      const data = octx.getImageData(0, 0, dw, dh).data;
+      const ox = er ? (er.left - r.left) + (er.width - dw) / 2 : (W - dw) / 2;
+      const oy = er ? (er.top - r.top) : (H - dh) / 2;
+      box = { ox, oy, dw, dh };
+
+      // Two buffers: a coverage mask, and the REAL logo clipped by it. Nothing
+      // is ever drawn as a "dot" — every visible pixel is logo bitmap, so the
+      // mark assembles out of its own ink instead of morphing at the end.
+      mask = document.createElement('canvas');
+      mask.width = W * dpr; mask.height = H * dpr;
+      mctx = mask.getContext('2d');
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      comp = document.createElement('canvas');
+      comp.width = W * dpr; comp.height = H * dpr;
+      cctx = comp.getContext('2d');
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Density scales with the area actually being drawn, so the grain stays
+      // fine on large displays without starving weaker GPUs.
+      const BUDGET = Math.round(Math.min(30000, Math.max(9000, (W * H) / 42)));
+      const countAt = (st) => {
+        let n = 0;
+        for (let y = 0; y < dh; y += st) for (let x = 0; x < dw; x += st)
+          if (data[(y * dw + x) * 4 + 3] > 130) n++;
+        return n;
+      };
+      step = 1;
+      while (step < 6 && countAt(step) > BUDGET) step++;
+
+      // ENTROPY: every shard starts somewhere random in the viewport — well
+      // outside the mark's outline — and arrives from its own direction. The
+      // scatter is padded beyond the edges so shards also fly in from offscreen.
+      const padX = W * 0.3, padY = H * 0.3;
+      parts = [];
+      for (let y = 0; y < dh; y += step) {
+        for (let x = 0; x < dw; x += step) {
+          if (data[(y * dw + x) * 4 + 3] > 130) {
+            const ang = Math.random() * 6.283, spd = 0.4 + Math.random() * 1.8;
+            parts.push({
+              tx: ox + x, ty: oy + y,
+              x: -padX + Math.random() * (W + padX * 2),
+              y: -padY + Math.random() * (H + padY * 2),
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              ph: Math.random() * 6.283,
+              lag: Math.random() * 0.55,
+            });
+          }
+        }
+      }
+      grain = step * 1.15;
+      shard = Math.max(0.6, step * 0.5);
+      t0 = performance.now();
+      return true;
+    };
+
+    const draw = (now) => {
+      const el = (now - t0) / 1000;
+
+      mctx.clearRect(0, 0, W, H);
+      mctx.fillStyle = '#fff';
+      ctx.clearRect(0, 0, W, H);
+
+      // In-flight shards are painted straight onto the canvas so the entropy is
+      // visible everywhere; arrived shards are painted into the MASK instead and
+      // come back as real logo bitmap. Nothing morphs — a shard simply stops
+      // being a shard the moment it lands in the mark.
+      let flying = 0, worst = 0, sumEase = 0;
+      ctx.fillStyle = 'rgba(247,239,236,0.9)';
+      ctx.beginPath();
+
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        // Per-shard delayed start, so the field converges as a swarm rather
+        // than a single synchronised sweep.
+        const t = Math.max(0, Math.min(1, (el - 0.35 - p.lag) / 2.5));
+        const ez = t * t * (3 - 2 * t);
+        sumEase += ez;
+        const k = ez >= 1 ? 0.2 : 0.004 + ez * ez * 0.075;
+        const damp = ez >= 1 ? 0.66 : 0.94 - ez * 0.06;
+        const wob = (1 - ez) * 18;
+        let gx = p.tx, gy = p.ty;
+        if (wob > 0.01) {
+          gx += Math.sin(now * 0.0007 + p.ph) * wob;
+          gy += Math.cos(now * 0.0007 + p.ph * 1.6) * wob;
+        }
+        const ex = gx - p.x, ey = gy - p.y;
+        p.vx = (p.vx + ex * k) * damp;
+        p.vy = (p.vy + ey * k) * damp;
+        p.x += p.vx; p.y += p.vy;
+
+        const d2 = (p.tx - p.x) * (p.tx - p.x) + (p.ty - p.y) * (p.ty - p.y);
+        if (d2 > worst) worst = d2;
+        if (d2 < 4) {
+          // Home: contributes coverage, so the mark fills with its own ink.
+          mctx.fillRect(p.x - grain, p.y - grain, grain * 2, grain * 2);
+        } else {
+          flying++;
+          ctx.rect(p.x - shard, p.y - shard, shard * 2, shard * 2);
+        }
+      }
+      ctx.fill();
+
+      // Real logo, clipped to the coverage the landed shards have built up.
+      cctx.clearRect(0, 0, W, H);
+      cctx.drawImage(img, box.ox, box.oy, box.dw, box.dh);
+      cctx.globalCompositeOperation = 'destination-in';
+      cctx.drawImage(mask, 0, 0, W, H);
+      cctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(comp, 0, 0, W, H);
+
+      // 99%+ home and the last shard within ~1.4px: the canvas already equals
+      // the asset, so the swap to the static <img> is imperceptible.
+      const home = 1 - flying / parts.length;
+      if (!this._settled && ((home >= 0.999 && worst < 2) || el > 6.5)) {
+        this._settled = true;
+        this.setState({ marked: true });
+        this._doneT = setTimeout(stop, 80);
+      }
+      this._raf = this._live ? requestAnimationFrame(draw) : 0;
+    };
+
+    this._live = false;
+    const start = () => {
+      if (this._live || this._settled) return;
+      if (!parts.length) {
+        // Image is loaded but the canvas had no box yet — retry once layout lands.
+        if (img.naturalWidth && !this._retry) {
+          this._retry = requestAnimationFrame(() => { this._retry = 0; if (build()) start(); });
+        }
+        return;
+      }
+      this._live = true;
+      this._raf = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      this._live = false;
+      if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
+      if (this._settled) { parts = []; mask = comp = mctx = cctx = null; }
+    };
+    this._stopParticles = stop;
+
+    // Decode the visible <img> up front; the swap must never wait on a paint.
+    const shown = document.querySelector('#landing img');
+    if (shown && shown.decode) shown.decode().catch(() => {});
+    if (reduce) { this._settled = true; this.setState({ marked: true }); return; }
+    img.onload = () => { build(); start(); };
+    if (img.complete && img.naturalWidth) { build(); start(); }
+    img.src = 'public/brand/logo_ivory_crop.png';
+
+    // The hero only animates while it is on screen — otherwise it starves
+    // scrolling, the accordion and the booking modal for the whole page.
+    this._vis = new IntersectionObserver(([e]) => { e.isIntersecting ? start() : stop(); }, { threshold: 0 });
+    const landing = document.getElementById('landing');
+    if (landing) this._vis.observe(landing);
+    this._onHidden = () => { document.hidden ? stop() : (document.getElementById('landing')?.getBoundingClientRect().bottom > 0 && start()); };
+    document.addEventListener('visibilitychange', this._onHidden);
+
+    this._pResize = () => { if (build()) { this._live = false; start(); } };
+    this._rebuild = this._pResize;
+    window.addEventListener('resize', this._pResize);
+    // Fires when the canvas first acquires a non-zero box — the actual race.
+    if (window.ResizeObserver) {
+      this._ro = new ResizeObserver(() => { if (!parts.length || !this._live) this._pResize(); });
+      this._ro.observe(c);
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    this._io?.disconnect();
+    this._vis?.disconnect();
+    this._fro?.disconnect();
+    this._ro?.disconnect();
+    if (this._retry) cancelAnimationFrame(this._retry);
+    if (this._doneT) clearTimeout(this._doneT);
+    this._stopParticles?.();
+    if (this._onHidden) document.removeEventListener('visibilitychange', this._onHidden);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._pResize) window.removeEventListener('resize', this._pResize);
+  }
+
+  componentDidUpdate(prev) {
+    // Tweaking the gap or mark height moves the <img>; re-measure so the
+    // still-animating shards keep landing on it.
+    if (!this._settled && this._rebuild &&
+        (prev.props.strapGap !== this.props.strapGap ||
+         prev.props.markHeight !== this.props.markHeight)) {
+      requestAnimationFrame(() => this._rebuild());
+    }
+  }
+
+  _enquire = (e) => {
+    e.preventDefault();
+    const addr = (this.state.enq || '').trim();
+    const msg = (this.state.msg || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)) {
+      this.setState({ enqNote: 'Enter a valid email address.', enqBad: true });
+      return;
+    }
+    if (!msg) {
+      this.setState({ enqNote: 'Add a short message.', enqBad: true });
+      return;
+    }
+    window.location.href = 'mailto:team@nishaan-a.com'
+      + '?subject=' + encodeURIComponent('Enquiry from ' + addr)
+      + '&body=' + encodeURIComponent([msg, '', '— ' + addr].join('\n'));
+    this.setState({ enqNote: 'Thanks — sending to the team.', enqBad: false, enq: '', msg: '' });
+  };
+
+  renderVals() {
+    const s = this.state, r = this._revealed;
+    const px = (v, d) => (Number.isFinite(v) ? v : d) + 'px';
+    return {
+      footerSpacer: s.footerH ? s.footerH + 'px' : '66vh',
+      strapGap: px(this.props.strapGap, 92),
+      markHeight: (Number.isFinite(this.props.markHeight) ? this.props.markHeight : 58) + 'vh',
+      strapSize: px(this.props.strapSize, 20),
+      strapTracking: (Number.isFinite(this.props.strapTracking) ? this.props.strapTracking : 0.26) + 'em',
+      hdrTransform: s.hdrHidden ? 'translateY(-100%)' : 'translateY(0)',
+      hdrOpacity: s.hdrHidden ? '0' : '1',
+      enqValue: s.enq,
+      msgValue: s.msg,
+      onMsgChange: (e) => this.setState({ msg: e.target.value, enqNote: '', enqBad: false }),
+      enqNote: s.enqNote,
+      enqNoteColor: s.enqBad ? '#DB3D1D' : 'rgba(247,239,236,0.6)',
+      onEnqChange: (e) => this.setState({ enq: e.target.value, enqNote: '', enqBad: false }),
+      onEnquire: this._enquire,
+      canvasOpacity: s.marked ? '0' : '1',
+      logoOpacity: s.marked ? '1' : '0',
+      navIconColor: this._sp > 0.5 ? '#231F20' : '#FEFEEC',
+      navTransform: s.navOpen ? 'translateX(0)' : 'translateX(100%)',
+      navOverlayOpacity: s.navOpen ? '1' : '0',
+      navPE: s.navOpen ? 'auto' : 'none',
+      navIO: s.navOpen ? '1' : '0',
+      navIT: s.navOpen ? 'none' : 'translateY(22px)',
+      toggleNav: () => this.setState(x => ({ navOpen: !x.navOpen })),
+      closeNav: () => this.setState({ navOpen:false }),
+      navClick: () => this.setState({ navOpen:false }),
+      goContact: (e) => {
+        e.preventDefault();
+        this.setState({ navOpen:false });
+        // #contact is position:fixed, so there is nothing to scroll TO — the
+        // footer is revealed by reaching the end of the document instead.
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+      },
+      aboutHeadT: r.about ? 'none' : 'translateY(40px)',
+      aboutHeadO: r.about ? '1' : '0',
+      aboutBodyT: r.about ? 'none' : 'translateY(40px)',
+      aboutBodyO: r.about ? '1' : '0',
+      workHeadT: r.work ? 'none' : 'translateY(40px)',
+      workHeadO: r.work ? '1' : '0',
+
+      chukBodyO: r.work ? '1' : '0',
+      chukBodyT: r.work ? 'none' : 'translateY(26px)',
+      vcBodyO: r.work ? '1' : '0',
+      vcBodyT: r.work ? 'none' : 'translateY(26px)',
+    };
+  }
+}
+
+</script>
+</body>
+</html>

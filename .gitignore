@@ -1,0 +1,6 @@
+uploads/
+screenshots/
+.claude/
+.thumbnail
+Thumbs.db
+.DS_Store
