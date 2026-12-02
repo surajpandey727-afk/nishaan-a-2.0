@@ -444,22 +444,6 @@ a:hover{color:#3E000C}
 <section style="padding:clamp(28px,3.5vw,48px) 0 clamp(72px,9vw,120px)"><div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)"><h1 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);font-weight:700">Page not found</h1><p style="margin:0 0 clamp(20px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">That link has moved or never existed. These will get you back on track.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Home<span aria-hidden="true">→</span></a><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Our Clients in Action<span aria-hidden="true">→</span></a></div></div></section>
 </sc-if>
 
-<!-- CLOSING CTA — every route ends with one clear next step -->
-<section aria-labelledby="next-step-h" style="position:relative;border-top:1px solid #231F20;background:#FEFEEC">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(72px,9vw,136px) clamp(24px,6vw,80px) clamp(80px,10vw,148px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));align-items:end;gap:clamp(32px,5vw,72px)">
-<div>
-<span style="display:block;margin-bottom:clamp(14px,1.6vw,20px);font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#3E000C">Next step</span>
-<h2 id="next-step-h" data-rv="h" style="margin:0;font-size:clamp(36px,5.4vw,72px);line-height:1;font-weight:700;letter-spacing:-0.03em;color:#231F20;text-wrap:balance">Bring us the question <span style="color:#3E000C">before the brief.</span></h2>
-</div>
-<div data-rv="b" style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,2vw,24px);justify-self:start">
-<p style="margin:0;max-width:440px;font-size:clamp(16px,1.35vw,18px);line-height:1.6;color:rgba(35,31,32,0.72)">Tell us what you are trying to work out, and we will come back to you directly.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,2vw,24px)">
-<a href="#contact" onClick="{{ toContact }}" onMouseEnter="{{ ctaBand.enter }}" onMouseLeave="{{ ctaBand.leave }}" onFocus="{{ ctaBand.enter }}" onBlur="{{ ctaBand.leave }}" style="display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 30px;border:1px solid #3E000C;border-radius:999px;background:{{ ctaBandBg }};font-size:16px;font-weight:500;color:{{ ctaBandInk }};transition:background 0.35s ease,color 0.35s ease">Make an enquiry<span aria-hidden="true" style="display:inline-block;transform:{{ ctaBandNudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1)">→</span></a>
-<a href="mailto:team@nishaan-a.com" style="font-size:16px;font-weight:500;color:#231F20;padding-bottom:3px;background-image:linear-gradient(#3E000C,#3E000C);background-size:100% 1px;background-position:left bottom;background-repeat:no-repeat;transition:color 0.25s ease" style-hover="color:#3E000C">team@nishaan-a.com</a>
-</div>
-</div>
-</div>
-</section>
 
 </main>
 
@@ -493,7 +477,7 @@ const CASES = [
       {label:'Shift', text:'The B2B space was crowded, which resulted in lower margins for CHUK. So we set out to identify their actual buyer, across three cities, and what would justify a higher price. Willingness to pay rose sharply once functional and health-related quality criteria were met. That let the brand raise its prices instead of competing on cost, and shaped a distribution plan built around modern retail, market by market, with quick commerce as the interim channel while that presence grew.'},
       {label:'Outcome', text:'CHUK’s B2C revenue grew from roughly $284,000 to $714,000. PAKKA’s most recent public statements describe B2C as its fastest-growing channel, with continued growth expected ahead of B2B.'}],
     credit:'Fire & Waterr', services:['growth-strategy','customer-market-research'] },
-  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent.jpg', globe:true,
+  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent.jpg',
     alt:'A revolving globe with corridors arcing from India to offices in the UK, Netherlands, US and UAE',
     metrics:[{v:'New',l:'Category Created'},{v:'~98%',l:'Client Retention',count:true},{v:'Tech Infra',l:'Underway'}],
     scope:['Structural Diagnosis','Competitive Intelligence','Category POV','Positioning Territories','Brand Framework'],
@@ -896,7 +880,7 @@ class Component extends DCLogic {
     const navItems = navDefs.map((n, i) => ({ ...n, soon: !!n.soon, cur: n.cur ? 'page' : undefined, delay: (0.1 + i * 0.07).toFixed(2) + 's', row: this._row('nav-' + i, n.cur) }));
 
     const solid = s.hdrDark && (s.scrolled || !isHome);
-    const hc = this._hov('hdr-cta'), cb = this._hov('cta-band');
+    const hc = this._hov('hdr-cta');
     const onDark = !s.hdrDark;
     const cueOn = isHome && s.marked && !s.scrolled;
     return {
@@ -910,7 +894,6 @@ class Component extends DCLogic {
       menuLabelD: narrow ? 'none' : 'inline',
       cueO: cueOn ? '1' : '0', cuePE: cueOn ? 'auto' : 'none',
       toAbout: this._toAbout, toContact: this._toContact,
-      ctaBand: cb, ctaBandBg: cb.lit ? 'transparent' : '#3E000C', ctaBandInk: cb.lit ? '#3E000C' : '#FEFEEC', ctaBandNudge: cb.lit ? 'translateX(4px)' : 'none',
       enqEmailBad: s.enqBad === 'email' ? 'true' : 'false', enqMsgBad: s.enqBad === 'msg' ? 'true' : 'false',
       cats, cases, helpRows, cat, cs, crumbs, navItems,
       isHelp, isCat, isCases, isCase, isInsights, isMissing, inner: !isHome,

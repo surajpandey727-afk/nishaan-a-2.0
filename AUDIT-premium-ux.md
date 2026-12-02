@@ -16,14 +16,15 @@ pass, not a redesign.
 | 4 | Reveals used `filter: blur(8px)`, which HANDOFF.md says the client explicitly banned. The menu scrim also used a blur. | All blur removed. Reveals now use opacity and a 28px rise over 1s. |
 | 5 | Pills and metric cards used ox-tinted glow shadows. | Pills sit flat. Hover gives a neutral ink lift. |
 | 6 | Each illustration PNG was 2.5–3 MB, about 20 MB in total on first visit. | Re-encoded to `assets/illustrations/web/*.jpg`, about 0.8 MB in total. They are dithered on screen, so nothing visible is lost. The PNG originals are kept. |
-| 7 | There was no favicon or theme colour. | Added the ox monogram favicon and an ox-blood `theme-color`. |
+| 7 | The Valuecent card used a live WebGL globe while CHUK and P&O used the dithered illustration, so the set didn't match. | Valuecent now runs through the same DitherVeil effect. Its source (`web/case-valuecent.jpg`) was re-graded from the PNG with thicker lines and a softly lit sphere so the globe survives the dither. The live globe (`Visual Elements/valuecent-globe/`) is still in the repo. |
+| 8 | There was no favicon or theme colour. | Added the ox monogram favicon and an ox-blood `theme-color`. |
 
 ## Where visitors could drop off
 
 | # | Bottleneck | Fix |
 |---|---|---|
 | 1 | **No visible way to get in touch until the very bottom.** The only routes were the hamburger menu or scrolling past everything. | A persistent **Enquire →** pill sits in the header on every page and adapts to the hero and to ivory backgrounds. It glides to the footer form and puts the cursor in the email field. On phones it skips the auto-focus so the keyboard doesn't pop up uninvited. |
-| 2 | **Pages ended without a next step.** Case studies, service pages and Insights just stopped. | A closing **"Bring us the question before the brief."** band now ends every page, with a primary *Make an enquiry* button and the team email. |
+| 2 | **Pages ended without a next step.** | The persistent header *Enquire* and the footer form cover this. A separate closing CTA band was tried and then removed because it repeated the form directly beneath it. |
 | 3 | **The hero gave no cue to scroll.** It is a 200vh pinned section, so the page feels stuck at first. | Added a quiet *Scroll* label with a travelling hairline. It appears once the wordmark settles, fades on the first scroll, and is clickable (jumps to What We Do). |
 | 4 | **Insights was a dead end** (an H1 and a "Coming soon" tag). | It now offers onward routes to *Our Clients in Action* and *How We Can Help*. The 404 page has the same treatment. |
 | 5 | **Privacy and Terms were dead links.** `#privacy` and `#terms` bounced visitors to the top of the home page. | Hidden with the other placeholders until real pages exist. ⚠ **Needs real Privacy and Terms pages before launch.** |
