@@ -2,7 +2,17 @@ repo: surajpandey727-afk/nishaan-a-2.0
 branch: main
 
 ## Last sync
-date: 2026-12-02 (Claude Code premium/UX audit)
+date: 2026-12-09 (Claude Code refinement pass)
+
+### Refinement pass
+- Hero descriptor "brand and commercial growth consulting"; Scroll label gone, shorter cue line
+- Header: Enquire pill and MENU word removed; three-line Lucide icon in a circle. Menu: no monogram, Lucide close/arrows, Insights as a "Soon" state
+- Home: What We Do / Our Clients in Action labels and See our clients pill removed (separator kept)
+- P&O renamed Posh Gosh (old #/clients/po/ links redirect)
+- Illustrations: no hover zoom, no dither, no pen underline; thumbnails static; page art forms once then stays still; Valuecent ring draws once
+- New art: one CHUK plate, recentred Valuecent globe, curved Posh Gosh base, sharper offering art
+- Case pages: previous/next client block removed
+- React Bits Pro Globe not installed: no licence key and no React/Tailwind build in this repo (see AUDIT-premium-ux.md)
 
 ### Premium & UX audit
 - Placeholders hidden, header Enquire CTA, closing CTA band on every page, hero scroll cue
