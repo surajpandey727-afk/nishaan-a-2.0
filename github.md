@@ -31,6 +31,14 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-16 (help inline, Posh Gosh carousel, case copy)
+- How We Can Help: new copy, read on the home page; offering pages parked behind HELP_PAGES
+- Case pages: scope pills under the hero (new lists, ox-blood hover); "How we helped" and "All clients" removed
+- Section titles Challenge / Shift / Outcome (Posh Gosh: Challenge / Strategy / Impact); CHUK channel card and all Valuecent cards removed
+- Heroes aligned to the text column; CHUK and Posh Gosh images fitted to 16:7 without cropping
+- Posh Gosh carousel: brand-book slides 1, 28, 29
+- Header wordmark "nishaan-a" replaces the home icon; Mumbai, India removed site-wide
+
 ### Sync 2026-12-16 (case heroes, pills, end spacing)
 - Case pages: "How we helped" pills directly under the hero; every hero at Valuecent's 16:7 frame
 - CHUK: black wordmark and the supplied plate illustration inside and out; Posh Gosh thumbnail is the supplied pink glass
