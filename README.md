@@ -36,8 +36,10 @@ These are props in the `data-props` attribute on the `<script data-dc-script>` t
 
 ## Illustration motion
 
-Thumbnails (home, the clients list, "Clients in action" on offering pages) are always the finished, still image.
-Case-study and offering-page illustrations carry `data-form`: when the page opens they form once from an origin set per image (`fx`/`fy` in `CASES`/`CATS`), then stay still. Valuecent also draws its outer ring once. Reduced motion shows the finished image straight away.
+Thumbnails (home, the clients list, "Clients in action" on offering pages) never animate on their own. Cards marked `data-tilt="<max degrees>"` tilt in 3D under a mouse or pen with a soft glare; touch and reduced motion stay flat.
+Case-study and offering-page images carry `data-form`: when the page opens they form once from an origin set per image (`fx`/`fy` in `CASES`/`CATS`), then stay still. CHUK and Posh Gosh case heroes use the product photos in `assets/clients/` (`hero`, `heroAr` in `CASES`); their thumbnails keep the illustrations. Reduced motion shows the finished image straight away.
+
+The footer LinkedIn mark is `public/vendor/brand-orb-linkedin.html`, copied unchanged from nishaan-a.com. Privacy and Terms text lives in the `LEGAL` constant (copied from nishaan-a.com/privacy and /terms, 5 September 2026 versions).
 
 ## Before launch
 

@@ -2,7 +2,18 @@ repo: surajpandey727-afk/nishaan-a-2.0
 branch: main
 
 ## Last sync
-date: 2026-12-09 (Claude Code refinement pass)
+date: 2026-12-16 (Claude Code second refinement pass)
+
+### Second refinement pass
+- Hero scroll cue removed entirely
+- Case pages: "Client 0X / 03" counter removed; CHUK and Posh Gosh case heroes now use the supplied product photos (thumbnails unchanged); CHUK title is the CHUK logo
+- Valuecent outer circle removed everywhere
+- Cards (client thumbnails, offering images, metric cards) tilt in 3D under a mouse; flat on touch and reduced motion. Own implementation, not React Bits Pro (no licence key)
+- Footer: LinkedIn text link replaced by the particle LinkedIn mark from nishaan-a.com (public/vendor/brand-orb-linkedin.html, copied as is); Privacy and Terms linked to new #/privacy/ and #/terms/ pages carrying the live site's text verbatim
+- Section spacing cut by 75%; separator lines removed on every page except home
+- Monogram replaced by the supplied home icon (header + favicons)
+
+### Refinement pass (2026-12-09)
 
 ### Refinement pass
 - Hero descriptor "brand and commercial growth consulting"; Scroll label gone, shorter cue line

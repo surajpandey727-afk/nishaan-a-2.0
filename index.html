@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="public/brand/monogram_ox_sm.png">
+<link rel="icon" type="image/png" href="public/brand/home_ox_64.png">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,8 +11,8 @@
 <helmet>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3E000C">
-<link rel="icon" type="image/png" href="public/brand/monogram_ox_sm.png">
-<link rel="apple-touch-icon" href="public/brand/monogram_ox_sm.png">
+<link rel="icon" type="image/png" href="public/brand/home_ox_64.png">
+<link rel="apple-touch-icon" href="public/brand/home_ox_180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;family=Source+Code+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -25,18 +25,21 @@ body{margin:0;background:#FEFEEC;color:#231F20;font-family:'ITC Avant Garde Goth
 a{color:#231F20;text-decoration:none}
 a:hover{color:#3E000C}
 @keyframes nmarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes ncue{0%{transform:translateY(-100%)}70%,100%{transform:translateY(260%)}}
 .na-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Illustrations: the finished image is the resting state. On case-study and offering pages it forms once
-   (soft radial reveal from a per-image origin), then stays still. Thumbnails never animate. */
+   (soft radial reveal from a per-image origin), then stays still. Thumbnails do not animate on their own. */
 @property --r{syntax:'<percentage>';inherits:false;initial-value:160%}
 .na-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.na-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* Cards tilt in 3D under a mouse or pen, with a soft glare that follows the pointer. Touch and reduced motion: flat. */
+[data-tilt]{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
+[data-tilt].is-tilt{transition:transform .16s ease-out}
+[data-tilt]::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
+[data-tilt].is-tilt::after{opacity:1}
 [data-form-state="wait"] .na-art{opacity:0}
 [data-form-state="run"] .na-art{-webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r));mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r))}
 .na-vp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s ease,text-decoration-color .3s ease}
 a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:currentColor}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+@media(prefers-reduced-motion:reduce){[data-tilt]{transform:none!important}[data-tilt]::after{display:none}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 </style>
 </helmet>
 
@@ -51,7 +54,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- HEADER -->
 <header style="position:fixed;top:0;left:0;right:0;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(12px,1.6vw,18px) clamp(20px,4vw,48px);background:{{ hdrBg }};backdrop-filter:{{ hdrBlur }};-webkit-backdrop-filter:{{ hdrBlur }};border-bottom:1px solid {{ hdrRule }};transform:{{ hdrTransform }};transition:transform 0.55s cubic-bezier(.22,1,.36,1),background 0.4s ease,border-color 0.4s ease;pointer-events:none">
 <div style="display:flex;align-items:center;gap:clamp(14px,2vw,24px);opacity:{{ hdrLeftO }};transition:opacity 0.4s ease;pointer-events:{{ hdrLeftPE }}">
-<a href="#/" aria-label="nishaan-a, home" style="display:flex;align-items:center;min-height:48px"><img src="public/brand/monogram_ox_crop.png" alt="" style="height:30px;width:auto;display:block"></a>
+<a href="#/" aria-label="nishaan-a, home" style="display:flex;align-items:center;min-height:48px"><img src="public/brand/home_ox.png" alt="" width="31" height="30" style="height:30px;width:auto;display:block"></a>
 <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
 <a href="#/clients/" style="display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:10px;min-height:40px;padding:0 18px 0 14px;border:1px solid rgba(62,0,12,0.35);border-radius:999px;font-size:14px;font-weight:500;color:#3E000C;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>All clients</a>
 </sc-if>
@@ -105,20 +108,16 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="display:flex;flex-direction:column;gap:10px">
 <span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.2em;text-transform:uppercase">Contact</span>
 <a href="mailto:team@nishaan-a.com" style="align-self:flex-start;font-size:18px;font-weight:500;color:#F7EFEC;padding-bottom:3px;background-image:linear-gradient(#F7EFEC,#F7EFEC);background-size:0% 1px;background-position:left bottom;background-repeat:no-repeat;transition:background-size 0.4s ease" style-hover="background-size:100% 1px;color:#F7EFEC">team@nishaan-a.com</a>
-<a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:16px;font-weight:500;color:rgba(247,239,236,0.78);transition:color 0.25s ease" style-hover="color:#F7EFEC">LinkedIn<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:15px"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg><span class="na-sr">(opens in a new tab)</span></a>
 <span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.16em;text-transform:uppercase">Mumbai, India</span>
 </div>
 </div>
 </div>
 <div style="max-width:1180px;width:100%;margin:clamp(32px,3.6vw,52px) auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,28px)">
 <a href="#/" aria-label="nishaan-a, home" style="display:block"><img src="public/brand/logo_ivory_crop.png" alt="" style="height:clamp(44px,4.2vw,58px);width:auto;display:block"></a>
-<span style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,28px)">
-<sc-if value="{{ showPh }}" hint-placeholder-val="{{ false }}">
-<a href="#privacy" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.16em;text-transform:uppercase;transition:color 0.25s" style-hover="color:#F7EFEC">Privacy</a>
-<a href="#terms" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.16em;text-transform:uppercase;transition:color 0.25s" style-hover="color:#F7EFEC">Terms</a>
-</sc-if>
+<a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" aria-label="nishaan-a on LinkedIn (opens in a new tab)" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;opacity:0.9;transition:opacity 0.25s" style-hover="opacity:1"><span style="display:block;width:30px;height:30px;border-radius:9px;overflow:hidden;line-height:0"><iframe src="public/vendor/brand-orb-linkedin.html" title="" aria-hidden="true" tabindex="-1" sandbox="allow-scripts" loading="lazy" style="display:block;width:56px;height:56px;border:0;background:#050608;transform:scale(0.5357);transform-origin:0 0;pointer-events:none;filter:brightness(2) saturate(1.15)"></iframe></span></a>
+<a href="#/privacy/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.16em;text-transform:uppercase;transition:color 0.25s" style-hover="color:#F7EFEC">Privacy</a>
+<a href="#/terms/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.16em;text-transform:uppercase;transition:color 0.25s" style-hover="color:#F7EFEC">Terms</a>
 <span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.08em">© 2026 nishaan-a. All rights reserved.</span>
-</span>
 </div>
 </div>
 </footer>
@@ -137,9 +136,6 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <img id="hero-mark" src="public/brand/logo_ivory_crop.png" alt="nishaan-a" draggable="false" style="max-height:{{ markHeight }};max-width:72vw;width:auto;height:auto;display:block;user-select:none;opacity:{{ logoOpacity }}">
 <div id="hero-strap" aria-hidden="true" style="display:flex;justify-content:center;white-space:nowrap;font-weight:400;font-size:clamp(12px,calc(7px + 0.6vw),16px);line-height:1;letter-spacing:0.05em;color:rgba(247,239,236,0.88)"><span style="display:inline-block;white-space:pre">b</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">c</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">m</span><span style="display:inline-block;white-space:pre">m</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">c</span><span style="display:inline-block;white-space:pre">i</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">l</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">g</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">w</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">h</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">c</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">u</span><span style="display:inline-block;white-space:pre">l</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">i</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">g</span></div>
 </div>
-<a id="hero-cue" href="#about" onClick="{{ toAbout }}" aria-label="Scroll to the introduction" style="position:absolute;left:50%;bottom:clamp(20px,3.6vh,40px);z-index:2;transform:translateX(-50%);display:flex;justify-content:center;width:44px;padding:8px 0;opacity:{{ cueO }};pointer-events:{{ cuePE }};transition:opacity 1s ease 0.3s">
-<span aria-hidden="true" style="position:relative;display:block;width:1px;height:clamp(20px,3.2vh,30px);background:rgba(247,239,236,0.18);overflow:hidden"><span style="position:absolute;left:0;top:0;width:1px;height:38%;background:#F7EFEC;animation:ncue 2.4s cubic-bezier(.65,0,.35,1) infinite"></span></span>
-</a>
 </section>
 </div>
 </div>
@@ -147,7 +143,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div id="about-cover" style="position:relative;margin-top:-100dvh;z-index:2;background:#FEFEEC;overflow:clip">
 <div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
 
-<section id="about" style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(64px,8vw,112px) 0 clamp(48px,6vw,80px)">
+<section id="about" style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(64px,8vw,112px) 0 clamp(12px,1.5vw,20px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 class="na-sr">What We Do</h2>
 <p data-rv="b" style="margin:0;max-width:880px;font-size:clamp(17px,1.6vw,22px);line-height:1.55;text-wrap:pretty">nishaan-a is a brand and commercial strategy firm, backed by dedicated data and analytics expertise, based in Mumbai, India.</p>
@@ -155,15 +151,15 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- Our Clients in Action -->
-<section id="work" style="padding:clamp(8px,1.6vw,24px) 0 clamp(72px,9vw,120px)">
+<section id="work" style="padding:clamp(2px,0.4vw,6px) 0 clamp(18px,2.25vw,30px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 class="na-sr">Our Clients in Action</h2>
-<div aria-hidden="true" style="border-bottom:1px solid #231F20;margin-bottom:clamp(32px,4vw,52px)"></div>
+<div aria-hidden="true" style="border-bottom:1px solid #231F20;margin-bottom:clamp(20px,2.4vw,32px)"></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
-<div style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
-<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async"><sc-if value="{{ c.ring }}" hint-placeholder-val="{{ false }}"><svg class="na-ring" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><circle cx="800" cy="500" r="360" fill="none" stroke="#F7EFEC" stroke-opacity="0.62" stroke-width="1.25" vector-effect="non-scaling-stroke"></circle></svg></sc-if>
+<div data-tilt="7" style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
+<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
 <span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
 <span class="na-vp" style="font-size:16px">View project<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
@@ -174,7 +170,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- How We Can Help -->
-<section style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(64px,8vw,112px) 0 clamp(48px,6vw,80px)">
+<section style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(16px,2vw,28px) 0 clamp(12px,1.5vw,20px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 data-rv="h" style="margin:0 0 clamp(28px,3vw,44px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">How We Can Help</h2>
 <div style="border-top:1px solid rgba(35,31,32,0.14)">
@@ -235,21 +231,21 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- HOW WE CAN HELP -->
 <sc-if value="{{ isHelp }}" hint-placeholder-val="{{ false }}">
 <div data-screen-label="How We Can Help">
-<section style="padding:clamp(28px,3.5vw,48px) 0 clamp(40px,5vw,64px)">
+<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(10px,1.25vw,16px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">How We Can Help</h1>
 </div>
 </section>
-<section style="padding:0 0 clamp(72px,9vw,120px)">
-<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
+<section style="padding:0 0 clamp(18px,2.25vw,30px)">
+<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(21px,2.6vw,36px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
-<article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start;border-top:1px solid rgba(35,31,32,0.14);padding-top:clamp(28px,3.5vw,48px)">
-<a href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:#3E000C;overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
+<article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start">
+<a href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-tilt="5" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:#3E000C;overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span>
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1)"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
-<ul style="list-style:none;margin:0;padding:0;border-top:1px solid rgba(35,31,32,0.14)">
-<sc-for list="{{ k.services }}" as="s" hint-placeholder-count="5"><li style="padding:12px 0;border-bottom:1px solid rgba(35,31,32,0.14);font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.86)">{{ s }}</li></sc-for>
+<ul style="list-style:none;margin:0;padding:0">
+<sc-for list="{{ k.services }}" as="s" hint-placeholder-count="5"><li style="padding:8px 0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.86)">{{ s }}</li></sc-for>
 </ul>
 </div>
 </article>
@@ -262,19 +258,19 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- SERVICE CATEGORY -->
 <sc-if value="{{ isCat }}" hint-placeholder-val="{{ false }}">
 <article data-screen-label="Service category">
-<section style="padding:clamp(28px,3.5vw,48px) 0 clamp(40px,5vw,64px)">
+<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(10px,1.25vw,16px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <span style="display:block;margin-bottom:14px;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ cat.n }} — How We Can Help</span>
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 </div>
 </section>
 <div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:#3E000C;overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
-<section style="padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,64px)">
+<section style="padding:clamp(14px,1.75vw,24px) 0 clamp(10px,1.25vw,16px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 data-rv="h" style="margin:0 0 clamp(28px,3vw,44px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">What’s included</h2>
-<ol style="list-style:none;margin:0;padding:0;border-top:1px solid rgba(35,31,32,0.14)">
+<ol style="list-style:none;margin:0;padding:0">
 <sc-for list="{{ cat.svcBlocks }}" as="s" hint-placeholder-count="6">
-<li id="{{ s.id }}" data-rv="r" data-rv-i="{{ s.i0 }}" style="display:flex;align-items:baseline;gap:clamp(16px,2.4vw,32px);padding:clamp(20px,2.4vw,28px) 0;border-bottom:1px solid rgba(35,31,32,0.14)">
+<li id="{{ s.id }}" data-rv="r" data-rv-i="{{ s.i0 }}" style="display:flex;align-items:baseline;gap:clamp(16px,2.4vw,32px);padding:clamp(10px,1.2vw,14px) 0">
 <span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ s.i }}</span>
 <span style="font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ s.name }}</span>
 </li>
@@ -283,14 +279,14 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 <sc-if value="{{ cat.hasCases }}" hint-placeholder-val="{{ true }}">
-<section style="padding:clamp(40px,5vw,64px) 0">
+<section style="padding:clamp(10px,1.25vw,16px) 0">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<h2 data-rv="h" style="margin:0 0 clamp(28px,3vw,44px);padding-bottom:clamp(20px,2.4vw,28px);border-bottom:1px solid #231F20;font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">Clients in action</h2>
+<h2 data-rv="h" style="margin:0 0 clamp(20px,2.4vw,32px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">Clients in action</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cat.caseCards }}" as="c" hint-placeholder-count="2">
 <a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
-<div style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
-<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async"><sc-if value="{{ c.ring }}" hint-placeholder-val="{{ false }}"><svg class="na-ring" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><circle cx="800" cy="500" r="360" fill="none" stroke="#F7EFEC" stroke-opacity="0.62" stroke-width="1.25" vector-effect="non-scaling-stroke"></circle></svg></sc-if>
+<div data-tilt="7" style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
+<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
 <span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
 <span class="na-vp" style="font-size:16px">View project<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
@@ -300,7 +296,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 </sc-if>
-<section style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(40px,5vw,64px) 0 clamp(72px,9vw,120px)">
+<section style="padding:clamp(10px,1.25vw,16px) 0 clamp(18px,2.25vw,30px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <span style="font-size:clamp(13px,1.1vw,15px);font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Other ways we can help</span>
 <div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cat.others }}" as="o" hint-placeholder-count="3"><a href="{{ o.href }}" style="display:inline-flex;align-items:center;min-height:44px;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }};transition:background 0.3s ease,color 0.3s ease,box-shadow 0.3s ease,transform 0.3s cubic-bezier(.22,1,.36,1)" style-hover="background:#3E000C;color:#FEFEEC;box-shadow:0 8px 20px -10px rgba(35,31,32,0.35);transform:translateY(-2px)">{{ o.name }}</a></sc-for></div>
@@ -312,14 +308,14 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- CLIENTS LISTING -->
 <sc-if value="{{ isCases }}" hint-placeholder-val="{{ false }}">
 <div data-screen-label="Our Clients in Action">
-<section style="padding:clamp(28px,3.5vw,48px) 0 clamp(72px,9vw,120px)">
+<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(18px,2.25vw,30px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<h1 data-rv="h" style="margin:0 0 clamp(32px,4vw,52px);padding-bottom:clamp(20px,2.4vw,28px);border-bottom:1px solid #231F20;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
+<h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
-<div style="position:relative;aspect-ratio:16/8;min-height:280px;background:#3E000C;overflow:hidden">
-<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async"><sc-if value="{{ c.ring }}" hint-placeholder-val="{{ false }}"><svg class="na-ring" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><circle cx="800" cy="500" r="360" fill="none" stroke="#F7EFEC" stroke-opacity="0.62" stroke-width="1.25" vector-effect="non-scaling-stroke"></circle></svg></sc-if>
+<div data-tilt="3.5" style="position:relative;aspect-ratio:16/8;min-height:280px;background:#3E000C;overflow:hidden">
+<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <span style="font-size:clamp(32px,4.4vw,60px);font-weight:700;line-height:1;letter-spacing:-0.025em">{{ c.name }}</span>
@@ -336,43 +332,42 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- CASE STUDY -->
 <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
 <article data-screen-label="Case study">
-<section style="padding:clamp(28px,3.5vw,48px) 0 clamp(32px,4vw,52px)">
+<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(8px,1vw,13px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)">
-<span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">Client {{ cs.n }} / {{ cs.total }}</span>
-<h1 data-rv="h" style="margin:0;font-size:clamp(48px,8vw,112px);line-height:0.95;font-weight:700;letter-spacing:-0.035em">{{ cs.name }}</h1>
+<h1 data-rv="h" style="margin:0;font-size:clamp(48px,8vw,112px);line-height:0.95;font-weight:700;letter-spacing:-0.035em"><sc-if value="{{ cs.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.logo }}" alt="{{ cs.name }}" width="1200" height="239" style="display:block;height:clamp(40px,6.4vw,92px);width:auto;max-width:100%"></sc-if><sc-if value="{{ cs.noLogo }}" hint-placeholder-val="{{ true }}">{{ cs.name }}</sc-if></h1>
 <p data-rv="b" style="margin:0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.63)">{{ cs.sector }}<sc-for list="{{ cs.tags }}" as="t" hint-placeholder-count="1"><span style="display:inline-block;padding:2px 8px;margin-left:8px;border:1px solid currentColor;border-radius:3px;font-size:inherit;line-height:1.3;letter-spacing:0.04em">{{ t }}</span></sc-for></p>
-<div data-rv="b" style="display:flex;flex-direction:column;gap:12px;padding-top:clamp(18px,2vw,24px);border-top:1px solid rgba(35,31,32,0.14)">
+<div data-rv="b" style="display:flex;flex-direction:column;gap:12px;padding-top:clamp(4px,0.6vw,8px)">
 <h2 style="margin:0;font-size:clamp(13px,1.1vw,15px);font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Work delivered</h2>
 <div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.scope }}" as="sc" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }}">{{ sc }}</span></sc-for></div>
 </div>
 </div>
 </section>
-<div data-form="" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:260px;background:#3E000C;overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.img }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async"><sc-if value="{{ cs.ring }}" hint-placeholder-val="{{ false }}"><svg class="na-ring" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><circle data-ring="" cx="800" cy="500" r="360" fill="none" stroke="#F7EFEC" stroke-opacity="0.62" stroke-width="1.25" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" transform="rotate(-90 800 500)"></circle></svg></sc-if></div>
-<section style="padding:clamp(40px,5vw,64px) 0 clamp(56px,7vw,96px)">
+<div data-form="" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async"></div>
+<section style="padding:clamp(10px,1.25vw,16px) 0 clamp(14px,1.75vw,24px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:{{ m.bGap }}">
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
 <sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
-<div style="position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
+<div data-tilt="6" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
 <span aria-label="{{ x.v }}" style="position:relative;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ x.shown }}</span>
 <span style="position:relative;font-size:11px;color:rgba(35,31,32,0.7);letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap">{{ x.l }}</span>
 </div>
 </sc-for>
 </div>
 <sc-for list="{{ cs.sections }}" as="s" hint-placeholder-count="5">
-<section data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(12px,3vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(35,31,32,0.1)">
+<section data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(12px,3vw,48px)">
 <h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">{{ s.title }}</h2>
 <p style="margin:0;grid-column:span 2;min-width:0;font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:{{ s.color }};text-wrap:pretty">{{ s.text }}</p>
 </section>
 </sc-for>
 <sc-if value="{{ showPh }}" hint-placeholder-val="{{ false }}">
-<section data-rv="r" data-rv-i="0" aria-label="Client testimonial" style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(35,31,32,0.1)">
+<section data-rv="r" data-rv-i="0" aria-label="Client testimonial" style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px)">
 <h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Client testimonial</h2>
 <span style="display:{{ phDisplay }};align-self:flex-start;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Placeholder · not a client quote</span>
 <blockquote style="margin:0;font-size:clamp(20px,2.4vw,30px);line-height:1.3;font-weight:500;color:rgba(35,31,32,0.52)">“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.”</blockquote>
 <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(35,31,32,0.63)">Client name / Designation / {{ cs.client }}</span>
 </section>
 </sc-if>
-<section data-rv="r" data-rv-i="0" style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(35,31,32,0.1)">
+<section data-rv="r" data-rv-i="0" style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px)">
 <h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">How we helped</h2>
 <div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.services }}" as="o" hint-placeholder-count="2"><a href="{{ o.href }}" style="display:inline-flex;align-items:center;min-height:44px;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }};transition:background 0.3s ease,color 0.3s ease,box-shadow 0.3s ease,transform 0.3s cubic-bezier(.22,1,.36,1)" style-hover="background:#3E000C;color:#FEFEEC;box-shadow:0 8px 20px -10px rgba(35,31,32,0.35);transform:translateY(-2px)"><span style="display:inline-flex;align-items:center;gap:8px">{{ o.name }}<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:15px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-for></div>
 </section>
@@ -381,9 +376,26 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </article>
 </sc-if>
 
+<!-- PRIVACY / TERMS -->
+<sc-if value="{{ isLegal }}" hint-placeholder-val="{{ false }}">
+<article data-screen-label="Legal" style="padding:clamp(7px,0.9vw,12px) 0 clamp(24px,3vw,40px)">
+<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
+<div style="max-width:780px">
+<h1 style="margin:0 0 clamp(12px,1.4vw,18px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ legal.title }}</h1>
+<sc-for list="{{ legal.blocks }}" as="b" hint-placeholder-count="8">
+<sc-if value="{{ b.meta }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 clamp(18px,2vw,26px);font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.08em;color:rgba(35,31,32,0.68)">{{ b.text }}</p></sc-if>
+<sc-if value="{{ b.h2 }}" hint-placeholder-val="{{ false }}"><h2 style="margin:clamp(24px,2.8vw,36px) 0 10px;font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ b.text }}</h2></sc-if>
+<sc-if value="{{ b.h3 }}" hint-placeholder-val="{{ false }}"><h3 style="margin:clamp(16px,1.8vw,22px) 0 6px;font-size:clamp(16px,1.4vw,19px);font-weight:700;line-height:1.25">{{ b.text }}</h3></sc-if>
+<sc-if value="{{ b.p }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 14px;font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:{{ b.color }};text-wrap:pretty">{{ b.text }}</p></sc-if>
+</sc-for>
+</div>
+</div>
+</article>
+</sc-if>
+
 <!-- INSIGHTS — coming soon -->
 <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ false }}">
-<section data-screen-label="Insights &amp; Perspectives" style="padding:clamp(28px,3.5vw,48px) 0 clamp(96px,12vw,160px);min-height:60vh">
+<section data-screen-label="Insights &amp; Perspectives" style="padding:clamp(7px,0.9vw,12px) 0 clamp(24px,3vw,40px);min-height:60vh">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Insights &amp; Perspectives</h1>
 <span data-rv="b" style="align-self:flex-start;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3E000C;border:1px solid #3E000C;border-radius:999px;padding:8px 16px">Coming soon</span>
@@ -394,7 +406,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </sc-if>
 
 <sc-if value="{{ isMissing }}" hint-placeholder-val="{{ false }}">
-<section style="padding:clamp(28px,3.5vw,48px) 0 clamp(72px,9vw,120px)"><div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)"><h1 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);font-weight:700">Page not found</h1><p style="margin:0 0 clamp(20px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">That link has moved or never existed. These will get you back on track.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Home<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Our Clients in Action<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>
+<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(18px,2.25vw,30px)"><div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)"><h1 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);font-weight:700">Page not found</h1><p style="margin:0 0 clamp(20px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">That link has moved or never existed. These will get you back on track.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Home<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Our Clients in Action<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>
 </sc-if>
 
 
@@ -422,7 +434,8 @@ const CATS = [
 ];
 const CASES = [
   { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/illustrations/web/case-chuk.jpg', fx:'50%', fy:'48%',
-    alt:'A single compostable plate seen from above under soft light',
+    hero:'assets/clients/chuk-plate.webp', heroAr:'1568/1003', heroBg:'#83AE4E', logo:'assets/clients/chuk-logo.webp',
+    alt:'A CHUK three-compartment compostable tray, embossed with the CHUK logo and “100% compostable”, on a green background',
     metrics:[{v:'$284K → $714K',l:'B2C Revenue',count:true},{v:'Over 150%',l:'YoY Growth',count:true},{v:'B2B → B2B + B2C',l:'Channel'}],
     scope:['Consumer Research','Qual/Quant Analysis','Growth Strategy','Pricing Strategy'],
     blocks:[
@@ -430,8 +443,8 @@ const CASES = [
       {label:'Shift', text:'The B2B space was crowded, which resulted in lower margins for CHUK. So we set out to identify their actual buyer, across three cities, and what would justify a higher price. Willingness to pay rose sharply once functional and health-related quality criteria were met. That let the brand raise its prices instead of competing on cost, and shaped a distribution plan built around modern retail, market by market, with quick commerce as the interim channel while that presence grew.'},
       {label:'Outcome', text:'CHUK’s B2C revenue grew from roughly $284,000 to $714,000. PAKKA’s most recent public statements describe B2C as its fastest-growing channel, with continued growth expected ahead of B2B.'}],
     credit:'Fire & Waterr', services:['growth-strategy','customer-market-research'] },
-  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent.jpg', fx:'50%', fy:'50%', ring:true,
-    alt:'A globe with corridors arcing from India to offices in the UK, Netherlands, US and UAE, held within a single circle',
+  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent.jpg', fx:'50%', fy:'50%',
+    alt:'A globe with corridors arcing from India to offices in the UK, Netherlands, US and UAE',
     metrics:[{v:'New',l:'Category Created'},{v:'~98%',l:'Client Retention',count:true},{v:'Tech Infra',l:'Underway'}],
     scope:['Structural Diagnosis','Competitive Intelligence','Category POV','Positioning Territories','Brand Framework'],
     blocks:[
@@ -439,8 +452,9 @@ const CASES = [
       {label:'Shift', text:'An audit of the firm’s structural reality and its brand found what was actually costing it deals. Vendor-like language and borrowed claims were part of it, and so was risk transfer: a CFO backing an unfamiliar name had nothing but their own word behind it, and that exposure mattered more than any price gap. That drove the search across competitors: Valuecent alone combined Indian origin, end-to-end execution, and owned offices in the markets that matter most for outbound. That combination became the category. Claiming it meant turning down an invented heritage borrowed from a related entity, and a challenger position Valuecent couldn’t credibly take: it was already delivering work the market’s largest firms brought to it. Naming it gave a CFO something external to defend the decision with, and moved Valuecent out of price-led competition for the first time.'},
       {label:'Outcome', text:'Valuecent became the first firm to own that category, giving the business an institutional voice of its own. A longer trajectory, offered past the scope of the mandate, is now taking hold: advisory is becoming a standalone offering, with PROWESS carrying the positioning into visual identity and the website.'}],
     services:['brand-strategy','customer-market-research'] },
-  { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh.jpg', fx:'50%', fy:'82%',
-    alt:'A single pint glass under a warm pool of light',
+  { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh.jpg', fx:'50%', fy:'38%',
+    hero:'assets/clients/posh-gosh-beer.webp', heroAr:'1754/1240', heroBg:'#D89B44',
+    alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”',
     metrics:[{v:'UK',l:'Market'},{v:'0 → 1',l:'Brand Build',count:true}],
     scope:['Consumer Research','Cultural Strategy','GTM','Brand Naming','Brand Codes','Brand Framework','Tone of Voice'],
     blocks:[
@@ -449,6 +463,7 @@ const CASES = [
       {label:'Impact', text:'Posh Gosh built its position around a glass apart. A founder as warm and quick-witted as the brand needed her to be gave it a voice that held up everywhere the brand appeared. From there, our friends at PROWESS carried it into expression and product design.'}],
     services:['brand-strategy','customer-market-research','growth-strategy'] },
 ];
+const LEGAL = {"privacy": {"title": "Privacy Policy", "blocks": [["p", "Last updated 5 September 2026."], ["p", "nishaan-a (\"we\", \"us\") operates as a remote consultancy based in Mumbai, India — we have no fixed registered office, so this policy explains what we collect through this website directly, in plain terms, rather than pointing to an address. If anything here is unclear, email us at team@nishaan-a.com and we'll answer directly."], ["h2", "What we collect"], ["p", "There are two places this site collects information: the enquiry form, and basic, anonymous visit analytics that run on every page."], ["h3", "The enquiry form"], ["p", "When you submit \"Make an enquiry\", we store the email address and message you type, plus some automatic technical context alongside it: the date and time, which marketing link brought you here if any (UTM source/medium), your device type, browser, operating system, and an approximate country. We use this to reply to you and to understand, in aggregate, where enquiries are coming from — never to build a profile of you individually beyond responding to what you sent us."], ["h3", "Visit analytics"], ["p", "Every page load records a basic analytics entry: the page path, the referring page if any, UTM parameters, device type, browser, operating system, approximate country, and a temporary session identifier. That identifier lives in your browser's sessionStorage, not a cookie — it is generated fresh for each browser session and disappears when you close the tab. We don't use it, or anything else on this site, to track you across visits or across other websites."], ["h3", "Approximate country: how it's worked out"], ["p", "To estimate your country without asking you to type it in, we send your IP address to a third-party lookup service (ipapi.co) and store only the country name it returns — we never see or store the IP address itself. This is approximate: VPNs, corporate networks and privacy tools can all make it wrong, and we treat it that way, not as a precise location."], ["h2", "What we don't do"], ["p", "We don't use advertising cookies, third-party trackers, or cross-site pixels anywhere on this site. We don't sell or rent any data to anyone. We don't combine your enquiry with data bought from third parties to build a profile."], ["h2", "Who else sees it"], ["p", "The data above is stored with Supabase, our database provider, hosted in the EU (France). Supabase processes it on our behalf under its own data-processing terms and does not use it for its own purposes. The IP geolocation lookup above (ipapi.co) is the only other third party involved, and only ever receives an IP address, nothing else you typed."], ["h2", "Why we're allowed to process this"], ["p", "Enquiry-form data is processed because you asked us to, by submitting it — that's our legal basis under both UK GDPR and India's Digital Personal Data Protection Act, 2023. Visit analytics runs on our legitimate interest in understanding, at an aggregate level, how people find and use this site — kept deliberately minimal and short-lived (a per-session identifier, not a persistent one) so that interest stays proportionate."], ["h2", "How long we keep it"], ["p", "Enquiry submissions are kept for as long as reasonably needed to respond and for our own business records, and deleted on request at any time. Analytics entries are kept for up to 24 months, then removed."], ["h2", "Your rights"], ["p", "Under UK GDPR and India's DPDP Act, you can ask us to show you what we hold about you, correct it, delete it, or explain how it's used — and if you're not satisfied with our answer, you have the right to complain to your local data protection authority (the ICO in the UK, or the Data Protection Board of India). To exercise any of this, email team@nishaan-a.com— we'll act on it directly since we're a small, remote team, not a large organisation with a separate privacy office."], ["h2", "Children"], ["p", "This site is aimed at businesses and professionals, not children, and we don't knowingly collect information from anyone under 18."], ["h2", "International transfers"], ["p", "Because we operate between India and the UK and our infrastructure sits in the EU, your information may be processed in a country other than the one you're browsing from. We choose providers (like Supabase's EU region) that apply strong data-protection standards, but this paragraph is a plain-language summary, not a substitute for formal legal advice about international transfer mechanisms."], ["h2", "Changes to this policy"], ["p", "If what we collect or why changes materially, we'll update this page and change the date at the top. Continuing to use the site after that means you've seen the update."], ["p", "This policy is written to be genuinely accurate about what this website does, in plain language — it is not a substitute for advice from a qualified lawyer in your jurisdiction, and we'd recommend a legal review before relying on it for anything high-stakes."]]}, "terms": {"title": "Terms", "blocks": [["p", "Last updated 5 September 2026."], ["p", "These terms cover use of this website (nishaan-a.com). We're a small, remote consultancy based in Mumbai, India, with no fixed office, so these are written plainly rather than as a long legal document — if anything here needs clarifying, email team@nishaan-a.com."], ["h2", "Using this site"], ["p", "You're welcome to browse, read, and share this site. Please don't attempt to disrupt it, scrape it at scale, probe it for vulnerabilities without permission, or use it in any way that breaks applicable law in India, the UK, or wherever you're accessing it from."], ["h2", "Content and brand"], ["p", "The nishaan-a name, wordmark, and the case-study write-ups on this site are ours (or used with permission from the clients they describe) and are protected by copyright and trade mark law. You're welcome to quote or link to this site with attribution; you may not reproduce it wholesale, present it as your own work, or use our brand assets without asking first."], ["h2", "The enquiry form isn't a contract"], ["p", "Submitting the enquiry form starts a conversation — it doesn't create any engagement, retainer, or legal obligation on either side. Any actual work together is governed by a separate, explicit agreement we'd put in writing at that point, not by these terms."], ["h2", "No warranty"], ["p", "This site, and the case-study results described on it, are provided as-is. Past results for a client (like the growth figures in our case studies) describe what happened for that specific business in that specific market — they're not a promise of similar results for anyone else. We make reasonable efforts to keep this site accurate and available, but don't guarantee it will be error-free or uninterrupted."], ["h2", "Liability"], ["p", "To the extent permitted by law, we're not liable for indirect or consequential losses arising from your use of this site. Nothing here limits liability that can't legally be limited, including for fraud or death or personal injury caused by negligence."], ["h2", "Third-party links"], ["p", "This site links to our LinkedIn page and lets you email us directly; we're not responsible for the content or privacy practices of third-party sites you reach from here."], ["h2", "Governing law"], ["p", "Because we operate between India and the UK with no single registered jurisdiction, these terms are intended to be interpreted reasonably under the law of whichever of those two jurisdictions is most relevant to the dispute, without prejudice to any mandatory consumer-protection rights you have under the law of the country you're in. If that ever needs to be tested in practice, we'd expect to resolve it directly with you first."], ["h2", "Changes"], ["p", "We may update these terms as the site or business changes; the date at the top will reflect the latest version."], ["p", "These terms are written to be genuinely fit for a small remote consultancy operating across India and the UK, in plain language — they are not a substitute for advice from a qualified lawyer in your jurisdiction, and we'd recommend a legal review before relying on them for anything high-stakes."]]}};
 const LOGO_W = [120, 84, 150, 64, 132, 96, 164, 76];
 const ALIAS = { 'what-we-do':'how-we-can-help', 'case-studies':'clients' };
 
@@ -493,6 +508,7 @@ class Component extends DCLogic {
     if (cat) { title = cat.name + ' — How We Can Help — nishaan-a'; desc = cat.name + ' from nishaan-a: ' + cat.services.join(', ') + '.'; }
     if (p[0]==='clients' && !p[1]) { title = 'Our Clients in Action — nishaan-a'; desc = 'Client work from nishaan-a: CHUK, Valuecent and Posh Gosh.'; }
     if (cs) { title = cs.name + ' — Our Clients in Action — nishaan-a'; desc = cs.name + ', ' + cs.sector + ': ' + cs.scope.join(', ') + '.'; }
+    if ((p[0]==='privacy' || p[0]==='terms') && !p[1]) { title = LEGAL[p[0]].title + ' — nishaan-a'; desc = LEGAL[p[0]].title + ' for nishaan-a.com.'; }
     if (p[0]==='insights') { title = 'Insights & Perspectives — nishaan-a'; desc = 'Insights & Perspectives from nishaan-a. Coming soon.'; robots = 'noindex, follow'; }
     document.title = title;
     const meta = (attr, key, val) => { let m = document.head.querySelector(`meta[${attr}="${key}"]`); if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m); } m.setAttribute('content', val); };
@@ -515,6 +531,7 @@ class Component extends DCLogic {
     if (p[0]==='how-we-can-help') { out.push({ label:'How We Can Help', href:'#/how-we-can-help/' }); const c = CATS.find(x => x.slug === p[1]); if (c) out.push({ label:c.name, href:'#/how-we-can-help/' + c.slug + '/' }); }
     if (p[0]==='clients') { out.push({ label:'Our Clients in Action', href:'#/clients/' }); const c = CASES.find(x => x.slug === p[1]); if (c) out.push({ label:c.name, href:'#/clients/' + c.slug + '/' }); }
     if (p[0]==='insights') out.push({ label:'Insights & Perspectives', href:'#/insights/' });
+    if ((p[0]==='privacy' || p[0]==='terms') && LEGAL[p[0]]) out.push({ label: LEGAL[p[0]].title, href:'#/' + p[0] + '/' });
     return out;
   }
 
@@ -576,11 +593,12 @@ class Component extends DCLogic {
     this._onScroll();
     this._scanReveal();
     this._formScan();
+    this._initTilt();
     this._initParticles();
   }
 
   // Page illustrations form once: wait until the image has decoded and is on screen, reveal it from its
-  // origin (and draw the Valuecent ring), then leave the finished image still. Keyed by image src, so a new
+  // origin, then leave the finished image still. Keyed by image src, so a new
   // case/offering (link, back/forward, refresh or direct URL) replays it and ordinary re-renders never do.
   // Reduced motion, a failed image or a slow network all fall through to the finished state.
   _formScan() {
@@ -592,13 +610,11 @@ class Component extends DCLogic {
       (el._fa || []).forEach(a => a.cancel()); el._fa = [];
       if (el._fo) { el._fo.disconnect(); el._fo = null; }
       clearTimeout(el._ft);
-      const ring = el.querySelector('[data-ring]');
-      const finish = () => { el.removeAttribute('data-form-state'); if (ring) ring.style.strokeDashoffset = '0'; };
+      const finish = () => el.removeAttribute('data-form-state');
       if (this._reduce || !el.animate || !window.IntersectionObserver) return finish();
       el.style.setProperty('--fx', el.getAttribute('data-fx') || '50%');
       el.style.setProperty('--fy', el.getAttribute('data-fy') || '50%');
       el.setAttribute('data-form-state', 'wait');
-      if (ring) ring.style.strokeDashoffset = '1';
       let seen = false, ready = false, done = false;
       const go = () => {
         if (done || !seen || !ready || el._fk !== key) return;
@@ -607,10 +623,6 @@ class Component extends DCLogic {
         const a = img.animate([{ opacity: 0, '--r': '0%' }, { opacity: 1, offset: 0.4 }, { opacity: 1, '--r': '160%' }], { duration: 1800, easing: 'cubic-bezier(.3,.1,.2,1)' });
         el._fa.push(a);
         a.finished.then(() => { if (el._fk === key) el.removeAttribute('data-form-state'); }, () => {});
-        if (ring) {
-          const r = ring.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1600, delay: 1100, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
-          ring.style.strokeDashoffset = '0'; el._fa.push(r);
-        }
       };
       const bail = () => { if (done || el._fk !== key) return; done = true; finish(); };
       if (img.complete && img.naturalWidth) ready = true;
@@ -625,6 +637,35 @@ class Component extends DCLogic {
       }, { threshold: 0.15 });
       el._fo.observe(el);
     });
+  }
+
+  // Card tilt: follows a mouse or pen over any [data-tilt] element (value = max degrees), eases flat on leave.
+  // Not wired at all for touch-only devices or reduced motion.
+  _initTilt() {
+    if (this._reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let cur = null, raf = 0, px = 0, py = 0;
+    const paint = () => {
+      raf = 0; if (!cur) return;
+      const r = cur.getBoundingClientRect(); if (!r.width || !r.height) return;
+      const x = Math.max(0, Math.min(1, (px - r.left) / r.width)), y = Math.max(0, Math.min(1, (py - r.top) / r.height));
+      const max = parseFloat(cur.getAttribute('data-tilt')) || 6;
+      cur.style.setProperty('--ry', ((x - 0.5) * 2 * max).toFixed(2) + 'deg');
+      cur.style.setProperty('--rx', ((0.5 - y) * 2 * max).toFixed(2) + 'deg');
+      cur.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      cur.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    };
+    const release = el => { el.classList.remove('is-tilt'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+    this._tiltMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      const el = e.target && e.target.closest ? e.target.closest('[data-tilt]') : null;
+      if (el !== cur) { if (cur) release(cur); cur = el; if (cur) cur.classList.add('is-tilt'); }
+      if (!cur) return;
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    this._tiltOut = (e) => { if (cur && !(e.relatedTarget && cur.contains(e.relatedTarget))) { release(cur); cur = null; } };
+    document.addEventListener('pointermove', this._tiltMove, { passive: true });
+    document.addEventListener('pointerout', this._tiltOut, { passive: true });
   }
 
   // Menu panel: inert while closed, page scroll locked while open; focus moves in on open and back to the toggle on close.
@@ -651,11 +692,6 @@ class Component extends DCLogic {
       if (performance.now() - t0 < 2600) setTimeout(settle, 60);
     };
     setTimeout(settle, 60);
-  };
-  _toAbout = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    const el = document.getElementById('about-cover');
-    if (el) window.scrollTo({ top: el.offsetTop, behavior: this._reduce ? 'auto' : 'smooth' });
   };
 
   componentDidUpdate(prev) {
@@ -765,6 +801,7 @@ class Component extends DCLogic {
     window.removeEventListener('keydown', this._onKey);
     window.removeEventListener('resize', this._onResize);
     window.removeEventListener('scroll', this._onScroll);
+    if (this._tiltMove) { document.removeEventListener('pointermove', this._tiltMove); document.removeEventListener('pointerout', this._tiltOut); }
     [this._rio, this._vis, this._fro, this._fio, this._ro].forEach(o => o && o.disconnect());
     document.querySelectorAll('[data-form]').forEach(el => { if (el._fo) el._fo.disconnect(); clearTimeout(el._ft); (el._fa || []).forEach(a => a.cancel()); });
     if (this._retry) cancelAnimationFrame(this._retry);
@@ -808,7 +845,7 @@ class Component extends DCLogic {
     const h = this._hov(key), lit = on || h.lit;
     return { ...h, flood: lit ? 'inset(0 0 0 0)' : 'inset(0 calc(100% - 4px) 0 0)', floodR: lit ? 'inset(0 0 0 0)' : 'inset(0 0 0 calc(100% - 4px))', tc: lit ? '#FEFEEC' : '#231F20', mc: lit ? 'rgba(254,254,236,0.72)' : 'rgba(35,31,32,0.68)', ac: lit ? '#FEFEEC' : 'rgba(35,31,32,0.35)', nudge: lit ? 'translateX(4px)' : 'none' };
   }
-  // Card link: the title underline grows and the arrow nudges. The image itself never moves.
+  // Card link: the title underline grows and the arrow nudges.
   _card(key) {
     const h = this._hov(key);
     return { ...h, ul: h.lit ? '100% 2px' : '0% 2px', nudge: h.lit ? 'translateX(6px)' : 'none' };
@@ -834,7 +871,8 @@ class Component extends DCLogic {
 
     const cats = CATS.map((c, i) => ({ ...c, href: catHref(c), i0: i, imgOrder: i % 2 ? 2 : 0, card: this._card('cat-' + c.slug) }));
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
-      ring: !!c.ring,
+      hero: c.hero || c.img, heroAr: c.heroAr || '16/7', heroMin: c.heroAr ? '0px' : '260px', heroBg: c.heroBg || '#3E000C',
+      logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo,
       metrics: c.metrics.map(m => ({ ...m, shown: counted(m, c.slug) })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
 
@@ -843,7 +881,10 @@ class Component extends DCLogic {
     const curCase = curCaseI >= 0 ? cases[curCaseI] : null;
     const isHelp = p[0] === 'how-we-can-help' && !p[1], isCat = !!curCat, isCases = p[0] === 'clients' && !p[1], isCase = !!curCase;
     const isInsights = p[0] === 'insights';
-    const isMissing = !isHome && !isHelp && !isCat && !isCases && !isCase && !isInsights;
+    const isLegal = (p[0] === 'privacy' || p[0] === 'terms') && !p[1];
+    const isMissing = !isHome && !isHelp && !isCat && !isCases && !isCase && !isInsights && !isLegal;
+    const lg = isLegal ? LEGAL[p[0]] : null, lgLast = lg ? lg.blocks.length - 1 : -1;
+    const legal = lg ? { title: lg.title, blocks: lg.blocks.map(([t, text], j) => ({ text, meta: t === 'p' && j === 0, h2: t === 'h2', h3: t === 'h3', p: t === 'p' && j > 0, color: j === lgLast ? 'rgba(35,31,32,0.63)' : 'rgba(35,31,32,0.86)' })) } : { title: '', blocks: [] };
 
     const cat = curCat ? { ...curCat,
       svcBlocks: curCat.services.map((name, j) => ({ name, i: idx(j), i0: j, id: name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-') })),
@@ -851,7 +892,7 @@ class Component extends DCLogic {
       hasCases: curCat.cases.length > 0,
       others: cats.filter(c => c.slug !== curCat.slug).map(c => ({ name: c.name, href: c.href })) } : { svcBlocks: [], caseCards: [], others: [] };
     const ph = 'rgba(35,31,32,0.52)', ink = 'rgba(35,31,32,0.86)';
-    const cs = curCase ? { ...curCase, total: idx(cases.length - 1),
+    const cs = curCase ? { ...curCase,
       sections: [
         { title:'Business challenge', text:curCase.blocks[0].text, color:ink },
         { title:'Research and diagnosis', text:curCase.blocks[1].text, color:ink },
@@ -874,18 +915,16 @@ class Component extends DCLogic {
     const solid = s.hdrDark && (s.scrolled || !isHome);
     const tg = this._hov('tgl');
     const onDark = !s.hdrDark;
-    const cueOn = isHome && s.marked && !s.scrolled;
     return {
       showPh: P.showPlaceholderSections === true,
       tgl: tg,
       tglInk: tg.lit ? (onDark ? '#3E000C' : '#FEFEEC') : (onDark ? '#F7EFEC' : '#231F20'),
       tglBg: tg.lit ? (onDark ? '#F7EFEC' : '#3E000C') : 'transparent',
       tglBorder: tg.lit ? (onDark ? '#F7EFEC' : '#3E000C') : (onDark ? 'rgba(247,239,236,0.42)' : 'rgba(35,31,32,0.22)'),
-      cueO: cueOn ? '1' : '0', cuePE: cueOn ? 'auto' : 'none',
-      toAbout: this._toAbout, toContact: this._toContact,
+      toContact: this._toContact,
       enqEmailBad: s.enqBad === 'email' ? 'true' : 'false', enqMsgBad: s.enqBad === 'msg' ? 'true' : 'false',
       cats, cases, helpRows, cat, cs, crumbs, navItems,
-      isHelp, isCat, isCases, isCase, isInsights, isMissing, inner: !isHome,
+      isHelp, isCat, isCases, isCase, isInsights, isLegal, legal, isMissing, inner: !isHome,
       homeDisplay: isHome ? 'block' : 'none',
       logoSlots: [...LOGO_W, ...LOGO_W].map(w => ({ w: w + 'px' })),
       phDisplay: P.showPlaceholderTags === false ? 'none' : 'inline-block',
@@ -893,7 +932,7 @@ class Component extends DCLogic {
         hPad: narrow ? 'clamp(18px,4vw,24px) clamp(14px,3.5vw,20px)' : 'clamp(26px,3.2vw,44px) clamp(20px,3vw,40px)',
         hGap: narrow ? 'clamp(10px,3vw,16px)' : 'clamp(16px,2.5vw,32px)',
         titleFs: narrow ? 'clamp(20px,5.4vw,28px)' : 'clamp(24px,2.8vw,36px)',
-        bGap: narrow ? 'clamp(28px,6vw,40px)' : 'clamp(36px,4vw,52px)',
+        bGap: narrow ? 'clamp(16px,4vw,22px)' : 'clamp(18px,1.8vw,26px)',
         gridCols: narrow ? '1fr' : 'repeat(auto-fit,minmax(min(220px,100%),1fr))',
         gridGap: narrow ? 'clamp(10px,2vw,16px)' : 'clamp(14px,1.6vw,22px)',
         cardPad: narrow ? 'clamp(18px,4vw,26px) clamp(16px,4vw,22px)' : 'clamp(24px,2.6vw,32px) clamp(22px,2.4vw,30px)',
