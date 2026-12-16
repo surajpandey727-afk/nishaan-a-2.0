@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-16 (Valuecent globe)
+- Valuecent art in Nightfall (#00193C -> #1072FF): dotted globe with corridors from India to the UK, NL, US and UAE offices, plus routes worldwide
+- Case hero turns live on a canvas (valuecent-globe.js), fading in over the still; static under reduced motion; thumbnails stay still
+
 ### Sync 2026-12-16 (offering colours)
 - How We Can Help art on its own fields: Growth tangerine, Research buttercream, Brand unchanged, AI & Data royal blue; frames match via CATS bg
 - Research redrawn larger and richer: fills the 4:3 listing crop, dashed outer contours, measured tick rings, tangerine centroids
