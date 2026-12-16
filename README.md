@@ -20,7 +20,7 @@ Routes are hash-based (`#/clients/chuk/`, `#/how-we-can-help/brand-strategy/`, `
 | `nishaan-a Site.dc.html` | **Source of truth.** Template, logic and content for every page. |
 | `index.html` | A copy of the file above, so the site opens at the root URL. Re-copy it after editing: `cp "nishaan-a Site.dc.html" index.html` |
 | `support.js` | The runtime that renders the `.dc.html` template. Generated; don't edit. |
-| `assets/illustrations/web/` | The JPEGs the site loads. Built from the PNG masters one level up by `assets/illustrations/build_web.py` (one CHUK plate, recentred Valuecent globe, curved Posh Gosh base, sharpened offering art). Rerun it after changing a master. |
+| `assets/illustrations/web/` | The JPEGs the site loads. Case art is built from the PNG masters one level up by `assets/illustrations/build_web.py` (one CHUK plate, recentred Valuecent globe, curved Posh Gosh base). The four offering images are drawn from scratch by `assets/illustrations/build_offerings.py`: 2400×1050 (16:7) masters whose subject sits in the centred 4:3 safe zone, so one file serves both the 16:7 offering-page hero and the 4:3 How We Can Help listing (`object-fit: cover`). After re-rendering, bump the `?v=` on the `img` paths in `CATS`. |
 | `public/brand/` | Logo and monogram exports, cropped to ink. |
 | `vendor/react-bits/` | The vendored DitherVeil component. No longer used by the site (illustrations now show their finished state); kept for reference. |
 | `Visual Elements/` | Earlier animations pulled out with source, a demo page and a still. Reference only; the site no longer loads anything from here. |
@@ -36,7 +36,7 @@ These are props in the `data-props` attribute on the `<script data-dc-script>` t
 
 ## Illustration motion
 
-Thumbnails (home, the clients list, "Clients in action" on offering pages) never animate on their own. Cards marked `data-tilt="<max degrees>"` tilt in 3D under a mouse or pen with a soft glare; touch and reduced motion stay flat.
+Thumbnails (home, the clients list, "Clients in action" on offering pages) never animate on their own. UI cards marked `data-tilt="<max degrees>"` (the whole client card link, and the case metric cards) tilt in 3D under a mouse or pen with a soft glare; touch and reduced motion stay flat. Standalone images and the offering illustrations never carry `data-tilt`: they stay still on hover.
 Case-study and offering-page images carry `data-form`: when the page opens they form once from an origin set per image (`fx`/`fy` in `CASES`/`CATS`), then stay still. CHUK and Posh Gosh case heroes use the product photos in `assets/clients/` (`hero`, `heroAr` in `CASES`); their thumbnails keep the illustrations. Reduced motion shows the finished image straight away.
 
 The footer LinkedIn mark is `public/vendor/brand-orb-linkedin.html`, copied unchanged from nishaan-a.com. Privacy and Terms text lives in the `LEGAL` constant (copied from nishaan-a.com/privacy and /terms, 5 September 2026 versions).

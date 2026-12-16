@@ -31,6 +31,12 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-16 (third refinement pass)
+- Section separators removed site-wide (home included); section spacing +20%; "Work delivered" heading removed, pills kept as a labelled list
+- Offering illustrations redrawn by assets/illustrations/build_offerings.py: Growth (all lines from one origin), Research (no grid, no long diagonal), Brand (three circles, dot at the common centre), AI & Data (linked racks, lanes converging on one point)
+- Tilt moved off images onto whole client cards; metric cards keep theirs; offering art static
+- One 16:7 master per offering, 4:3 crop in the listing; formation origins updated
+
 ### Previous sync 2026-12-02T23:09:28Z
 
 ### Updated in this project

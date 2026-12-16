@@ -6,7 +6,7 @@ Needs Pillow + numpy. Every output is 1600x1000 on the brand ox-blood (#3E000C).
 - case-chuk: one plate, rendered top-down and centred (replaces the five-plate study).
 - case-valuecent: the wireframe globe recentred and scaled to sit like the glass, lines strengthened.
 - case-posh-gosh: the pint glass with a curved (elliptical) base; the reflection follows the curve.
-- offerings: a detail lift so lines and dot fields read at a glance, background left untouched.
+- offerings: no longer built here; see build_offerings.py (2400x1050 masters drawn from scratch).
 """
 from pathlib import Path
 import numpy as np
@@ -161,8 +161,5 @@ def lift(name, k=1.9, floor=0.0, q=84):
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     chuk(); valuecent(); posh_gosh()
-    lift('growth-strategy', 2.1)
-    lift('customer-market-research', 2.6)
-    lift('brand-strategy', 1.5)
-    lift('ai-data', 2.3)
+    # the four offering illustrations are drawn by build_offerings.py
     print('built', sorted(p.name for p in OUT.glob('*.jpg')))

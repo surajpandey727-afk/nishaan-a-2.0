@@ -30,7 +30,8 @@ a:hover{color:#3E000C}
    (soft radial reveal from a per-image origin), then stays still. Thumbnails do not animate on their own. */
 @property --r{syntax:'<percentage>';inherits:false;initial-value:160%}
 .na-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* Cards tilt in 3D under a mouse or pen, with a soft glare that follows the pointer. Touch and reduced motion: flat. */
+/* UI cards (client cards, metric cards) tilt in 3D under a mouse or pen, with a soft glare that follows the pointer.
+   Standalone images and illustrations never carry data-tilt. Touch and reduced motion: flat. */
 [data-tilt]{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
 [data-tilt].is-tilt{transition:transform .16s ease-out}
 [data-tilt]::after{content:;"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
@@ -143,7 +144,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div id="about-cover" style="position:relative;margin-top:-100dvh;z-index:2;background:#FEFEEC;overflow:clip">
 <div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
 
-<section id="about" style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(64px,8vw,112px) 0 clamp(12px,1.5vw,20px)">
+<section id="about" style="padding:clamp(64px,8vw,112px) 0 clamp(14px,1.8vw,24px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 class="na-sr">What We Do</h2>
 <p data-rv="b" style="margin:0;max-width:880px;font-size:clamp(17px,1.6vw,22px);line-height:1.55;text-wrap:pretty">nishaan-a is a brand and commercial strategy firm, backed by dedicated data and analytics expertise, based in Mumbai, India.</p>
@@ -151,14 +152,13 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- Our Clients in Action -->
-<section id="work" style="padding:clamp(2px,0.4vw,6px) 0 clamp(18px,2.25vw,30px)">
+<section id="work" style="padding:clamp(26px,3.3vw,46px) 0 clamp(22px,2.7vw,36px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 class="na-sr">Our Clients in Action</h2>
-<div aria-hidden="true" style="border-bottom:1px solid #231F20;margin-bottom:clamp(20px,2.4vw,32px)"></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
-<a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
-<div data-tilt="7" style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
+<a href="{{ c.href }}" data-tilt="6" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
+<div style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
 <span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
@@ -170,7 +170,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- How We Can Help -->
-<section style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(16px,2vw,28px) 0 clamp(12px,1.5vw,20px)">
+<section style="padding:clamp(23px,2.88vw,41px) 0 clamp(17px,2.16vw,29px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 data-rv="h" style="margin:0 0 clamp(28px,3vw,44px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">How We Can Help</h2>
 <div style="border-top:1px solid rgba(35,31,32,0.14)">
@@ -191,7 +191,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <sc-if value="{{ showPh }}" hint-placeholder-val="{{ false }}">
-<section aria-label="Clients and partners" style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(32px,4vw,56px) 0;overflow:hidden">
+<section aria-label="Clients and partners" style="padding:clamp(32px,4vw,56px) 0;overflow:hidden">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px) 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <span style="font-size:clamp(13px,1.1vw,15px);font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Clients &amp; partners</span>
 <span style="display:{{ phDisplay }};font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Awaiting approved logos</span>
@@ -203,7 +203,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </sc-if>
 
 <sc-if value="{{ showPh }}" hint-placeholder-val="{{ false }}">
-<section aria-label="Testimonials" style="border-top:1px solid rgba(35,31,32,0.14);padding:clamp(64px,8vw,112px) 0 clamp(72px,9vw,120px)">
+<section aria-label="Testimonials" style="padding:clamp(64px,8vw,112px) 0 clamp(72px,9vw,120px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)">
 <h2 data-rv="h" style="margin:0;font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">Testimonials</h2>
 <span style="display:{{ phDisplay }};align-self:flex-start;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Awaiting approved quotations</span>
@@ -231,16 +231,16 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- HOW WE CAN HELP -->
 <sc-if value="{{ isHelp }}" hint-placeholder-val="{{ false }}">
 <div data-screen-label="How We Can Help">
-<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(10px,1.25vw,16px)">
+<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(12px,1.5vw,19px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">How We Can Help</h1>
 </div>
 </section>
-<section style="padding:0 0 clamp(18px,2.25vw,30px)">
-<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(21px,2.6vw,36px)">
+<section style="padding:0 0 clamp(22px,2.7vw,36px)">
+<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
 <article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start">
-<a href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-tilt="5" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:#3E000C;overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
+<a href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:#3E000C;overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span>
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s;" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
@@ -258,14 +258,14 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- SERVICE CATEGORY -->
 <sc-if value="{{ isCat }}" hint-placeholder-val="{{ false }}">
 <article data-screen-label="Service category">
-<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(10px,1.25vw,16px)">
+<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(12px,1.5vw,19px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <span style="display:block;margin-bottom:14px;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ cat.n }} — How We Can Help</span>
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 </div>
 </section>
 <div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:#3E000C;overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
-<section style="padding:clamp(14px,1.75vw,24px) 0 clamp(10px,1.25vw,16px)">
+<section style="padding:clamp(17px,2.1vw,29px) 0 clamp(12px,1.5vw,19px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 data-rv="h" style="margin:0 0 clamp(28px,3vw,44px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">What’s included</h2>
 <ol style="list-style:none;margin:0;padding:0">
@@ -279,13 +279,13 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 <sc-if value="{{ cat.hasCases }}" hint-placeholder-val="{{ true }}">
-<section style="padding:clamp(10px,1.25vw,16px) 0">
+<section style="padding:clamp(12px,1.5vw,19px) 0">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 data-rv="h" style="margin:0 0 clamp(20px,2.4vw,32px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">Clients in action</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cat.caseCards }}" as="c" hint-placeholder-count="2">
-<a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
-<div data-tilt="7" style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
+<a href="{{ c.href }}" data-tilt="6" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
+<div style="position:relative;aspect-ratio:7/5;background:#3E000C;overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
 <span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
@@ -296,7 +296,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 </sc-if>
-<section style="padding:clamp(10px,1.25vw,16px) 0 clamp(18px,2.25vw,30px)">
+<section style="padding:clamp(12px,1.5vw,19px) 0 clamp(22px,2.7vw,36px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <span style="font-size:clamp(13px,1.1vw,15px);font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Other ways we can help</span>
 <div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cat.others }}" as="o" hint-placeholder-count="3"><a href="{{ o.href }}" style="display:inline-flex;align-items:center;min-height:44px;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }};transition:background 0.3s ease,color 0.3s ease,box-shadow 0.3s ease,transform 0.3s cubic-bezier(.22,1,.36,1);" style-hover="background:#3E000C;color:#FEFEEC;box-shadow:0 8px 20px -10px rgba(35,31,32,0.35);transform:translateY(-2px)">{{ o.name }}</a></sc-for></div>
@@ -308,13 +308,13 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- CLIENTS LISTING -->
 <sc-if value="{{ isCases }}" hint-placeholder-val="{{ false }}">
 <div data-screen-label="Our Clients in Action">
-<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(18px,2.25vw,30px)">
+<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(22px,2.7vw,36px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
-<a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
-<div data-tilt="3.5" style="position:relative;aspect-ratio:16/8;min-height:280px;background:#3E000C;overflow:hidden">
+<a href="{{ c.href }}" data-tilt="3" style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
+<div style="position:relative;aspect-ratio:16/8;min-height:280px;background:#3E000C;overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap">
@@ -332,18 +332,17 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- CASE STUDY -->
 <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
 <article data-screen-label="Case study">
-<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(8px,1vw,13px)">
+<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(10px,1.2vw,16px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(48px,8vw,112px);line-height:0.95;font-weight:700;letter-spacing:-0.035em"><sc-if value="{{ cs.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.logo }}" alt="{{ cs.name }}" width="1200" height="239" style="display:block;height:clamp(40px,6.4vw,92px);width:auto;max-width:100%"></sc-if><sc-if value="{{ cs.noLogo }}" hint-placeholder-val="{{ true }}">{{ cs.name }}</sc-if></h1>
 <p data-rv="b" style="margin:0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.63)">{{ cs.sector }}<sc-for list="{{ cs.tags }}" as="t" hint-placeholder-count="1"><span style="display:inline-block;padding:2px 8px;margin-left:8px;border:1px solid currentColor;border-radius:3px;font-size:inherit;line-height:1.3;letter-spacing:0.04em">{{ t }}</span></sc-for></p>
-<div data-rv="b" style="display:flex;flex-direction:column;gap:12px;padding-top:clamp(4px,0.6vw,8px)">
-<h2 style="margin:0;font-size:clamp(13px,1.1vw,15px);font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Work delivered</h2>
-<div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.scope }}" as="sc" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }}">{{ sc }}</span></sc-for></div>
+<div data-rv="b" style="display:flex;flex-direction:column;gap:12px;padding-top:clamp(5px,0.7vw,10px)">
+<div role="list" aria-label="Work delivered" style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.scope }}" as="sc" hint-placeholder-count="4"><span role="listitem" style="display:inline-flex;align-items:center;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }}">{{ sc }}</span></sc-for></div>
 </div>
 </div>
 </section>
 <div data-form="" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async"></div>
-<section style="padding:clamp(10px,1.25vw,16px) 0 clamp(14px,1.75vw,24px)">
+<section style="padding:clamp(12px,1.5vw,19px) 0 clamp(17px,2.1vw,29px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:{{ m.bGap }}">
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
 <sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
@@ -378,7 +377,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 
 <!-- PRIVACY / TERMS -->
 <sc-if value="{{ isLegal }}" hint-placeholder-val="{{ false }}">
-<article data-screen-label="Legal" style="padding:clamp(7px,0.9vw,12px) 0 clamp(24px,3vw,40px)">
+<article data-screen-label="Legal" style="padding:clamp(8px,1.08vw,14px) 0 clamp(29px,3.6vw,48px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <div style="max-width:780px">
 <h1 style="margin:0 0 clamp(12px,1.4vw,18px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ legal.title }}</h1>
@@ -395,7 +394,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 
 <!-- INSIGHTS — coming soon -->
 <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ false }}">
-<section data-screen-label="Insights &amp; Perspectives" style="padding:clamp(7px,0.9vw,12px) 0 clamp(24px,3vw,40px);min-height:60vh">
+<section data-screen-label="Insights &amp; Perspectives" style="padding:clamp(8px,1.08vw,14px) 0 clamp(29px,3.6vw,48px);min-height:60vh">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Insights &amp; Perspectives</h1>
 <span data-rv="b" style="align-self:flex-start;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3E000C;border:1px solid #3E000C;border-radius:999px;padding:8px 16px">Coming soon</span>
@@ -406,7 +405,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </sc-if>
 
 <sc-if value="{{ isMissing }}" hint-placeholder-val="{{ false }}">
-<section style="padding:clamp(7px,0.9vw,12px) 0 clamp(18px,2.25vw,30px)"><div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)"><h1 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);font-weight:700">Page not found</h1><p style="margin:0 0 clamp(20px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">That link has moved or never existed. These will get you back on track.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Home<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Our Clients in Action<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>
+<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(22px,2.7vw,36px)"><div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)"><h1 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);font-weight:700">Page not found</h1><p style="margin:0 0 clamp(20px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">That link has moved or never existed. These will get you back on track.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Home<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Our Clients in Action<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>
 </sc-if>
 
 
@@ -419,17 +418,17 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 const SITE = 'https://nishaan-a.com';
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const CATS = [
-  { slug:'growth-strategy', n:'01', name:'Growth Strategy', img:'assets/illustrations/web/growth-strategy.jpg', ratio:'4/3', fx:'10%', fy:'90%',
-    alt:'Distribution network: one origin branching through regional hubs, with a growth trajectory rising across it',
+  { slug:'growth-strategy', n:'01', name:'Growth Strategy', img:'assets/illustrations/web/growth-strategy.jpg?v=2', ratio:'4/3', fx:'29%', fy:'82%',
+    alt:'Growth from one origin: every route branches out from a single point into hubs and markets',
     services:['Go-to-Market Strategy','Route-to-Market Strategy','Market Entry','Pricing Strategy','Sales & Distribution Strategy','Customer Retention'], cases:['chuk','posh-gosh'] },
-  { slug:'customer-market-research', n:'02', name:'Customer & Market Research', img:'assets/illustrations/web/customer-market-research.jpg', ratio:'4/5', fx:'50%', fy:'50%',
+  { slug:'customer-market-research', n:'02', name:'Customer & Market Research', img:'assets/illustrations/web/customer-market-research.jpg?v=2', ratio:'4/3', fx:'48%', fy:'55%',
     alt:'Market map: a population resolving into four customer segments, each ringed by density contours',
     services:['Customer Research & Segmentation','Customer Profiles','Market Sizing','Competitor Analysis','Consumer Research','Pricing Research','Market Entry Assessment'], cases:['chuk','valuecent','posh-gosh'] },
-  { slug:'brand-strategy', n:'03', name:'Brand Strategy', img:'assets/illustrations/web/brand-strategy.jpg', ratio:'16/10', fx:'53%', fy:'48%',
-    alt:'Positioning territories overlapping, with a master brand at their intersection and a sub-brand hierarchy below',
+  { slug:'brand-strategy', n:'03', name:'Brand Strategy', img:'assets/illustrations/web/brand-strategy.jpg?v=2', ratio:'4/3', fx:'50%', fy:'49%',
+    alt:'Three overlapping positioning territories with the brand at the point all three share',
     services:['Brand Positioning','Brand Architecture','Naming','Rebranding','Brand Audit'], cases:['valuecent','posh-gosh'] },
-  { slug:'ai-data', n:'04', name:'AI & Data', img:'assets/illustrations/web/ai-data.jpg', ratio:'1/1', fx:'50%', fy:'100%',
-    alt:'A data landscape in perspective: a lattice of measurements with a network of linked signals above it',
+  { slug:'ai-data', n:'04', name:'AI & Data', img:'assets/illustrations/web/ai-data.jpg?v=2', ratio:'4/3', fx:'50%', fy:'34%',
+    alt:'Interconnected server racks on parallel data lanes that converge on a single point',
     services:['AI Strategy','AI Adoption','Business Automation','Data & Analytics'], cases:[] },
 ];
 const CASES = [
@@ -932,7 +931,7 @@ class Component extends DCLogic {
         hPad: narrow ? 'clamp(18px,4vw,24px) clamp(14px,3.5vw,20px)' : 'clamp(26px,3.2vw,44px) clamp(20px,3vw,40px)',
         hGap: narrow ? 'clamp(10px,3vw,16px)' : 'clamp(16px,2.5vw,32px)',
         titleFs: narrow ? 'clamp(20px,5.4vw,28px)' : 'clamp(24px,2.8vw,36px)',
-        bGap: narrow ? 'clamp(16px,4vw,22px)' : 'clamp(18px,1.8vw,26px)',
+        bGap: narrow ? 'clamp(19px,4.8vw,26px)' : 'clamp(22px,2.2vw,31px)',
         gridCols: narrow ? '1fr' : 'repeat(auto-fit,minmax(min(220px,100%),1fr))',
         gridGap: narrow ? 'clamp(10px,2vw,16px)' : 'clamp(14px,1.6vw,22px)',
         cardPad: narrow ? 'clamp(18px,4vw,26px) clamp(16px,4vw,22px)' : 'clamp(24px,2.6vw,32px) clamp(22px,2.4vw,30px)',
