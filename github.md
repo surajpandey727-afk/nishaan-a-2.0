@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-16 (Valuecent thumbnails, tilt scope)
+- Valuecent thumbnails back on ox-blood (same globe); Nightfall blue only inside the case page
+- Card tilt removed from home and offering pages; kept only on the clients list and case metric cards, with a soft glare
+
 ### Sync 2026-12-16 (Valuecent globe)
 - Valuecent art in Nightfall (#00193C -> #1072FF): dotted globe with corridors from India to the UK, NL, US and UAE offices, plus routes worldwide
 - Case hero turns live on a canvas (valuecent-globe.js), fading in over the still; static under reduced motion; thumbnails stay still

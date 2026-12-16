@@ -4,7 +4,8 @@ Run from the repo root:  python assets/illustrations/build_valuecent.py [path/to
 Needs Pillow, numpy, geopandas, shapely.
 
 Writes
-  assets/illustrations/web/case-valuecent.jpg   2400x1050 still (thumbnails, case hero, reduced motion)
+  assets/illustrations/web/case-valuecent.jpg        2400x1050 still on ox-blood (thumbnails, like the other cases)
+  assets/illustrations/web/case-valuecent-hero.jpg   2400x1050 still on Nightfall blue (case hero, reduced motion)
   assets/illustrations/valuecent-globe.js       live globe; the LAND string between the markers is rewritten
 
 Land outlines: Natural Earth 1:110m (public domain). By default read from the copy that ships with
@@ -31,6 +32,14 @@ OFFICES = [(51.51, -0.13), (52.37, 4.90), (40.71, -74.01), (25.20, 55.27)]   # U
 STILL_WORLD = [(1.35, 103.82), (-33.87, 151.21), (-26.20, 28.05), (43.65, -79.38)]
 
 STOPS = [(0.0, (0, 25, 60)), (0.6, (6, 48, 110)), (1.0, (16, 114, 255))]   # Nightfall #00193C -> #1072FF
+# Blue is Valuecent's own colour and lives inside its case page; outside (home, listings) the globe
+# sits on the site's ox-blood like the other case thumbnails.
+NIGHTFALL = dict(file='case-valuecent-hero.jpg', field='stops', atm=(60, 150, 255), atm_a=0.45,
+                 dark=(0, 20, 52), lit=(16, 114, 255), dots=(205, 225, 255), rim=(170, 210, 255, 140),
+                 halo=(120, 180, 255), line=(240, 247, 255), node=(225, 238, 255))
+OXBLOOD = dict(file='case-valuecent.jpg', field='pool', atm=(150, 52, 78), atm_a=0.4,
+               dark=(34, 0, 7), lit=(132, 40, 60), dots=(246, 222, 224), rim=(232, 186, 194, 140),
+               halo=(225, 150, 168), line=(247, 239, 236), node=(244, 228, 230))
 
 
 def land_rows(shp):
@@ -116,22 +125,26 @@ class Layer:
         return self.im.resize((W, H), Image.LANCZOS)
 
 
-def still(pts):
+def still(pts, P):
     yy, xx = np.mgrid[0:H, 0:W].astype(float)
-    t = yy / (H - 1)
-    bg = np.zeros((H, W, 3))
-    for (t0, c0), (t1, c1) in zip(STOPS, STOPS[1:]):
-        m = (t >= t0) & (t <= t1)
-        f = ((t - t0) / (t1 - t0))[m][:, None]
-        bg[m] = np.array(c0) * (1 - f) + np.array(c1) * f
+    if P['field'] == 'stops':
+        t = yy / (H - 1)
+        bg = np.zeros((H, W, 3))
+        for (t0, c0), (t1, c1) in zip(STOPS, STOPS[1:]):
+            m = (t >= t0) & (t <= t1)
+            f = ((t - t0) / (t1 - t0))[m][:, None]
+            bg[m] = np.array(c0) * (1 - f) + np.array(c1) * f
+    else:                                   # the case-thumbnail field: ox-blood with a soft central pool
+        g = np.exp(-((xx - CX) ** 2 + (yy - CY) ** 2) / (2 * 620 ** 2))
+        bg = np.array([62, 0, 12], float) + g[..., None] * np.array([22, 15.8, 17.6])
     d = np.hypot(xx - CX, yy - CY) / R
     # atmosphere outside the rim
     atm = np.clip(1 - (d - 1) / 0.24, 0, 1) * (d >= 1)
-    bg = bg + (np.array([60, 150, 255]) - bg) * (atm ** 2 * 0.45)[..., None]
+    bg = bg + (np.array(P['atm']) - bg) * (atm ** 2 * P['atm_a'])[..., None]
     # globe body: deep navy, lit from upper left
     inside = np.clip((1 - d) * R, 0, 1)
     lit = np.clip(1 - np.hypot(xx - (CX - 0.35 * R), yy - (CY - 0.4 * R)) / (1.5 * R), 0, 1)
-    body = np.array([0, 20, 52]) * (1 - lit[..., None]) + np.array([16, 114, 255]) * lit[..., None]
+    body = np.array(P['dark']) * (1 - lit[..., None]) + np.array(P['lit']) * lit[..., None]
     a_body = 0.86 - 0.5 * lit
     a_body = np.clip(a_body + lit * 0.32, 0, 1)
     bg = bg * (1 - (inside * a_body)[..., None]) + body * (inside * a_body)[..., None]
@@ -142,10 +155,10 @@ def still(pts):
         x, y, z = rot(vec(lat, lon))
         X, Y = scr(x, y)
         if z > 0:
-            L.dot(X, Y, 1.9, (205, 225, 255, int(255 * (0.3 + 0.62 * z))))
+            L.dot(X, Y, 1.9, P['dots'] + (int(255 * (0.3 + 0.62 * z)),))
         else:
-            L.dot(X, Y, 1.5, (205, 225, 255, 18))
-    L.ring(CX, CY, R, 1.6, (170, 210, 255, 140))
+            L.dot(X, Y, 1.5, P['dots'] + (18,))
+    L.ring(CX, CY, R, 1.6, P['rim'])
 
     G = Layer()                                                  # lines that glow
     def draw_arc(a, b, w, alpha):
@@ -155,8 +168,8 @@ def still(pts):
             if visible(x, y, z):
                 seg.append(scr(x, y))
             else:
-                G.poly(seg, w, (240, 247, 255, alpha)); seg = []
-        G.poly(seg, w, (240, 247, 255, alpha))
+                G.poly(seg, w, P['line'] + (alpha,)); seg = []
+        G.poly(seg, w, P['line'] + (alpha,))
     for b in STILL_WORLD:
         draw_arc(INDIA, b, 1.4, 105)
     for b in OFFICES:
@@ -168,7 +181,7 @@ def still(pts):
     for lat, lon in STILL_WORLD:
         x, y, z = rot(vec(lat, lon))
         if z > 0:
-            X, Y = scr(x, y); G.dot(X, Y, 3.5, (225, 238, 255, 190))
+            X, Y = scr(x, y); G.dot(X, Y, 3.5, P['node'] + (190,))
     x, y, z = rot(vec(*INDIA)); IX, IY = scr(x, y)
     G.dot(IX, IY, 9.5, (255, 255, 255, 255)); G.ring(IX, IY, 23, 1.8, (255, 255, 255, 160))
 
@@ -176,7 +189,7 @@ def still(pts):
     glow = g.filter(ImageFilter.GaussianBlur(6))
     halo = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     hd = np.zeros((H, W, 4)); hr = np.exp(-((xx - IX) ** 2 + (yy - IY) ** 2) / (2 * 46 ** 2))
-    hd[..., 0], hd[..., 1], hd[..., 2], hd[..., 3] = 120, 180, 255, hr * 140
+    hd[..., 0], hd[..., 1], hd[..., 2] = P['halo']; hd[..., 3] = hr * 140
     halo = Image.fromarray(hd.astype(np.uint8), 'RGBA')
     out = Image.alpha_composite(base, halo)
     out = Image.alpha_composite(out, L.small())
@@ -184,7 +197,7 @@ def still(pts):
     out = Image.alpha_composite(out, g).convert('RGB')
     arr = np.asarray(out).astype(float) + np.random.default_rng(3).normal(0, 1.0, (H, W))[..., None]
     Image.fromarray(np.clip(arr, 0, 255).round().astype(np.uint8)).save(
-        ROOT / 'web' / 'case-valuecent.jpg', quality=88, optimize=True, progressive=True)
+        ROOT / 'web' / P['file'], quality=88, optimize=True, progressive=True)
 
 
 if __name__ == '__main__':
@@ -198,5 +211,6 @@ if __name__ == '__main__':
     src = js.read_text(encoding='utf-8')
     a, b = src.index('/*LAND*/') + len('/*LAND*/'), src.index('/*END LAND*/')
     js.write_text(src[:a] + "'" + rle + "'" + src[b:], encoding='utf-8')
-    still(pts)
+    still(pts, NIGHTFALL)
+    still(pts, OXBLOOD)
     print(len(pts), 'land dots;', len(rle) // 1024, 'KB of land data')

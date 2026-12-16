@@ -30,8 +30,9 @@ a:hover{color:#3E000C}
    (soft radial reveal from a per-image origin), then stays still. Thumbnails do not animate on their own. */
 @property --r{syntax:'<percentage>';inherits:false;initial-value:160%}
 .na-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* UI cards (client cards, metric cards) tilt in 3D under a mouse or pen, with a soft glare that follows the pointer.
-   Standalone images and illustrations never carry data-tilt. Touch and reduced motion: flat. */
+/* Only the Clients section tilts: the cards on the clients list and the metric cards on case pages lean in 3D
+   under a mouse or pen, with a soft glare that follows the pointer. Home and offering-page cards, standalone
+   images and illustrations never carry data-tilt. Touch and reduced motion: flat. */
 [data-tilt]{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
 [data-tilt].is-tilt{transition:transform .16s ease-out}
 [data-tilt]::after{content:;"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
@@ -157,7 +158,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h2 class="na-sr">Our Clients in Action</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
-<a href="{{ c.href }}" data-tilt="6" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
+<a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
 <div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
@@ -284,7 +285,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h2 data-rv="h" style="margin:0 0 clamp(20px,2.4vw,32px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">Clients in action</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cat.caseCards }}" as="c" hint-placeholder-count="2">
-<a href="{{ c.href }}" data-tilt="6" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
+<a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
 <div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
@@ -313,7 +314,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
-<a href="{{ c.href }}" data-tilt="3" style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
+<a href="{{ c.href }}" data-tilt="3" style="--glare:rgba(255,246,238,0.14);position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
 <div style="position:relative;aspect-ratio:16/8;min-height:280px;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
 </div>
@@ -442,7 +443,7 @@ const CASES = [
       {label:'Shift', text:'The B2B space was crowded, which resulted in lower margins for CHUK. So we set out to identify their actual buyer, across three cities, and what would justify a higher price. Willingness to pay rose sharply once functional and health-related quality criteria were met. That let the brand raise its prices instead of competing on cost, and shaped a distribution plan built around modern retail, market by market, with quick commerce as the interim channel while that presence grew.'},
       {label:'Outcome', text:'CHUK’s B2C revenue grew from roughly $284,000 to $714,000. PAKKA’s most recent public statements describe B2C as its fastest-growing channel, with continued growth expected ahead of B2B.'}],
     credit:'Fire & Waterr', services:['growth-strategy','customer-market-research'] },
-  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent.jpg?v=2', fx:'62%', fy:'46%', heroBg:'#00193C', thumbBg:'#00193C', globe:true,
+  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent.jpg?v=3', hero:'assets/illustrations/web/case-valuecent-hero.jpg', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
     alt:'A dotted globe on a deep blue field, with corridors arcing from India to offices in the UK, Netherlands, US and UAE and lighter routes reaching markets worldwide',
     metrics:[{v:'New',l:'Category Created'},{v:'~98%',l:'Client Retention',count:true},{v:'Tech Infra',l:'Underway'}],
     scope:['Structural Diagnosis','Competitive Intelligence','Category POV','Positioning Territories','Brand Framework'],
