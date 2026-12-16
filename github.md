@@ -31,6 +31,12 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-16 (parallax carousel, help accordion)
+- Posh Gosh: draggable parallax carousel of whole brand-book slides, no arrows, no blurred fill (own build; React Bits Pro needs a licence key the project doesn't have)
+- How We Can Help: accordion with the menu's hover flood and a small particle burst on toggle
+- Rules only before main sections; case metric cards moved to the end after a rule
+- CHUK title as text; menu hover flood in tangerine #DB3D1D (menu only)
+
 ### Sync 2026-12-16 (help inline, Posh Gosh carousel, case copy)
 - How We Can Help: new copy, read on the home page; offering pages parked behind HELP_PAGES
 - Case pages: scope pills under the hero (new lists, ox-blood hover); "How we helped" and "All clients" removed

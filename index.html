@@ -69,13 +69,13 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- SIDEBAR -->
 <div onClick="{{ closeNav }}" aria-hidden="true" style="position:fixed;inset:0;z-index:200;background:rgba(20,0,4,0.55);opacity:{{ navOverlayOpacity }};pointer-events:{{ navPE }};transition:opacity 0.4s ease;"></div>
 <nav id="site-sidebar" aria-label="Primary" style="position:fixed;top:0;right:0;bottom:0;z-index:201;width:420px;max-width:88vw;background:#FEFEEC;border-left:1px solid rgba(35,31,32,0.16);transform:{{ navTransform }};transition:transform 0.6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow-y:auto;padding:clamp(84px,9vw,104px) clamp(24px,3vw,40px) clamp(28px,3.4vw,44px)">
-<button onClick="{{ closeNav }}" aria-label="Close navigation" style="position:absolute;top:clamp(12px,1.6vw,18px);right:clamp(20px,4vw,48px);width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(35,31,32,0.22);background:none;color:#231F20;cursor:pointer;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<button onClick="{{ closeNav }}" aria-label="Close navigation" style="position:absolute;top:clamp(12px,1.6vw,18px);right:clamp(20px,4vw,48px);width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(35,31,32,0.22);background:none;color:#231F20;cursor:pointer;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#DB3D1D;color:#FEFEEC;border-color:#DB3D1D"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
 <div style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(35,31,32,0.63);letter-spacing:0.18em;margin-bottom:16px">MENU</div>
 <ul role="list" style="list-style:none;margin:0;padding:0;border-top:1px solid rgba(35,31,32,0.12)">
 <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
 <li>
-<sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" onClick="{{ n.onClick }}" aria-current="{{ n.cur }}" onMouseEnter="{{ n.row.enter }}" onMouseLeave="{{ n.row.leave }}" onFocus="{{ n.row.enter }}" onBlur="{{ n.row.leave }}" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};outline-offset:-2px" style-focus="outline:2px solid #3E000C"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:{{ n.row.flood }};background:#3E000C;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:{{ n.row.tc }};transition:color 0.4s ease;">{{ n.label }}</span><span style="display:flex;color:{{ n.row.ac }};transform:{{ n.row.nudge }};transition:color 0.4s ease,transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-if>
-<sc-if value="{{ n.soon }}" hint-placeholder-val="{{ false }}"><div aria-disabled="true" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};cursor:default"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:inset(0 calc(100% - 4px) 0 0);background:#3E000C;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:rgba(35,31,32,0.5)">{{ n.label }}<span class="na-sr"> (coming soon)</span></span><span aria-hidden="true" style="display:flex;align-items:center"><span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:999px;color:rgba(35,31,32,0.68)">Soon</span></span></div></sc-if>
+<sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" onClick="{{ n.onClick }}" aria-current="{{ n.cur }}" onMouseEnter="{{ n.row.enter }}" onMouseLeave="{{ n.row.leave }}" onFocus="{{ n.row.enter }}" onBlur="{{ n.row.leave }}" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};outline-offset:-2px" style-focus="outline:2px solid #3E000C"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:{{ n.row.flood }};background:#DB3D1D;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:{{ n.row.tc }};transition:color 0.4s ease;">{{ n.label }}</span><span style="display:flex;color:{{ n.row.ac }};transform:{{ n.row.nudge }};transition:color 0.4s ease,transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-if>
+<sc-if value="{{ n.soon }}" hint-placeholder-val="{{ false }}"><div aria-disabled="true" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};cursor:default"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:inset(0 calc(100% - 4px) 0 0);background:#DB3D1D;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:rgba(35,31,32,0.5)">{{ n.label }}<span class="na-sr"> (coming soon)</span></span><span aria-hidden="true" style="display:flex;align-items:center"><span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:999px;color:rgba(35,31,32,0.68)">Soon</span></span></div></sc-if>
 </li>
 </sc-for>
 </ul>
@@ -155,15 +155,27 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- How We Can Help: read in place. The offering pages are parked (HELP_PAGES in the script). -->
 <section id="help" style="padding:clamp(23px,2.88vw,41px) 0 clamp(17px,2.16vw,29px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
+<hr aria-hidden="true" style="margin:0 0 clamp(32px,4vw,56px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 data-rv="h" style="margin:0 0 clamp(12px,1.4vw,18px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">How We Can Help</h2>
 <p data-rv="b" style="margin:0 0 clamp(28px,3vw,44px);font-size:clamp(17px,1.6vw,22px);line-height:1.55;color:rgba(35,31,32,0.86)">Commission one service or combine several.</p>
-<div style="border-top:1px solid rgba(35,31,32,0.14)">
+<div>
 <sc-for list="{{ offers }}" as="k" hint-placeholder-count="4">
-<div data-rv="r" data-rv-i="{{ k.i0 }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:clamp(10px,3vw,48px);align-items:baseline;padding:clamp(24px,3vw,40px) 0;border-bottom:1px solid rgba(35,31,32,0.14)">
-<h3 style="margin:0;display:flex;align-items:baseline;gap:clamp(16px,2.4vw,32px);min-width:0"><span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;font-weight:400;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span><span style="font-size:{{ m.titleFs }};font-weight:700;line-height:1.1;letter-spacing:-0.02em;color:#231F20">{{ k.name }}</span></h3>
-<div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-<p style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:#231F20;text-wrap:pretty">{{ k.line }}</p>
-<p style="margin:0;font-size:clamp(14px,1.15vw,16px);line-height:1.6;color:#3E000C;text-wrap:pretty">{{ k.list }}</p>
+<div data-rv="r" data-rv-i="{{ k.i0 }}">
+<h3 style="margin:0"><button type="button" id="{{ k.bid }}" aria-expanded="{{ k.exp }}" aria-controls="{{ k.pid }}" onClick="{{ k.toggle }}" onMouseEnter="{{ k.row.enter }}" onMouseLeave="{{ k.row.leave }}" onFocus="{{ k.row.enter }}" onBlur="{{ k.row.leave }}" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:space-between;gap:{{ m.hGap }};padding:{{ m.hPad }};border:none;border-radius:0;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer;outline-offset:-2px" style-focus="outline:2px solid #3E000C">
+<span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:{{ k.row.flood }};background:#3E000C;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span>
+<span style="display:flex;align-items:baseline;gap:clamp(16px,2.4vw,32px);min-width:0">
+<span style="flex:none;min-width:28px;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;font-weight:400;letter-spacing:0.08em;color:{{ k.row.mc }};transition:color 0.45s ease;">{{ k.n }}</span>
+<span style="font-size:{{ m.titleFs }};font-weight:700;line-height:1.1;letter-spacing:-0.02em;color:{{ k.row.tc }};transition:color 0.45s ease;">{{ k.name }}</span>
+</span>
+<span data-acc-icon="" aria-hidden="true" style="flex:none;position:relative;width:18px;height:18px;color:{{ k.row.ac }};transform:{{ k.spin }};transition:color 0.45s ease,transform 0.5s cubic-bezier(.22,1,.36,1);"><span style="position:absolute;left:0;top:8px;width:18px;height:1.75px;border-radius:2px;background:currentColor"></span><span style="position:absolute;left:8px;top:0;width:1.75px;height:18px;border-radius:2px;background:currentColor;transform:{{ k.bar }};transition:transform 0.5s cubic-bezier(.22,1,.36,1);"></span></span>
+</button></h3>
+<div id="{{ k.pid }}" role="region" aria-labelledby="{{ k.bid }}" aria-hidden="{{ k.hid }}" style="display:grid;grid-template-rows:{{ k.rows }};transition:grid-template-rows 0.55s cubic-bezier(.22,1,.36,1);">
+<div style="overflow:hidden;min-height:0">
+<div style="display:flex;flex-direction:column;gap:10px;padding:2px {{ m.accPadR }} clamp(22px,2.6vw,34px) {{ m.accIndent }};opacity:{{ k.op }};transform:{{ k.ty }};transition:opacity 0.45s ease,transform 0.55s cubic-bezier(.22,1,.36,1);">
+<p style="margin:0;max-width:640px;font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:#231F20;text-wrap:pretty">{{ k.line }}</p>
+<p style="margin:0;max-width:640px;font-size:clamp(14px,1.15vw,16px);line-height:1.6;color:#3E000C;text-wrap:pretty">{{ k.list }}</p>
+</div>
+</div>
 </div>
 </div>
 </sc-for>
@@ -174,6 +186,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- Our Clients in Action -->
 <section id="work" style="padding:clamp(26px,3.3vw,46px) 0 clamp(33px,4.05vw,54px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
+<hr aria-hidden="true" style="margin:0 0 clamp(32px,4vw,56px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 class="na-sr">Our Clients in Action</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
@@ -343,15 +356,14 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.hold }}" onBlur="{{ car.free }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" style="position:relative;width:100%;aspect-ratio:{{ car.ar }};background:{{ cs.heroBg }};overflow:hidden;touch-action:pan-y">
-<div aria-live="polite" style="display:flex;height:100%;transform:{{ car.x }};transition:transform 0.9s cubic-bezier(.22,1,.36,1);">
-<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hidden }}" style="position:relative;flex:0 0 100%;height:100%"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" decoding="async" draggable="false"></div></sc-for>
+<div data-pcar="" role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work. Drag, or use the arrow keys" tabindex="0" style="position:relative;width:100%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none">
+<div data-pcar-track="" style="display:flex;gap:{{ car.gap }};will-change:transform">
+<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" style="position:relative;flex:0 0 {{ car.w }};aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" decoding="async" style="position:absolute;top:0;left:-7%;width:114%;height:100%;object-fit:cover;display:block;pointer-events:none;will-change:transform"></div></sc-for>
 </div>
-<button type="button" onClick="{{ car.prev }}" aria-label="Previous slide" style="position:absolute;left:clamp(10px,1.6vw,20px);top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(254,254,236,0.7);border-radius:50%;background:rgba(35,31,32,0.35);color:#FEFEEC;cursor:pointer;transition:background 0.3s ease,color 0.3s ease;" style-hover="background:#FEFEEC;color:#3E000C"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:18px"><path d="m15 18-6-6 6-6"></path></svg></button>
-<button type="button" onClick="{{ car.next }}" aria-label="Next slide" style="position:absolute;right:clamp(10px,1.6vw,20px);top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(254,254,236,0.7);border-radius:50%;background:rgba(35,31,32,0.35);color:#FEFEEC;cursor:pointer;transition:background 0.3s ease,color 0.3s ease;" style-hover="background:#FEFEEC;color:#3E000C"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:18px"><path d="m9 18 6-6-6-6"></path></svg></button>
-<div style="position:absolute;left:0;right:0;bottom:clamp(6px,1vw,12px);display:flex;justify-content:center;gap:2px">
-<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;border:none;background:none;cursor:pointer"><span style="display:block;width:8px;height:8px;border-radius:999px;background:{{ sl.dc }};box-shadow:0 0 0 1px rgba(35,31,32,0.25);transform:{{ sl.ds }};transition:transform 0.4s cubic-bezier(.22,1,.36,1),background 0.4s ease;"></span></button></sc-for>
 </div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,14px)">
+<div style="display:flex;align-items:center;margin-left:-8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:28px;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.op }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
+<span aria-hidden="true" style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:12px;letter-spacing:0.12em;color:rgba(35,31,32,0.63)">{{ car.count }}</span>
 </div>
 </sc-if>
 </div>
@@ -362,14 +374,6 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 <section style="padding:clamp(12px,1.5vw,19px) 0 clamp(26px,3.15vw,44px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:{{ m.bGap }}">
-<sc-if value="{{ cs.hasMetrics }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
-<sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
-<div data-tilt="6" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
-<span aria-label="{{ x.v }}" style="position:relative;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ x.shown }}</span>
-<span style="position:relative;font-size:11px;color:rgba(35,31,32,0.7);letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap">{{ x.l }}</span>
-</div>
-</sc-for>
-</div></sc-if>
 <sc-for list="{{ cs.sections }}" as="s" hint-placeholder-count="5">
 <section data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(12px,3vw,48px)">
 <h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">{{ s.title }}</h2>
@@ -384,6 +388,17 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(35,31,32,0.63)">Client name / Designation / {{ cs.client }}</span>
 </section>
 </sc-if>
+<sc-if value="{{ cs.hasMetrics }}" hint-placeholder-val="{{ true }}"><div>
+<hr aria-hidden="true" style="margin:clamp(8px,1.2vw,16px) 0 clamp(28px,3.4vw,44px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
+<div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
+<sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
+<div data-tilt="6" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
+<span aria-label="{{ x.v }}" style="position:relative;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ x.shown }}</span>
+<span style="position:relative;font-size:11px;color:rgba(35,31,32,0.7);letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap">{{ x.l }}</span>
+</div>
+</sc-for>
+</div>
+</div></sc-if>
 </div>
 </section>
 </article>
@@ -457,7 +472,7 @@ const OFFERS = [
 ];
 const CASES = [
   { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-hero.webp', thumbBg:'#FCBD33', fx:'50%', fy:'48%',
-    hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33', logo:'assets/clients/chuk-logo-black.webp',
+    hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33',
     alt:'Illustration of a CHUK three-compartment compostable tray, embossed with the CHUK logo and “100% compostable”, on a yellow background',
     metrics:[{v:'$284K → $714K',l:'B2C Revenue',count:true},{v:'Over 150%',l:'YoY Growth',count:true}],
     scope:['Customer Segmentation','Consumer Research','Pricing','Route-to-Market'],
@@ -476,11 +491,11 @@ const CASES = [
       {label:'Outcome', text:'Valuecent became the first firm to own that category, giving the business an institutional voice of its own. A longer trajectory, offered past the scope of the mandate, is now taking hold: advisory is becoming a standalone offering, with PROWESS carrying the positioning into visual identity and the website.'}],
     services:['brand-strategy','customer-market-research'] },
   { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh-glass.webp', thumbBg:'#43020F', fx:'50%', fy:'38%',
-    hero:'assets/clients/posh-gosh-slide-1.jpg', heroBg:'#2A1A0C', still:true,
+    hero:'assets/clients/posh-gosh-work-1.jpg', heroBg:'#2A1A0C', still:true,
     slides:[
-      { src:'assets/clients/posh-gosh-slide-1.jpg', alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”' },
-      { src:'assets/clients/posh-gosh-slide-28.jpg', alt:'Three pint glasses wrapped in Posh Gosh stickers: Party Crew, the Posh Gosh bottle-cap badge and Good Beer Only' },
-      { src:'assets/clients/posh-gosh-slide-29.jpg', alt:'A skateboard deck carrying Posh Gosh stickers, among them Sink A Few, Party Crew and Good Beer Only' }],
+      { src:'assets/clients/posh-gosh-work-1.jpg', alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”' },
+      { src:'assets/clients/posh-gosh-work-28.jpg', alt:'Three pint glasses wrapped in Posh Gosh stickers: Party Crew, the Posh Gosh bottle-cap badge and Good Beer Only' },
+      { src:'assets/clients/posh-gosh-work-29.jpg', alt:'A skateboard deck carrying Posh Gosh stickers, among them Sink A Few, Party Crew and Good Beer Only' }],
     alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”',
     metrics:[{v:'UK',l:'Market'},{v:'0 → 1',l:'Brand Build',count:true}],
     scope:['Consumer Research','Brand Naming','Positioning','Go-to-Market'],
@@ -496,7 +511,7 @@ const ALIAS = { 'what-we-do':'how-we-can-help', 'case-studies':'clients' };
 
 class Component extends DCLogic {
   state = { route: { path: '/', parts: [] }, navOpen:false, hdrHidden:false, hdrDark:false, scrolled:false, marked:false, footerH:0,
-            enq:'', msg:'', enqNote:'', enqBad:false, hover:{}, countAt:{}, slide:0, w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
+            enq:'', msg:'', enqNote:'', enqBad:false, hover:{}, countAt:{}, slide:0, openHelp:-1, w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
   _lastY = 0;
 
   _parse() {
@@ -622,17 +637,75 @@ class Component extends DCLogic {
     this._scanReveal();
     this._formScan();
     this._globeScan();
+    this._pcarScan();
     this._initTilt();
     this._initParticles();
-    // Carousel (cases with slides): advances every 6s while on screen, unless hovered, focused or reduced motion.
-    this._carT = setInterval(() => {
-      if (this._reduce || this._carHold || document.hidden) return;
-      const c = CASES.find(x => x.slug === this.state.route.parts[1]);
-      if (this.state.route.parts[0] === 'clients' && c && c.slides) this._slideTo(this.state.slide + 1);
-    }, 6000);
   }
 
-  _slideTo(i) { const c = CASES.find(x => x.slug === this.state.route.parts[1]), n = c && c.slides ? c.slides.length : 0; if (n) this.setState({ slide: ((i % n) + n) % n }); }
+  // Parallax carousel (cases with slides): drag or swipe the strip, or use the arrow keys; it settles on the
+  // nearest slide. Inside each slide the image drifts against the drag, so the work reads in depth.
+  // Pointer handling and painting stay off React state for 60fps; only the settled index is stored (dots).
+  _pcarScan() {
+    document.querySelectorAll('[data-pcar]').forEach(el => {
+      if (el._pc) return;
+      const track = el.querySelector('[data-pcar-track]'); if (!track) return;
+      const st = { x: 0, target: 0, raf: 0, drag: null, i: 0 };
+      const slides = () => [...track.children];
+      const maxX = () => Math.max(0, track.scrollWidth - el.clientWidth);
+      const posOf = i => { const sl = slides()[i]; return sl ? Math.min(maxX(), sl.offsetLeft) : 0; };
+      const nearest = x => { let best = 0, d = Infinity; slides().forEach((_, k) => { const dk = Math.abs(posOf(k) - x); if (dk < d) { d = dk; best = k; } }); return best; };
+      const paint = () => {
+        track.style.transform = 'translate3d(' + (-st.x).toFixed(2) + 'px,0,0)';
+        const cw = el.clientWidth;
+        slides().forEach(sl => {
+          const img = sl.firstElementChild; if (!img) return;
+          const off = sl.offsetLeft - st.x + sl.offsetWidth / 2 - cw / 2, lim = sl.offsetWidth * 0.07;
+          img.style.transform = 'translate3d(' + Math.max(-lim, Math.min(lim, -off * 0.14)).toFixed(2) + 'px,0,0)';
+        });
+      };
+      const animate = () => {
+        st.raf = 0; const d = st.target - st.x;
+        st.x = (this._reduce || Math.abs(d) < 0.5) ? st.target : st.x + d * 0.12;
+        paint(); if (st.x !== st.target) st.raf = requestAnimationFrame(animate);
+      };
+      const go = (i) => {
+        const n = slides().length; i = Math.max(0, Math.min(n - 1, i)); st.i = i; st.target = posOf(i);
+        if (!st.raf) st.raf = requestAnimationFrame(animate);
+        if (this.state.slide !== i) this.setState({ slide: i });
+      };
+      el.addEventListener('pointerdown', e => {
+        if (e.button) return;
+        st.drag = { x0: e.clientX, y0: e.clientY, s0: st.x, t0: performance.now(), moved: false, id: e.pointerId };
+      });
+      el.addEventListener('pointermove', e => {
+        const d = st.drag; if (!d) return;
+        const dx = e.clientX - d.x0;
+        if (!d.moved) {
+          if (Math.abs(dx) < 6) return;
+          if (Math.abs(e.clientY - d.y0) > Math.abs(dx)) { st.drag = null; return; }
+          d.moved = true; try { el.setPointerCapture(d.id); } catch (_) {}
+          cancelAnimationFrame(st.raf); st.raf = 0; el.style.cursor = 'grabbing';
+        }
+        const m = maxX(); let x = d.s0 - dx;
+        if (x < 0) x *= 0.3; else if (x > m) x = m + (x - m) * 0.3;
+        st.x = st.target = x; paint();
+      });
+      const end = e => {
+        const d = st.drag; st.drag = null; el.style.cursor = ''; if (!d || !d.moved) return;
+        const dx = e.clientX - d.x0, v = dx / Math.max(1, performance.now() - d.t0);
+        go(Math.abs(v) > 0.45 && Math.abs(dx) > 30 ? st.i + (dx < 0 ? 1 : -1) : nearest(st.x));
+      };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(st.i + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(st.i - 1); }
+      });
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { if (!el.isConnected) return ro.disconnect(); st.x = st.target = posOf(st.i); paint(); }) : null;
+      if (ro) ro.observe(el);
+      el._pc = { go };
+      paint();
+    });
+  }
 
   // Valuecent's case hero and its client thumbnails carry a live globe (assets/illustrations/valuecent-globe.js)
   // on a canvas over the still. The script loads only when such a canvas is shown; under reduced motion it
@@ -758,6 +831,7 @@ class Component extends DCLogic {
     this._scanReveal();
     this._formScan();
     this._globeScan();
+    this._pcarScan();
     if (!this._settled && this._rebuild && prev && prev.markHeight !== this.props.markHeight) requestAnimationFrame(() => this._rebuild());
   }
 
@@ -857,7 +931,6 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    clearInterval(this._carT);
     window.removeEventListener('hashchange', this._go);
     window.removeEventListener('keydown', this._onKey);
     window.removeEventListener('resize', this._onResize);
@@ -906,6 +979,23 @@ class Component extends DCLogic {
     const h = this._hov(key), lit = on || h.lit;
     return { ...h, flood: lit ? 'inset(0 0 0 0)' : 'inset(0 calc(100% - 4px) 0 0)', floodR: lit ? 'inset(0 0 0 0)' : 'inset(0 0 0 calc(100% - 4px))', tc: lit ? '#FEFEEC' : '#231F20', mc: lit ? 'rgba(254,254,236,0.72)' : 'rgba(35,31,32,0.68)', ac: lit ? '#FEFEEC' : 'rgba(35,31,32,0.35)', nudge: lit ? 'translateX(4px)' : 'none' };
   }
+  // A few small specks burst from the accordion icon when a row opens or closes, in the icon's own colour.
+  _burst(host) {
+    if (this._reduce || !host || !host.animate) return;
+    const r = host.getBoundingClientRect(), col = getComputedStyle(host).color;
+    const layer = document.createElement('span'); layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'position:fixed;left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height / 2) + 'px;width:0;height:0;pointer-events:none;z-index:150';
+    document.body.appendChild(layer);
+    const anims = [];
+    for (let i = 0; i < 9; i++) {
+      const d = document.createElement('span'), ang = (i / 9) * Math.PI * 2 + Math.random() * 0.6, dist = 16 + Math.random() * 14, sz = 2 + Math.random() * 2;
+      d.style.cssText = 'position:absolute;left:' + (-sz / 2) + 'px;top:' + (-sz / 2) + 'px;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:' + col;
+      layer.appendChild(d);
+      anims.push(d.animate([{ transform: 'translate(0,0) scale(1)', opacity: 0.9 }, { transform: 'translate(' + (Math.cos(ang) * dist).toFixed(1) + 'px,' + (Math.sin(ang) * dist).toFixed(1) + 'px) scale(0.3)', opacity: 0 }],
+        { duration: 520 + Math.random() * 220, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }));
+    }
+    Promise.all(anims.map(a => a.finished)).then(() => layer.remove(), () => layer.remove());
+  }
   // Card link: the title underline grows and the arrow nudges.
   _card(key) {
     const h = this._hov(key);
@@ -936,7 +1026,10 @@ class Component extends DCLogic {
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
       metrics: c.metrics.map(m => ({ ...m, shown: counted(m, c.slug) })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
-    const offers = OFFERS.map((o, i) => ({ ...o, i0: i }));
+    const offers = OFFERS.map((o, i) => { const open = s.openHelp === i; return { ...o, i0: i, row: this._row('offer-' + i, false),
+      bid: 'offer-h-' + i, pid: 'offer-p-' + i, exp: open ? 'true' : 'false', hid: open ? undefined : 'true',
+      rows: open ? '1fr' : '0fr', op: open ? '1' : '0', ty: open ? 'none' : 'translateY(-6px)', spin: open ? 'rotate(180deg)' : 'none', bar: open ? 'scaleY(0)' : 'none',
+      toggle: (e) => { const ic = e.currentTarget.querySelector('[data-acc-icon]'); this.setState(x => ({ openHelp: x.openHelp === i ? -1 : i })); this._burst(ic); } }; });
 
     const curCat = p[0] === 'how-we-can-help' && p[1] ? cats.find(c => c.slug === p[1]) : null;
     const curCaseI = p[0] === 'clients' && p[1] ? cases.findIndex(c => c.slug === p[1]) : -1;
@@ -960,12 +1053,9 @@ class Component extends DCLogic {
       services: curCase.services.map(sl => cats.find(c => c.slug === sl)).map(c => ({ name:c.name, href:c.href })) }
       : { metrics: [], sections: [], scope: [], services: [], tags: [] };
     const slides = curCase && curCase.slides ? curCase.slides : [], si = slides.length ? s.slide % slides.length : 0;
-    const car = { ar: narrow ? '1485/1050' : '16/7', x: 'translateX(' + (-100 * si) + '%)',
-      hold: () => { this._carHold = true; }, free: () => { this._carHold = false; },
-      prev: () => this._slideTo(si - 1), next: () => this._slideTo(si + 1),
-      down: (e) => { this._swX = e.clientX; }, up: (e) => { const dx = e.clientX - (this._swX == null ? e.clientX : this._swX); this._swX = null; if (Math.abs(dx) > 40) this._slideTo(si + (dx < 0 ? 1 : -1)); },
-      slides: slides.map((sl, j) => ({ ...sl, label: (j + 1) + ' of ' + slides.length, dot: 'Show slide ' + (j + 1) + ' of ' + slides.length, hidden: j === si ? undefined : 'true',
-        cur: j === si ? 'true' : undefined, ds: j === si ? 'scale(1.4)' : 'none', dc: j === si ? '#FEFEEC' : 'rgba(254,254,236,0.55)', go: () => this._slideTo(j) })) };
+    const car = { w: narrow ? '86%' : '62%', gap: narrow ? '12px' : '20px', count: String(si + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0'),
+      slides: slides.map((sl, j) => ({ ...sl, label: (j + 1) + ' of ' + slides.length, dot: 'Show slide ' + (j + 1) + ' of ' + slides.length,
+        cur: j === si ? 'true' : undefined, op: j === si ? '1' : '0.25', go: () => { const el = document.querySelector('[data-pcar]'); if (el && el._pc) el._pc.go(j); } })) };
 
     const crumbs = this._crumbs(s.route).map((b, i, a) => ({ ...b, sepD: i ? 'inline' : 'none', cur: i === a.length - 1 ? 'page' : undefined, color: i === a.length - 1 ? '#231F20' : 'rgba(35,31,32,0.63)' }));
 
@@ -1006,6 +1096,8 @@ class Component extends DCLogic {
         cardPad: narrow ? 'clamp(18px,4vw,26px) clamp(16px,4vw,22px)' : 'clamp(24px,2.6vw,32px) clamp(22px,2.4vw,30px)',
         cardMinH: narrow ? 'unset' : 'clamp(100px,10vw,120px)', cardOvf: narrow ? 'visible' : 'hidden',
         scopeGap: narrow ? '8px' : '10px',
+        accIndent: narrow ? 'calc(clamp(14px,3.5vw,20px) + 28px + clamp(16px,2.4vw,32px))' : 'calc(clamp(20px,3vw,40px) + 28px + clamp(16px,2.4vw,32px))',
+        accPadR: narrow ? 'clamp(14px,3.5vw,20px)' : 'clamp(20px,3vw,40px)',
         pillPad: narrow ? '7px 14px' : '9px 17px', pillFs: narrow ? 'clamp(12px,3.2vw,13px)' : 'clamp(12px,1.05vw,13px)', pillWs: narrow ? 'normal' : 'nowrap',
         labelFs: narrow ? 'clamp(13px,3.5vw,15px)' : 'clamp(13px,1.1vw,15px)',
         bodyFs: narrow ? 'clamp(14px,3.7vw,16px)' : 'clamp(15px,1.2vw,17px)',
