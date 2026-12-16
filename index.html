@@ -240,7 +240,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
 <article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start">
-<a href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:#3E000C;overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
+<a href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span>
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s;" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
@@ -264,7 +264,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 </div>
 </section>
-<div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:#3E000C;overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
+<div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
 <section style="padding:clamp(17px,2.1vw,29px) 0 clamp(12px,1.5vw,19px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 data-rv="h" style="margin:0 0 clamp(28px,3vw,44px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">What’s included</h2>
@@ -418,16 +418,16 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 const SITE = 'https://nishaan-a.com';
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const CATS = [
-  { slug:'growth-strategy', n:'01', name:'Growth Strategy', img:'assets/illustrations/web/growth-strategy.jpg?v=2', ratio:'4/3', fx:'29%', fy:'82%',
+  { slug:'growth-strategy', n:'01', name:'Growth Strategy', img:'assets/illustrations/web/growth-strategy.jpg?v=3', bg:'#DB3D1D', ratio:'4/3', fx:'29%', fy:'82%',
     alt:'Growth from one origin: every route branches out from a single point into hubs and markets',
     services:['Go-to-Market Strategy','Route-to-Market Strategy','Market Entry','Pricing Strategy','Sales & Distribution Strategy','Customer Retention'], cases:['chuk','posh-gosh'] },
-  { slug:'customer-market-research', n:'02', name:'Customer & Market Research', img:'assets/illustrations/web/customer-market-research.jpg?v=2', ratio:'4/3', fx:'48%', fy:'55%',
+  { slug:'customer-market-research', n:'02', name:'Customer & Market Research', img:'assets/illustrations/web/customer-market-research.jpg?v=3', bg:'#FAF1CA', ratio:'4/3', fx:'48%', fy:'55%',
     alt:'Market map: a population resolving into four customer segments, each ringed by density contours',
     services:['Customer Research & Segmentation','Customer Profiles','Market Sizing','Competitor Analysis','Consumer Research','Pricing Research','Market Entry Assessment'], cases:['chuk','valuecent','posh-gosh'] },
-  { slug:'brand-strategy', n:'03', name:'Brand Strategy', img:'assets/illustrations/web/brand-strategy.jpg?v=2', ratio:'4/3', fx:'50%', fy:'49%',
+  { slug:'brand-strategy', n:'03', name:'Brand Strategy', img:'assets/illustrations/web/brand-strategy.jpg?v=3', bg:'#3E000C', ratio:'4/3', fx:'50%', fy:'49%',
     alt:'Three overlapping positioning territories with the brand at the point all three share',
     services:['Brand Positioning','Brand Architecture','Naming','Rebranding','Brand Audit'], cases:['valuecent','posh-gosh'] },
-  { slug:'ai-data', n:'04', name:'AI & Data', img:'assets/illustrations/web/ai-data.jpg?v=2', ratio:'4/3', fx:'50%', fy:'34%',
+  { slug:'ai-data', n:'04', name:'AI & Data', img:'assets/illustrations/web/ai-data.jpg?v=3', bg:'#0B0A23', ratio:'4/3', fx:'50%', fy:'34%',
     alt:'Interconnected server racks on parallel data lanes that converge on a single point',
     services:['AI Strategy','AI Adoption','Business Automation','Data & Analytics'], cases:[] },
 ];

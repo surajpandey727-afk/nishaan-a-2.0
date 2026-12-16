@@ -9,8 +9,14 @@ One file per offering serves both places it appears:
 So every canvas is 2400x1050 (16:7) and the subject sits inside the centred 1400x1050 (4:3)
 safe zone; the outer bands carry only background texture. Rendered at 2x and downsampled.
 
-Style follows the earlier set: ox-blood field (#3E000C) with a soft central pool of light,
-ivory linework with a faint glow, small node dots.
+Each offering has its own field colour (FIELD below) with a soft pool of light and a faint
+edge falloff; linework is ivory on the dark fields and ox-blood on the light one, with a faint glow.
+  growth-strategy           tangerine    #DB3D1D
+  customer-market-research  buttercream  #FAF1CA  (ox-blood ink, tangerine centroids)
+  brand-strategy            ox-blood     #3E000C
+  ai-data                   royal blue   #0B0A23
+Keep the `bg` values in CATS (nishaan-a Site.dc.html) in step with FIELD so the image frame
+matches the art while it loads and forms.
 """
 from pathlib import Path
 import math
@@ -23,6 +29,16 @@ W, H = 2400, 1050
 S = 2                                   # supersample
 OX = np.array([62, 0, 12], float)
 IVORY = np.array([247, 239, 236], float)
+TANGERINE = np.array([219, 61, 29], float)
+BUTTERCREAM = np.array([250, 241, 202], float)
+ROYAL = np.array([11, 10, 35], float)
+# field colour, colour added at the centre of the light pool, colour the edges fall off to
+FIELD = {
+    'growth-strategy': (TANGERINE, np.array([9, 6, 3]), np.array([-30, -14, -6])),
+    'customer-market-research': (BUTTERCREAM, np.array([3, 6, 14]), np.array([-10, -16, -26])),
+    'brand-strategy': (OX, np.array([1, 0.72, 0.8]), np.array([0, 0, 0])),        # pool scaled by k
+    'ai-data': (ROYAL, np.array([7, 7, 18]), np.array([-3, -3, -9])),
+}
 
 
 class Ink:
@@ -53,10 +69,12 @@ class Ink:
         return np.asarray(small).astype(float) / 255.0
 
 
-def background(cx=1200, cy=500, sigma=620, amp=22):
+def background(name, cx=1200, cy=500, sigma=620, k=1.0):
+    base, pool, edge = FIELD[name]
     yy, xx = np.mgrid[0:H, 0:W].astype(float)
     g = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * sigma ** 2))
-    return OX + g[..., None] * np.array([amp, amp * 0.72, amp * 0.8])
+    r = np.clip(np.hypot((xx - cx) / (W * 0.62), (yy - cy) / (H * 0.85)), 0, 1) ** 2
+    return base + g[..., None] * pool * k + r[..., None] * edge
 
 
 def glow(a, r=7, k=0.45):
@@ -64,11 +82,13 @@ def glow(a, r=7, k=0.45):
     return np.asarray(im).astype(float) / 255.0 * k
 
 
-def finish(bg, a, name, extra=None, q=86):
-    a = np.clip(a + glow(a), 0, 1)
-    out = bg + (IVORY - bg) * a[..., None]
-    if extra is not None:
-        out = out + extra
+def finish(bg, a, name, ink=IVORY, glow_k=0.45, accents=(), q=86):
+    """accents: extra (alpha, colour) inks laid over the main one."""
+    a = np.clip(a + glow(a, k=glow_k), 0, 1)
+    out = bg + (ink - bg) * a[..., None]
+    for aa, col in accents:
+        aa = np.clip(aa + glow(aa, 5, 0.35), 0, 1)
+        out = out + (col - out) * aa[..., None]
     rng = np.random.default_rng(3)
     out = out + rng.normal(0, 1.1, (H, W))[..., None]          # fine grain, avoids banding
     Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8)).save(OUT / f'{name}.jpg', quality=q, optimize=True, progressive=True)
@@ -114,50 +134,71 @@ def growth():
         ink.dot(hx, hy, 7.5, 1.0)
     ink.ring(*O, 22, 1.6, 0.55)
     ink.dot(*O, 11, 1.0)
-    finish(background(1150, 540), ink.alpha(), 'growth-strategy')
+    finish(background('growth-strategy', 1150, 540), ink.alpha(), 'growth-strategy')
 
 
 # ---------------------------------------------------------------- B. Customer & Market Research
 def research():
     """A population resolving into four segments with density contours. No grid, no axes,
-    and no bottom-left -> top-right connector."""
+    and no bottom-left -> top-right connector. Drawn large: the inner contours fill the 4:3
+    listing crop and the outer ones run off its edges."""
     rng = np.random.default_rng(5)
-    ink = Ink()
+    ink, acc = Ink(), Ink()
     # faint ambient population across the whole canvas
-    for _ in range(900):
-        ink.dot(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0.8, 1.5), rng.uniform(0.08, 0.22))
+    for _ in range(1500):
+        ink.dot(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0.9, 1.9), rng.uniform(0.07, 0.2))
     clusters = [  # centre, base radii, tilt, count
-        ((1150, 575), (178, 96), -0.10, 1500),
-        ((835, 315), (118, 74), -0.12, 820),
-        ((1560, 300), (114, 72), 0.08, 820),
-        ((1555, 790), (126, 70), -0.06, 860),
+        ((1135, 600), (262, 142), -0.10, 3600),
+        ((690, 235), (172, 108), -0.12, 1900),
+        ((1735, 205), (166, 104), 0.08, 1900),
+        ((1730, 880), (184, 102), -0.06, 2000),
     ]
 
-    def ell(c, r, tilt, s):
-        t = np.linspace(0, 2 * math.pi, 240)
-        x, y = r[0] * s * np.cos(t), r[1] * s * np.sin(t)
-        ct, st = math.cos(tilt), math.sin(tilt)
-        return [(c[0] + x[i] * ct - y[i] * st, c[1] + x[i] * st + y[i] * ct) for i in range(len(t))]
-
-    def edge(c, r, tilt, toward, s=1.0):
-        ang = math.atan2(toward[1] - c[1], toward[0] - c[0]) - tilt
-        x, y = r[0] * s * math.cos(ang), r[1] * s * math.sin(ang)
+    def pt(c, tilt, x, y):
         ct, st = math.cos(tilt), math.sin(tilt)
         return (c[0] + x * ct - y * st, c[1] + x * st + y * ct)
 
-    # connectors between segments (inner-contour edge to edge), kept faint
+    def ell(c, r, tilt, s, t0=0.0, t1=2 * math.pi, n=320):
+        t = np.linspace(t0, t1, n)
+        return [pt(c, tilt, r[0] * s * math.cos(v), r[1] * s * math.sin(v)) for v in t]
+
+    def edge(c, r, tilt, toward, s=1.0):
+        ang = math.atan2(toward[1] - c[1], toward[0] - c[0]) - tilt
+        return pt(c, tilt, r[0] * s * math.cos(ang), r[1] * s * math.sin(ang))
+
+    # connectors between segments (inner-contour edge to edge), kept faint, with a midpoint node
     for i, j in ((1, 0), (0, 3), (2, 3)):
         a, b = clusters[i], clusters[j]
-        ink.line([edge(a[0], a[1], a[2], b[0]), edge(b[0], b[1], b[2], a[0])], 1.1, 0.28)
+        p, q = edge(a[0], a[1], a[2], b[0]), edge(b[0], b[1], b[2], a[0])
+        ink.line([p, q], 1.4, 0.3)
+        ink.ring((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, 6, 1.3, 0.45)
+
     for c, r, tilt, n in clusters:
-        for s, a, w in ((2.1, 0.22, 1.1), (1.55, 0.34, 1.2), (1.0, 0.62, 1.5)):
-            ink.line(ell(c, r, tilt, s), w, a)
-        g = rng.normal(0, 1, (n, 2)) * np.array([r[0] * 0.62, r[1] * 0.62])
-        ct, st = math.cos(tilt), math.sin(tilt)
+        # outer contour dashed, then two solid contours stepping up in strength
+        for k in range(72):
+            if k % 2 == 0:
+                t0 = k * 2 * math.pi / 72
+                ink.line(ell(c, r, tilt, 2.15, t0, t0 + 2 * math.pi / 72, 8), 1.3, 0.24)
+        for s_, a_, w_ in ((1.6, 0.36, 1.5), (1.0, 0.7, 2.0)):
+            ink.line(ell(c, r, tilt, s_), w_, a_)
+        # tick marks round the middle contour, like a measured instrument
+        for k in range(48):
+            v = k * 2 * math.pi / 48
+            p1 = pt(c, tilt, r[0] * 1.6 * math.cos(v), r[1] * 1.6 * math.sin(v))
+            p2 = pt(c, tilt, r[0] * (1.6 + (0.09 if k % 4 == 0 else 0.045)) * math.cos(v),
+                    r[1] * (1.6 + (0.09 if k % 4 == 0 else 0.045)) * math.sin(v))
+            ink.line([p1, p2], 1.2, 0.42 if k % 4 == 0 else 0.28)
+        # the population: dense core, sparse halo
+        g = rng.normal(0, 1, (n, 2)) * np.array([r[0] * 0.6, r[1] * 0.6])
         for gx, gy in g:
             d = math.hypot(gx / r[0], gy / r[1])
-            ink.dot(c[0] + gx * ct - gy * st, c[1] + gx * st + gy * ct, rng.uniform(1.1, 2.3), float(np.clip(1.05 - d * 0.42, 0.25, 1)))
-    finish(background(1150, 540), ink.alpha(), 'customer-market-research')
+            x, y = pt(c, tilt, gx, gy)
+            ink.dot(x, y, rng.uniform(1.3, 2.9) * (1.15 if d < 0.5 else 1), float(np.clip(1.02 - d * 0.4, 0.22, 0.95)))
+        # centroid: tangerine marker with a fine ox ring
+        acc.dot(*c, 8.5, 1.0)
+        ink.ring(*c, 20, 1.6, 0.8)
+    bg = background('customer-market-research', 1180, 560, 700)
+    finish(bg, ink.alpha(), 'customer-market-research', ink=OX, glow_k=0.18, accents=[(acc.alpha(), TANGERINE)])
 
 
 # ---------------------------------------------------------------- C. Brand Strategy
@@ -180,7 +221,7 @@ def brand():
         ink.ring(cx, cy, R, 2.0, 0.62)
     ink.ring(*C, 30, 1.8, 0.85)
     ink.dot(*C, 13, 1.0)
-    bg = background(1200, 515, 560, 20)
+    bg = background('brand-strategy', 1200, 515, 560, 20)
     bg = bg + (IVORY - bg) * np.clip(fill, 0, 1)[..., None]
     # soft bloom behind the centre dot
     bloom = np.exp(-((xx - C[0]) ** 2 + (yy - C[1]) ** 2) / (2 * 70 ** 2)) * 0.22
@@ -247,7 +288,7 @@ def ai_data():
 
     ink.ring(*V, 24, 1.6, 0.65)
     ink.dot(*V, 10, 1.0)
-    bg = background(1200, 380, 560, 26)
+    bg = background('ai-data', 1200, 380, 560, 1.0)
     yy, xx = np.mgrid[0:H, 0:W].astype(float)
     halo = np.exp(-((xx - V[0]) ** 2 + (yy - V[1]) ** 2) / (2 * 85 ** 2)) * 0.2
     bg = bg + (IVORY - bg) * halo[..., None]

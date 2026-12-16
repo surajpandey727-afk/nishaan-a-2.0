@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-16 (offering colours)
+- How We Can Help art on its own fields: Growth tangerine, Research buttercream, Brand unchanged, AI & Data royal blue; frames match via CATS bg
+- Research redrawn larger and richer: fills the 4:3 listing crop, dashed outer contours, measured tick rings, tangerine centroids
+
 ### Sync 2026-12-16 (third refinement pass)
 - Section separators removed site-wide (home included); section spacing +20%; "Work delivered" heading removed, pills kept as a labelled list
 - Offering illustrations redrawn by assets/illustrations/build_offerings.py: Growth (all lines from one origin), Research (no grid, no long diagonal), Brand (three circles, dot at the common centre), AI & Data (linked racks, lanes converging on one point)
