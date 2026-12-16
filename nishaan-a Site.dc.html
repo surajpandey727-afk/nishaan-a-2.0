@@ -30,15 +30,18 @@ a:hover{color:#3E000C}
    (soft radial reveal from a per-image origin), then stays still. Thumbnails do not animate on their own. */
 @property --r{syntax:'<percentage>';inherits:false;initial-value:160%}
 .na-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* Only the Clients section tilts: the cards on the clients list and the metric cards on case pages lean in 3D
-   under a mouse or pen, with a soft glare that follows the pointer. Home and offering-page cards, standalone
-   images and illustrations never carry data-tilt. Touch and reduced motion: flat. */
+/* Only the metric cards on case pages tilt: they lean in 3D under a mouse or pen, with a soft glare that
+   follows the pointer. Client cards (home, offering pages, clients list), images and illustrations never
+   carry data-tilt. Touch and reduced motion: flat. */
 [data-tilt]{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
 [data-tilt].is-tilt{transition:transform .16s ease-out}
 [data-tilt]::after{content:;"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
 [data-tilt].is-tilt::after{opacity:1}
 [data-form-state=;"wait"] .na-art{opacity:0}
 [data-form-state="run"] .na-art{-webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r));mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r))}
+/* How We Can Help listing, once it stacks to one column (below ~905px): every offering reads image, then
+   number, title and services, with clear air before the next one. Desktop keeps the alternating zig-zag. */
+@media(max-width:904px){.na-help{gap:clamp(56px,12vw,80px)!important}.na-help>article{gap:clamp(18px,4.5vw,26px)!important}.na-help-art{order:0!important}}
 .na-vp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s ease,text-decoration-color .3s ease}
 a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:currentColor}
 @media(prefers-reduced-motion:reduce){[data-tilt]{transform:none!important}[data-tilt]::after{display:none}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
@@ -115,11 +118,11 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </div>
 <div style="max-width:1180px;width:100%;margin:clamp(32px,3.6vw,52px) auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,28px)">
-<a href="#/" aria-label="nishaan-a, home" style="display:block"><img src="public/brand/logo_ivory_crop.png" alt="" style="height:clamp(44px,4.2vw,58px);width:auto;display:block"></a>
-<a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" aria-label="nishaan-a on LinkedIn (opens in a new tab)" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;opacity:0.9;transition:opacity 0.25s;" style-hover="opacity:1"><span style="display:block;width:30px;height:30px;border-radius:9px;overflow:hidden;line-height:0"><iframe src="public/vendor/brand-orb-linkedin.html" title="" aria-hidden="true" tabindex="-1" sandbox="allow-scripts" loading="lazy" style="display:block;width:56px;height:56px;border:0;background:#050608;transform:scale(0.5357);transform-origin:0 0;pointer-events:none;filter:brightness(2) saturate(1.15)"></iframe></span></a>
-<a href="#/privacy/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.16em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Privacy</a>
-<a href="#/terms/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.16em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Terms</a>
-<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.08em">© 2026 nishaan-a. All rights reserved.</span>
+<a href="#/" aria-label="nishaan-a, home" style="display:block"><img src="public/brand/logo_ivory_crop.png" alt="" style="height:40px;width:auto;display:block"></a>
+<a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" aria-label="nishaan-a on LinkedIn (opens in a new tab)" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;opacity:0.9;transition:opacity 0.25s;" style-hover="opacity:1"><span style="display:block;width:36px;height:36px;border-radius:10px;overflow:hidden;line-height:0"><iframe src="public/vendor/brand-orb-linkedin.html" title="" aria-hidden="true" tabindex="-1" sandbox="allow-scripts" loading="lazy" style="display:block;width:56px;height:56px;border:0;background:#050608;transform:scale(0.6429);transform-origin:0 0;pointer-events:none;filter:brightness(2) saturate(1.15)"></iframe></span></a>
+<a href="#/privacy/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Privacy</a>
+<a href="#/terms/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Terms</a>
+<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.06em">© 2026 nishaan-a. All rights reserved.</span>
 </div>
 </div>
 </footer>
@@ -152,24 +155,6 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 
-<!-- Our Clients in Action -->
-<section id="work" style="padding:clamp(26px,3.3vw,46px) 0 clamp(22px,2.7vw,36px)">
-<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<h2 class="na-sr">Our Clients in Action</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
-<sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
-<a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
-<div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
-<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
-</div>
-<span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
-<span class="na-vp" style="font-size:16px">View project<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
-</a>
-</sc-for>
-</div>
-</div>
-</section>
-
 <!-- How We Can Help -->
 <section style="padding:clamp(23px,2.88vw,41px) 0 clamp(17px,2.16vw,29px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
@@ -186,6 +171,25 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <span style="flex:none;display:flex;color:{{ k.row.ac }};transform:{{ k.row.nudge }};transition:color 0.45s ease,transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:clamp(18px,1.6vw,22px)"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
 </a>
 </div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Our Clients in Action -->
+<section id="work" style="padding:clamp(26px,3.3vw,46px) 0 clamp(22px,2.7vw,36px)">
+<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
+<h2 class="na-sr">Our Clients in Action</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
+<sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
+<a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
+<div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
+<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async" style="object-fit:{{ c.thumbFit }}">
+<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
+</div>
+<span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
+<span class="na-vp" style="font-size:16px">View project<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+</a>
 </sc-for>
 </div>
 </div>
@@ -238,10 +242,10 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 <section style="padding:0 0 clamp(22px,2.7vw,36px)">
-<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
+<div class="na-help" style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
 <article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start">
-<a href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
+<a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span>
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s;" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
@@ -287,7 +291,8 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-for list="{{ cat.caseCards }}" as="c" hint-placeholder-count="2">
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
 <div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
-<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
+<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async" style="object-fit:{{ c.thumbFit }}">
+<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
 </div>
 <span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
 <span class="na-vp" style="font-size:16px">View project<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
@@ -314,9 +319,10 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
-<a href="{{ c.href }}" data-tilt="3" style="--glare:rgba(255,246,238,0.14);position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
+<a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
 <div style="position:relative;aspect-ratio:16/8;min-height:280px;background:{{ c.thumbBg }};overflow:hidden">
-<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async">
+<img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async" style="object-fit:{{ c.thumbFit }}">
+<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
 </div>
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <span style="font-size:clamp(32px,4.4vw,60px);font-weight:700;line-height:1;letter-spacing:-0.025em">{{ c.name }}</span>
@@ -342,7 +348,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </div>
 </section>
-<div data-form="" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div>
+<div data-form="{{ cs.form }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div>
 <section style="padding:clamp(12px,1.5vw,19px) 0 clamp(17px,2.1vw,29px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:{{ m.bGap }}">
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
@@ -433,8 +439,8 @@ const CATS = [
     services:['AI Strategy','AI Adoption','Business Automation','Data & Analytics'], cases:[] },
 ];
 const CASES = [
-  { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/illustrations/web/case-chuk.jpg', fx:'50%', fy:'48%',
-    hero:'assets/clients/chuk-plate.webp', heroAr:'1568/1003', heroBg:'#83AE4E', logo:'assets/clients/chuk-logo.webp',
+  { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-sun.webp', thumbBg:'#FEC545', thumbFit:'contain', fx:'50%', fy:'48%',
+    hero:'assets/clients/chuk-plate-sun.webp', heroAr:'1568/1003', heroBg:'#FEC545', logo:'assets/clients/chuk-logo.webp',
     alt:'A CHUK three-compartment compostable tray, embossed with the CHUK logo and “100% compostable”, on a green background',
     metrics:[{v:'$284K → $714K',l:'B2C Revenue',count:true},{v:'Over 150%',l:'YoY Growth',count:true},{v:'B2B → B2B + B2C',l:'Channel'}],
     scope:['Consumer Research','Qual/Quant Analysis','Growth Strategy','Pricing Strategy'],
@@ -443,7 +449,7 @@ const CASES = [
       {label:'Shift', text:'The B2B space was crowded, which resulted in lower margins for CHUK. So we set out to identify their actual buyer, across three cities, and what would justify a higher price. Willingness to pay rose sharply once functional and health-related quality criteria were met. That let the brand raise its prices instead of competing on cost, and shaped a distribution plan built around modern retail, market by market, with quick commerce as the interim channel while that presence grew.'},
       {label:'Outcome', text:'CHUK’s B2C revenue grew from roughly $284,000 to $714,000. PAKKA’s most recent public statements describe B2C as its fastest-growing channel, with continued growth expected ahead of B2B.'}],
     credit:'Fire & Waterr', services:['growth-strategy','customer-market-research'] },
-  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent.jpg?v=3', hero:'assets/illustrations/web/case-valuecent-hero.jpg', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
+  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent-hero.jpg', thumbBg:'#00193C', hero:'assets/illustrations/web/case-valuecent-hero.jpg', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
     alt:'A dotted globe on a deep blue field, with corridors arcing from India to offices in the UK, Netherlands, US and UAE and lighter routes reaching markets worldwide',
     metrics:[{v:'New',l:'Category Created'},{v:'~98%',l:'Client Retention',count:true},{v:'Tech Infra',l:'Underway'}],
     scope:['Structural Diagnosis','Competitive Intelligence','Category POV','Positioning Territories','Brand Framework'],
@@ -453,7 +459,7 @@ const CASES = [
       {label:'Outcome', text:'Valuecent became the first firm to own that category, giving the business an institutional voice of its own. A longer trajectory, offered past the scope of the mandate, is now taking hold: advisory is becoming a standalone offering, with PROWESS carrying the positioning into visual identity and the website.'}],
     services:['brand-strategy','customer-market-research'] },
   { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh.jpg', fx:'50%', fy:'38%',
-    hero:'assets/clients/posh-gosh-beer.webp', heroAr:'1754/1240', heroBg:'#D89B44',
+    hero:'assets/clients/posh-gosh-beer.webp', heroAr:'1754/1240', heroBg:'#D89B44', still:true,
     alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”',
     metrics:[{v:'UK',l:'Market'},{v:'0 → 1',l:'Brand Build',count:true}],
     scope:['Consumer Research','Cultural Strategy','GTM','Brand Naming','Brand Codes','Brand Framework','Tone of Voice'],
@@ -598,20 +604,20 @@ class Component extends DCLogic {
     this._initParticles();
   }
 
-  // Valuecent's case hero carries a live globe (assets/illustrations/valuecent-globe.js) on a canvas over
-  // its still. The script loads only when that canvas is on the page; under reduced motion it never
-  // loads and the still stays. The globe fades in once the still has formed, pauses off screen and
-  // stops itself when the canvas leaves the page.
+  // Valuecent's case hero and its client thumbnails carry a live globe (assets/illustrations/valuecent-globe.js)
+  // on a canvas over the still. The script loads only when such a canvas is shown; under reduced motion it
+  // never loads and the still stays. On the hero the globe fades in once the still has formed; every globe
+  // pauses off screen and stops itself when its canvas leaves the page.
   _globeScan() {
     if (this._reduce) return;
-    const c = document.querySelector('canvas[data-globe]');
-    if (!c || c._globeOn) return;
+    const cs = [...document.querySelectorAll('canvas[data-globe]')].filter(c => !c._globeOn && c.offsetParent !== null);
+    if (!cs.length) return;
     if (!this._globeLoad) this._globeLoad = new Promise((res, rej) => {
       const el = document.createElement('script');
-      el.src = 'assets/illustrations/valuecent-globe.js?v=1'; el.async = true;
+      el.src = 'assets/illustrations/valuecent-globe.js?v=2'; el.async = true;
       el.onload = res; el.onerror = rej; document.head.appendChild(el);
     });
-    this._globeLoad.then(() => { if (window.NAGlobe && c.isConnected) window.NAGlobe.mount(c); }, () => { this._globeLoad = null; });
+    this._globeLoad.then(() => { if (window.NAGlobe) cs.forEach(c => { if (c.isConnected) window.NAGlobe.mount(c); }); }, () => { this._globeLoad = null; });
   }
 
   // Page illustrations form once: wait until the image has decoded and is on screen, reveal it from its
@@ -619,6 +625,12 @@ class Component extends DCLogic {
   // case/offering (link, back/forward, refresh or direct URL) replays it and ordinary re-renders never do.
   // Reduced motion, a failed image or a slow network all fall through to the finished state.
   _formScan() {
+    // A frame that no longer forms (e.g. Posh Gosh's hero after another case) drops any half-run reveal.
+    document.querySelectorAll('[data-form-state]:not([data-form])').forEach(el => {
+      (el._fa || []).forEach(a => a.cancel()); el._fa = [];
+      if (el._fo) { el._fo.disconnect(); el._fo = null; }
+      clearTimeout(el._ft); el._fk = null; el.removeAttribute('data-form-state');
+    });
     document.querySelectorAll('[data-form]').forEach(el => {
       const img = el.querySelector('img'); if (!img) return;
       const key = img.getAttribute('srcset') || img.getAttribute('src');
@@ -889,7 +901,7 @@ class Component extends DCLogic {
 
     const cats = CATS.map((c, i) => ({ ...c, href: catHref(c), i0: i, imgOrder: i % 2 ? 2 : 0, card: this._card('cat-' + c.slug) }));
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
-      hero: c.hero || c.img, heroAr: c.heroAr || '16/7', heroMin: c.heroAr ? '0px' : '260px', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', globe: !!c.globe,
+      hero: c.hero || c.img, heroAr: c.heroAr || '16/7', heroMin: c.heroAr ? '0px' : '260px', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.still ? undefined : '',
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo,
       metrics: c.metrics.map(m => ({ ...m, shown: counted(m, c.slug) })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));

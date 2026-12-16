@@ -1,8 +1,8 @@
 /* Valuecent live globe: a dotted Earth turning slowly, with corridors arcing out of India to the
    firm's offices (UK, Netherlands, US, UAE) and lighter routes launching to markets worldwide.
-   Mounted by the site on canvas[data-globe] inside the case hero, over the still
-   case-valuecent.jpg, which shares every constant below (assets/illustrations/build_valuecent.py)
-   so the canvas fades in without a jump. Not mounted under reduced motion: the still stays.
+   Mounted by the site on every canvas[data-globe] (the case hero and Valuecent's client thumbnails),
+   over the still case-valuecent-hero.jpg, which shares every constant below
+   (assets/illustrations/build_valuecent.py) so the canvas fades in without a jump. Not mounted under reduced motion: the still stays.
    Pauses off screen and in background tabs. Land: Natural Earth 1:110m (public domain). */
 (function () {
   'use strict';
