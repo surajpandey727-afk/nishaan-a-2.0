@@ -177,7 +177,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- Our Clients in Action -->
-<section id="work" style="padding:clamp(26px,3.3vw,46px) 0 clamp(22px,2.7vw,36px)">
+<section id="work" style="padding:clamp(26px,3.3vw,46px) 0 clamp(33px,4.05vw,54px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 class="na-sr">Our Clients in Action</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
@@ -241,7 +241,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">How We Can Help</h1>
 </div>
 </section>
-<section style="padding:0 0 clamp(22px,2.7vw,36px)">
+<section style="padding:0 0 clamp(33px,4.05vw,54px)">
 <div class="na-help" style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
 <article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start">
@@ -302,7 +302,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 </sc-if>
-<section style="padding:clamp(12px,1.5vw,19px) 0 clamp(22px,2.7vw,36px)">
+<section style="padding:clamp(12px,1.5vw,19px) 0 clamp(33px,4.05vw,54px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <span style="font-size:clamp(13px,1.1vw,15px);font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Other ways we can help</span>
 <div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cat.others }}" as="o" hint-placeholder-count="3"><a href="{{ o.href }}" style="display:inline-flex;align-items:center;min-height:44px;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }};transition:background 0.3s ease,color 0.3s ease,box-shadow 0.3s ease,transform 0.3s cubic-bezier(.22,1,.36,1);" style-hover="background:#3E000C;color:#FEFEEC;box-shadow:0 8px 20px -10px rgba(35,31,32,0.35);transform:translateY(-2px)">{{ o.name }}</a></sc-for></div>
@@ -314,7 +314,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- CLIENTS LISTING -->
 <sc-if value="{{ isCases }}" hint-placeholder-val="{{ false }}">
 <div data-screen-label="Our Clients in Action">
-<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(22px,2.7vw,36px)">
+<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(33px,4.05vw,54px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
@@ -341,15 +341,21 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <article data-screen-label="Case study">
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(10px,1.2vw,16px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)">
-<h1 data-rv="h" style="margin:0;font-size:clamp(48px,8vw,112px);line-height:0.95;font-weight:700;letter-spacing:-0.035em"><sc-if value="{{ cs.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.logo }}" alt="{{ cs.name }}" width="1200" height="239" style="display:block;height:clamp(40px,6.4vw,92px);width:auto;max-width:100%"></sc-if><sc-if value="{{ cs.noLogo }}" hint-placeholder-val="{{ true }}">{{ cs.name }}</sc-if></h1>
+<h1 data-rv="h" style="margin:0;font-size:clamp(48px,8vw,112px);line-height:0.95;font-weight:700;letter-spacing:-0.035em"><sc-if value="{{ cs.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.logo }}" alt="{{ cs.name }}" width="1200" height="236" style="display:block;height:clamp(40px,6.4vw,92px);width:auto;max-width:100%"></sc-if><sc-if value="{{ cs.noLogo }}" hint-placeholder-val="{{ true }}">{{ cs.name }}</sc-if></h1>
 <p data-rv="b" style="margin:0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.63)">{{ cs.sector }}<sc-for list="{{ cs.tags }}" as="t" hint-placeholder-count="1"><span style="display:inline-block;padding:2px 8px;margin-left:8px;border:1px solid currentColor;border-radius:3px;font-size:inherit;line-height:1.3;letter-spacing:0.04em">{{ t }}</span></sc-for></p>
 <div data-rv="b" style="display:flex;flex-direction:column;gap:12px;padding-top:clamp(5px,0.7vw,10px)">
 <div role="list" aria-label="Work delivered" style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.scope }}" as="sc" hint-placeholder-count="4"><span role="listitem" style="display:inline-flex;align-items:center;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }}">{{ sc }}</span></sc-for></div>
 </div>
 </div>
 </section>
-<div data-form="{{ cs.form }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div>
-<section style="padding:clamp(12px,1.5vw,19px) 0 clamp(17px,2.1vw,29px)">
+<div data-form="{{ cs.form }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div>
+<section aria-label="How we helped" style="padding:clamp(18px,2vw,26px) 0 clamp(6px,0.8vw,10px)">
+<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px)">
+<h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">How we helped</h2>
+<div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.services }}" as="o" hint-placeholder-count="2"><a href="{{ o.href }}" style="display:inline-flex;align-items:center;min-height:44px;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }};transition:background 0.3s ease,color 0.3s ease,box-shadow 0.3s ease,transform 0.3s cubic-bezier(.22,1,.36,1);" style-hover="background:#3E000C;color:#FEFEEC;box-shadow:0 8px 20px -10px rgba(35,31,32,0.35);transform:translateY(-2px)"><span style="display:inline-flex;align-items:center;gap:8px">{{ o.name }}<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:15px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-for></div>
+</div>
+</section>
+<section style="padding:clamp(12px,1.5vw,19px) 0 clamp(26px,3.15vw,44px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:{{ m.bGap }}">
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
 <sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
@@ -373,10 +379,6 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(35,31,32,0.63)">Client name / Designation / {{ cs.client }}</span>
 </section>
 </sc-if>
-<section data-rv="r" data-rv-i="0" style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px)">
-<h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">How we helped</h2>
-<div style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.services }}" as="o" hint-placeholder-count="2"><a href="{{ o.href }}" style="display:inline-flex;align-items:center;min-height:44px;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;white-space:{{ m.pillWs }};transition:background 0.3s ease,color 0.3s ease,box-shadow 0.3s ease,transform 0.3s cubic-bezier(.22,1,.36,1);" style-hover="background:#3E000C;color:#FEFEEC;box-shadow:0 8px 20px -10px rgba(35,31,32,0.35);transform:translateY(-2px)"><span style="display:inline-flex;align-items:center;gap:8px">{{ o.name }}<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:15px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-for></div>
-</section>
 </div>
 </section>
 </article>
@@ -384,7 +386,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 
 <!-- PRIVACY / TERMS -->
 <sc-if value="{{ isLegal }}" hint-placeholder-val="{{ false }}">
-<article data-screen-label="Legal" style="padding:clamp(8px,1.08vw,14px) 0 clamp(29px,3.6vw,48px)">
+<article data-screen-label="Legal" style="padding:clamp(8px,1.08vw,14px) 0 clamp(44px,5.4vw,72px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <div style="max-width:780px">
 <h1 style="margin:0 0 clamp(12px,1.4vw,18px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ legal.title }}</h1>
@@ -401,7 +403,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 
 <!-- INSIGHTS — coming soon -->
 <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ false }}">
-<section data-screen-label="Insights &amp; Perspectives" style="padding:clamp(8px,1.08vw,14px) 0 clamp(29px,3.6vw,48px);min-height:60vh">
+<section data-screen-label="Insights &amp; Perspectives" style="padding:clamp(8px,1.08vw,14px) 0 clamp(44px,5.4vw,72px);min-height:60vh">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Insights &amp; Perspectives</h1>
 <span data-rv="b" style="align-self:flex-start;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3E000C;border:1px solid #3E000C;border-radius:999px;padding:8px 16px">Coming soon</span>
@@ -412,7 +414,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </sc-if>
 
 <sc-if value="{{ isMissing }}" hint-placeholder-val="{{ false }}">
-<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(22px,2.7vw,36px)"><div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)"><h1 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);font-weight:700">Page not found</h1><p style="margin:0 0 clamp(20px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">That link has moved or never existed. These will get you back on track.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Home<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Our Clients in Action<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>
+<section style="padding:clamp(8px,1.08vw,14px) 0 clamp(33px,4.05vw,54px)"><div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)"><h1 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);font-weight:700">Page not found</h1><p style="margin:0 0 clamp(20px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">That link has moved or never existed. These will get you back on track.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Home<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Our Clients in Action<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>
 </sc-if>
 
 
@@ -439,8 +441,8 @@ const CATS = [
     services:['AI Strategy','AI Adoption','Business Automation','Data & Analytics'], cases:[] },
 ];
 const CASES = [
-  { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-sun.webp', thumbBg:'#FEC545', thumbFit:'contain', fx:'50%', fy:'48%',
-    hero:'assets/clients/chuk-plate-sun.webp', heroAr:'1568/1003', heroBg:'#FEC545', logo:'assets/clients/chuk-logo.webp',
+  { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-illustration.webp', thumbBg:'#FDC52A', fx:'50%', fy:'48%',
+    hero:'assets/clients/chuk-plate-illustration.webp', heroBg:'#FDC52A', logo:'assets/clients/chuk-logo-black.webp',
     alt:'A CHUK three-compartment compostable tray, embossed with the CHUK logo and “100% compostable”, on a green background',
     metrics:[{v:'$284K → $714K',l:'B2C Revenue',count:true},{v:'Over 150%',l:'YoY Growth',count:true},{v:'B2B → B2B + B2C',l:'Channel'}],
     scope:['Consumer Research','Qual/Quant Analysis','Growth Strategy','Pricing Strategy'],
@@ -458,8 +460,8 @@ const CASES = [
       {label:'Shift', text:'An audit of the firm’s structural reality and its brand found what was actually costing it deals. Vendor-like language and borrowed claims were part of it, and so was risk transfer: a CFO backing an unfamiliar name had nothing but their own word behind it, and that exposure mattered more than any price gap. That drove the search across competitors: Valuecent alone combined Indian origin, end-to-end execution, and owned offices in the markets that matter most for outbound. That combination became the category. Claiming it meant turning down an invented heritage borrowed from a related entity, and a challenger position Valuecent couldn’t credibly take: it was already delivering work the market’s largest firms brought to it. Naming it gave a CFO something external to defend the decision with, and moved Valuecent out of price-led competition for the first time.'},
       {label:'Outcome', text:'Valuecent became the first firm to own that category, giving the business an institutional voice of its own. A longer trajectory, offered past the scope of the mandate, is now taking hold: advisory is becoming a standalone offering, with PROWESS carrying the positioning into visual identity and the website.'}],
     services:['brand-strategy','customer-market-research'] },
-  { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh.jpg', fx:'50%', fy:'38%',
-    hero:'assets/clients/posh-gosh-beer.webp', heroAr:'1754/1240', heroBg:'#D89B44', still:true,
+  { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh-glass.webp', thumbBg:'#43020F', fx:'50%', fy:'38%',
+    hero:'assets/clients/posh-gosh-beer.webp', heroPos:'50% 20%', heroBg:'#D89B44', still:true,
     alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”',
     metrics:[{v:'UK',l:'Market'},{v:'0 → 1',l:'Brand Build',count:true}],
     scope:['Consumer Research','Cultural Strategy','GTM','Brand Naming','Brand Codes','Brand Framework','Tone of Voice'],
@@ -901,7 +903,7 @@ class Component extends DCLogic {
 
     const cats = CATS.map((c, i) => ({ ...c, href: catHref(c), i0: i, imgOrder: i % 2 ? 2 : 0, card: this._card('cat-' + c.slug) }));
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
-      hero: c.hero || c.img, heroAr: c.heroAr || '16/7', heroMin: c.heroAr ? '0px' : '260px', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.still ? undefined : '',
+      hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.still ? undefined : '',
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo,
       metrics: c.metrics.map(m => ({ ...m, shown: counted(m, c.slug) })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));

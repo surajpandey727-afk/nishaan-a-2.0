@@ -31,6 +31,11 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-16 (case heroes, pills, end spacing)
+- Case pages: "How we helped" pills directly under the hero; every hero at Valuecent's 16:7 frame
+- CHUK: black wordmark and the supplied plate illustration inside and out; Posh Gosh thumbnail is the supplied pink glass
+- 50% more space between the last content and the footer reveal on every page
+
 ### Sync 2026-12-16 (mobile listing, home order, client images)
 - How We Can Help listing on mobile/tablet: every offering reads image, then title and services; desktop zig-zag unchanged
 - Home: How We Can Help now sits above Our Clients in Action (menu already in that order)
