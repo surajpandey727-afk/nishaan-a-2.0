@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (card tilt, about copy)
+- Work card images tilt in 3D under the pointer with a glare, small lift and shadow (own build; React Bits Pro needs a licence key the project doesn't have)
+- New About paragraph
+
 ### Sync 2026-12-17 (refinements, testimonials, QA)
 - Posh Gosh carousel: one full-frame image, crossfade every 2s, pauses on hover
 - How We Can Help: no numbers, no click outline, services one per line, more space between sections
