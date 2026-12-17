@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (hero line size)
+- Hero line "Cross-Border Brand & Growth Strategy Consulting" is 1.5x larger (to 24px); on narrow phones it is as large as fits on one line
+
 ### Sync 2026-12-17 (object-only forming, case and list polish)
 - Grain forming now moves only the object (CHUK plate, Valuecent globe, the four symbols); the background is the real image throughout, and nothing is swapped at the end, so there is no blink. Plates come from assets/illustrations/build_plates.py. Posh Gosh no longer forms
 - Case pages: scope pills at body size; figures share one baseline; "0 → 1: Brand Build" centred in its card; no slide counter
