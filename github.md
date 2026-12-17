@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (offering page statement)
+- Each offering page sets its one-liner as a large statement under the image, the same on all four
+
 ### Sync 2026-12-17 (even rules, copy)
 - Space above every rule now equals the space below it (home and case pages)
 - Pradeep Kumar's line: "Their work is precise..."; number label removed from the offering pages
