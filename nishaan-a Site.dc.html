@@ -249,8 +249,8 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section id="testimonials" aria-labelledby="tst-h" style="padding:0 0 clamp(88px,11vw,160px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
-<h2 id="tst-h" data-rv="h" style="margin:0 0 clamp(36px,4.4vw,64px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">Testimonials</h2>
-<div data-stack="" style="position:relative">
+<h2 id="tst-h" data-rv="h" style="position:sticky;top:{{ m.tstTop }};margin:0 0 {{ tst.headMb }};font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">Testimonials</h2>
+<div data-stack="" style="position:relative;margin-top:{{ tst.stackMt }}">
 <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><a data-stack-card="" href="{{ q.href }}" aria-label="{{ q.aria }}" style="position:sticky;top:{{ q.top }};display:flex;width:100%;aspect-ratio:16/7;min-height:{{ m.qMinH }};margin:{{ q.mt }} 0 {{ q.mb }};transform-origin:50% 0;border-radius:10px;background:{{ q.bg }};color:#F7EFEC;cursor:{{ q.cur }};text-decoration:none">
 <figure style="margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,30px);padding:{{ m.qPad }};text-align:center">
 <blockquote style="margin:0"><p style="margin:0 auto;max-width:780px;font-size:{{ m.qFs }};line-height:1.25;font-weight:500;letter-spacing:-0.015em;text-wrap:balance">“{{ q.line }}”</p></blockquote>
@@ -1270,8 +1270,15 @@ class Component extends DCLogic {
       const to = q.from ? CASES.find(x => x.slug === q.from) : null;
       return { line: c.line, name: c.name, role: c.role, bg: qBg[i % qBg.length],
         href: to ? caseHref(to) : undefined, cur: to ? 'pointer' : 'default', aria: to ? c.name + ' on ' + to.name + ': ' + c.line + ' Open the ' + to.name + ' case' : undefined,
-        top: 'max(' + (84 + i * step) + 'px, calc(50vh - ' + lift + 'px + ' + (i * step) + 'px))',
+        top: 'max(' + ((narrow ? 136 : 172) + i * step) + 'px, calc(50vh - ' + lift + 'px + ' + (i * step) + 'px))',
         mt: i ? (narrow ? '22vh' : '26vh') : '0', mb: ((all.length - 1 - i) * step) + 'px' }; });
+    // The "Testimonials" heading pins above the cards and lets go together with them: its bottom margin reaches
+    // exactly as far as the cards' shared release line, and the stack is pulled back up by the same amount so
+    // nothing moves in the layout.
+    const qn = ENDORSEMENTS.length, qStep = narrow ? 12 : 16, tTop = narrow ? 76 : 92;
+    const tstTail = 'max(' + ((narrow ? 136 : 172) + qH + (qn - 1) * qStep) + 'px, calc(50vh + ' + Math.round(qH / 2 + (qn - 1) * qStep / 2) + 'px))';
+    const tstReach = '(' + tstTail + ' - ' + tTop + 'px - clamp(30px,4vw,48px) * 1.08)';
+    const tst = { headMb: 'calc' + tstReach, stackMt: 'calc(clamp(36px,4.4vw,64px) - ' + tstReach + ')' };
 
     const crumbs = this._crumbs(s.route).slice(1).map((b, i, a) => ({ ...b, sepD: i ? 'inline' : 'none', cur: i === a.length - 1 ? 'page' : undefined, color: i === a.length - 1 ? '#231F20' : 'rgba(35,31,32,0.63)' }));
 
@@ -1297,7 +1304,7 @@ class Component extends DCLogic {
       tglBorder: tg.lit ? (onDark ? '#F7EFEC' : '#3E000C') : (onDark ? 'rgba(247,239,236,0.42)' : 'rgba(35,31,32,0.22)'),
       toContact: this._toContact,
       enqEmailBad: s.enqBad === 'email' ? 'true' : 'false', enqMsgBad: s.enqBad === 'msg' ? 'true' : 'false',
-      cats, cases, helpRows, offers, tabKey, car, quotes, cat, cs, crumbs, showCrumbs: crumbs.length > 1, navItems,
+      cats, cases, helpRows, offers, tabKey, car, quotes, tst, cat, cs, crumbs, showCrumbs: crumbs.length > 1, navItems,
       isHelp, isCat, isCases, isCase, isInsights, isLegal, legal, isMissing, inner: !isHome,
       homeDisplay: isHome ? 'block' : 'none',
       logoSlots: [...LOGO_W, ...LOGO_W].map(w => ({ w: w + 'px' })),
@@ -1308,7 +1315,7 @@ class Component extends DCLogic {
         titleFs: narrow ? 'clamp(20px,5.4vw,28px)' : 'clamp(24px,2.8vw,36px)',
         bGap: narrow ? 'clamp(30px,7vw,40px)' : 'clamp(36px,3.4vw,52px)',
         qTop: narrow ? 'clamp(18px,4vw,26px)' : 'clamp(20px,2.4vw,36px)',
-        qPad: narrow ? '36px 24px' : 'clamp(48px,6vw,88px) clamp(48px,8vw,128px)', qMinH: '260px', qHold: narrow ? '22vh' : '26vh',
+        qPad: narrow ? '36px 24px' : 'clamp(48px,6vw,88px) clamp(48px,8vw,128px)', qMinH: '260px', tstTop: narrow ? '76px' : '92px', qHold: narrow ? '22vh' : '26vh',
         qFs: narrow ? 'clamp(20px,5.4vw,24px)' : 'clamp(24px,2.6vw,36px)',
         gridCols: narrow ? '1fr' : 'repeat(auto-fit,minmax(min(220px,100%),1fr))',
         gridGap: narrow ? 'clamp(10px,2vw,16px)' : 'clamp(14px,1.6vw,22px)',
