@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (home heading link)
+- The home page "How We Can Help" heading links to the How We Can Help page
+
 ### Sync 2026-12-17 (How We Can Help spacing)
 - How We Can Help and service pages: more room under the page title (up to 64px) and between offerings (up to 120px), in line with the home page sections
 
