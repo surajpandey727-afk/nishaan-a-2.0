@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (link preview image)
+- Shared links show the nishaan-a logo in ivory on oxblood (public/brand/share-card.png, 2400x1260). The og:image and twitter:image tags use the absolute GitHub Pages address; change them to https://nishaan-a.com/public/brand/share-card.png when the domain moves to this site
+
 ### Sync 2026-12-17 (home heading link)
 - The home page "How We Can Help" heading links to the How We Can Help page
 
