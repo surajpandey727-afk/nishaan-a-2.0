@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (figures under the pills)
+- Case pages: the figure cards now sit right under the scope pills, between two rules, before Challenge
+
 ### Sync 2026-12-17 (scope pills +25%)
 - Scope pills a quarter larger than the previous round (text up to 15.9px)
 
