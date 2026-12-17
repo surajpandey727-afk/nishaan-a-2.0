@@ -19,8 +19,9 @@ NAMES = ["growth-strategy", "brand-strategy", "customer-market-research", "ai-st
 
 
 def enhance(name):
-    im = Image.open(SRC / f"{name}.jpg").convert("RGB")
-    im = im.filter(ImageFilter.GaussianBlur(0.6))  # soften JPEG blocking before enlarging
+    src = next(SRC.glob(f"{name}.*"))  # .jpg or .webp, as supplied
+    im = Image.open(src).convert("RGB")
+    im = im.filter(ImageFilter.GaussianBlur(0.6))  # soften compression blocking before enlarging
     for width in (1920, 3840, 7680):
         h = round(im.height * width / im.width)
         big = im.resize((width, h), Image.LANCZOS)
@@ -29,6 +30,7 @@ def enhance(name):
 
 
 if __name__ == "__main__":
-    for n in NAMES:
+    import sys
+    for n in (sys.argv[1:] or NAMES):
         enhance(n)
     print("done")

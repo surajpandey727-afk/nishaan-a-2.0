@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="public/brand/home_ox_180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;family=Source+Code+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
@@ -45,8 +45,11 @@ a:hover{color:#3E000C}
 [data-tilt].is-tilt{transition:transform .45s cubic-bezier(.22,1,.36,1)}
 [data-tilt]::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
 [data-tilt].is-tilt::after{opacity:1}
-[data-form-state="wait"] .na-art{opacity:0}
-[data-form-state="run"] .na-art{-webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r));mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r))}
+[data-form-state] img{opacity:0}
+[data-form-state="done"] img{opacity:1;transition:opacity .2s ease}
+canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;opacity:0;transition:opacity .12s linear}
+canvas[data-grain][data-on]{opacity:1}
+[data-form-state="done"] canvas[data-grain]{opacity:0;transition:opacity .2s ease}
 /* How We Can Help listing, once it stacks to one column (below ~905px): every offering reads image, then
    number, title and services, with clear air before the next one. Desktop keeps the alternating zig-zag. */
 @media(max-width:904px){.na-help{gap:clamp(56px,12vw,80px)!important}.na-help>article{gap:clamp(18px,4.5vw,26px)!important}.na-help-art{order:0!important}}
@@ -149,7 +152,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </div>
 <div style="max-width:1180px;width:100%;margin:clamp(32px,3.6vw,52px) auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,28px)">
-<a href="#/" aria-label="nishaan-a, home" style="display:block"><img src="public/brand/logo_ivory_crop.png" alt="" style="height:40px;width:auto;display:block"></a>
+<a href="#/" aria-label="nishaan-a, home" style="display:block"><img src="public/brand/logo_ivory_crop.webp" alt="" style="height:40px;width:auto;display:block"></a>
 <a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" aria-label="nishaan-a on LinkedIn (opens in a new tab)" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;opacity:0.9;transition:opacity 0.25s;" style-hover="opacity:1"><span style="display:block;width:36px;height:36px;border-radius:10px;overflow:hidden;line-height:0"><iframe src="public/vendor/brand-orb-linkedin.html" title="" aria-hidden="true" tabindex="-1" sandbox="allow-scripts" loading="lazy" style="display:block;width:56px;height:56px;border:0;background:#050608;transform:scale(0.6429);transform-origin:0 0;pointer-events:none;filter:brightness(2) saturate(1.15)"></iframe></span></a>
 <a href="#/privacy/" style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Privacy</a>
 <a href="#/terms/" style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Terms</a>
@@ -170,7 +173,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <canvas id="particle-canvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:{{ canvasOpacity }}"></canvas>
 <div style="position:relative;z-index:1;width:100%;height:100%;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;pointer-events:none">
 <span aria-hidden="true"></span>
-<img id="hero-mark" src="public/brand/logo_ivory_crop.png" alt="nishaan-a" draggable="false" style="max-height:{{ markHeight }};max-width:72vw;width:auto;height:auto;display:block;user-select:none;opacity:{{ logoOpacity }}">
+<img id="hero-mark" src="public/brand/logo_ivory_crop.webp" alt="nishaan-a" draggable="false" style="max-height:{{ markHeight }};max-width:72vw;width:auto;height:auto;display:block;user-select:none;opacity:{{ logoOpacity }}">
 <div style="align-self:stretch;display:flex;align-items:center;justify-content:center">
 <div id="hero-strap" aria-hidden="true" style="display:flex;justify-content:center;white-space:nowrap;font-weight:400;font-size:clamp(12px,calc(7px + 0.6vw),16px);line-height:1;letter-spacing:0.05em;color:rgba(247,239,236,0.88)"><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">-</span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">&amp;</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">G</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">w</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">h</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">S</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">g</span><span style="display:inline-block;white-space:pre">y</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">u</span><span style="display:inline-block;white-space:pre">l</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">i</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">g</span></div>
 </div>
@@ -303,7 +306,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div class="na-help" style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
 <article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:stretch">
-<a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};height:100%;background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
+<a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};height:100%;background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" sizes="(max-width: 860px) 90vw, 560px" alt="" decoding="async"></a>
 <div style="display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,2.4vw,32px)">
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s;" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
@@ -328,7 +331,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 </div>
 </section>
-<div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
+<div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" sizes="(max-width: 1300px) 92vw, 1180px" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
 <section aria-label="In short" style="padding:clamp(40px,5vw,76px) 0 clamp(28px,3.4vw,52px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <p data-rv="b" style="margin:0;max-width:920px;font-size:clamp(26px,3.3vw,46px);line-height:1.16;font-weight:500;letter-spacing:-0.022em;color:#231F20;text-wrap:balance">{{ cat.line }}</p>
@@ -412,7 +415,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" tabindex="0" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.focus }}" onBlur="{{ car.blur }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" onKeyDown="{{ car.key }}" style="position:relative;width:100%;aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C;touch-action:pan-y;user-select:none;-webkit-user-select:none">
-<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
+<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" data-form="{{ sl.form }}" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,14px)">
 <div style="display:flex;align-items:center;margin-left:-8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:28px;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.dop }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
@@ -544,7 +547,7 @@ const CASES = [
       {label:'Shift', text:'The B2B space was crowded, which resulted in lower margins for CHUK. So we set out to identify their actual buyer, across three cities, and what would justify a higher price. Willingness to pay rose sharply once functional and health-related quality criteria were met. That let the brand raise its prices instead of competing on cost, and shaped a distribution plan built around modern retail, market by market, with quick commerce as the interim channel while that presence grew.'},
       {label:'Outcome', text:'CHUK’s B2C revenue grew from roughly $284,000 to $714,000. PAKKA’s most recent public statements describe B2C as its fastest-growing channel, with continued growth expected ahead of B2B.'}],
     credit:'Fire & Waterr', services:['growth-strategy','customer-market-research'] },
-  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent-hero.jpg', thumbBg:'#00193C', hero:'assets/illustrations/web/case-valuecent-hero.jpg', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
+  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent-hero.webp', thumbBg:'#00193C', hero:'assets/illustrations/web/case-valuecent-hero.webp', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
     alt:'A dotted globe on a deep blue field, with corridors arcing from India to offices in the UK, Netherlands, US and UAE and lighter routes reaching markets worldwide',
     metrics:[],
     quote:{ text:'nishaan-a repositioned Valuecent and defined a category we can credibly own. Where one of our ideas would not hold up, they said so and offered a stronger option. Their challenge gave us a position that sets us apart. Working with them has been a great experience, and I would recommend nishaan-a to any firm that wants an honest read on where it stands and where it could go next.',
@@ -556,11 +559,11 @@ const CASES = [
       {label:'Outcome', text:'Valuecent became the first firm to own that category, giving the business an institutional voice of its own. A longer trajectory, offered past the scope of the mandate, is now taking hold: advisory is becoming a standalone offering, with PROWESS carrying the positioning into visual identity and the website.'}],
     services:['brand-strategy','customer-market-research'] },
   { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh-glass.webp', thumbBg:'#43020F', fx:'50%', fy:'38%',
-    hero:'assets/clients/posh-gosh-work-1.jpg', heroBg:'#2A1A0C', still:true,
+    hero:'assets/clients/posh-gosh-work-1.webp', heroBg:'#2A1A0C', still:true,
     slides:[
-      { src:'assets/clients/posh-gosh-work-1.jpg', alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”' },
-      { src:'assets/clients/posh-gosh-work-28.jpg', alt:'Three pint glasses wrapped in Posh Gosh stickers: Party Crew, the Posh Gosh bottle-cap badge and Good Beer Only' },
-      { src:'assets/clients/posh-gosh-work-29.jpg', alt:'A skateboard deck carrying Posh Gosh stickers, among them Sink A Few, Party Crew and Good Beer Only' }],
+      { src:'assets/clients/posh-gosh-work-1.webp', alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”' },
+      { src:'assets/clients/posh-gosh-work-28.webp', alt:'Three pint glasses wrapped in Posh Gosh stickers: Party Crew, the Posh Gosh bottle-cap badge and Good Beer Only' },
+      { src:'assets/clients/posh-gosh-work-29.webp', alt:'A skateboard deck carrying Posh Gosh stickers, among them Sink A Few, Party Crew and Good Beer Only' }],
     alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”',
     metrics:[{v:'UK',l:'Market'},{v:'0 → 1',l:'Brand Build',count:true,hold:1,inline:true}],
     scope:['Consumer Research','Brand Naming','Positioning','Go-to-Market'],
@@ -810,37 +813,29 @@ class Component extends DCLogic {
   // origin, then leave the finished image still. Keyed by image src, so a new
   // case/offering (link, back/forward, refresh or direct URL) replays it and ordinary re-renders never do.
   // Reduced motion, a failed image or a slow network all fall through to the finished state.
+  // Grain forming (case heroes, Posh Gosh's first slide, the How We Can Help illustrations): the first time a
+  // [data-form] frame is on screen in a visit, its picture gathers out of a loose, billowing mass of grains, each
+  // grain carrying the exact colour of the spot it lands on, the way the hero logo forms but easing in with no
+  // overshoot. It is whole by 1.3s and hands over to the real image by 1.5s. Each picture forms once per screen in a visit;
+  // reduced motion, a missing image or a 4s load stall shows the picture as it is.
   _formScan() {
-    // A frame that no longer forms (e.g. Posh Gosh's hero after another case) drops any half-run reveal.
-    document.querySelectorAll('[data-form-state]:not([data-form])').forEach(el => {
-      (el._fa || []).forEach(a => a.cancel()); el._fa = [];
-      if (el._fo) { el._fo.disconnect(); el._fo = null; }
-      clearTimeout(el._ft); el._fk = null; el.removeAttribute('data-form-state');
-    });
+    document.querySelectorAll('[data-form-state]:not([data-form])').forEach(el => { this._formStop(el); el._fk = null; });
+    const formed = this._formed || (this._formed = new Set());
     document.querySelectorAll('[data-form]').forEach(el => {
       const img = el.querySelector('img'); if (!img) return;
-      const key = img.getAttribute('srcset') || img.getAttribute('src');
+      const key = (location.hash || '#/') + '|' + (img.getAttribute('srcset') || img.getAttribute('src'));   // once per screen
       if (el._fk === key) return;
-      el._fk = key;
-      (el._fa || []).forEach(a => a.cancel()); el._fa = [];
-      if (el._fo) { el._fo.disconnect(); el._fo = null; }
-      clearTimeout(el._ft);
-      const finish = () => el.removeAttribute('data-form-state');
-      if (this._reduce || !el.animate || !window.IntersectionObserver) return finish();
-      el.style.setProperty('--fx', el.getAttribute('data-fx') || '50%');
-      el.style.setProperty('--fy', el.getAttribute('data-fy') || '50%');
+      this._formStop(el); el._fk = key;
+      if (formed.has(key) || this._reduce || !window.IntersectionObserver) return;
       el.setAttribute('data-form-state', 'wait');
       let seen = false, ready = false, done = false;
       const go = () => {
         if (done || !seen || !ready || el._fk !== key) return;
-        done = true; clearTimeout(el._ft);
-        el.setAttribute('data-form-state', 'run');
-        const a = img.animate([{ opacity: 0, '--r': '0%' }, { opacity: 1, offset: 0.4 }, { opacity: 1, '--r': '160%' }], { duration: 1800, easing: 'cubic-bezier(.3,.1,.2,1)' });
-        el._fa.push(a);
-        a.finished.then(() => { if (el._fk === key) el.removeAttribute('data-form-state'); }, () => {});
+        done = true; clearTimeout(el._ft); formed.add(key);
+        if (!this._grainForm(el, img)) this._formStop(el);
       };
-      const bail = () => { if (done || el._fk !== key) return; done = true; finish(); };
-      if (img.complete && img.naturalWidth) ready = true;
+      const bail = () => { if (done || el._fk !== key) return; done = true; this._formStop(el); };
+      if (img.complete && img.naturalWidth > 1) ready = true;
       else {
         img.addEventListener('load', () => { (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { ready = true; go(); }); }, { once: true });
         img.addEventListener('error', bail, { once: true });
@@ -852,6 +847,75 @@ class Component extends DCLogic {
       }, { threshold: 0.15 });
       el._fo.observe(el);
     });
+  }
+  _formStop(el) {
+    if (el._fo) { el._fo.disconnect(); el._fo = null; }
+    clearTimeout(el._ft); clearTimeout(el._fe); cancelAnimationFrame(el._fr);
+    if (el._fc) { el._fc.remove(); el._fc = null; }
+    el.removeAttribute('data-form-state');
+  }
+  _grainForm(el, img) {
+    const r = el.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if (W < 8 || H < 8 || iw < 2 || ih < 2) return false;
+    // One grain per cell; cells grow on big frames so a frame never moves more than ~42k grains.
+    const cell = Math.max(2, Math.ceil(Math.sqrt(W * H / 42000))), cw = Math.ceil(W / cell), ch = Math.ceil(H / cell);
+    // Where the picture sits in its frame (object-fit and object-position as the browser lays it out).
+    const st = getComputedStyle(img), sc = st.objectFit === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih);
+    const dw = iw * sc, dh = ih * sc, pos = (st.objectPosition || '50% 50%').split(' ');
+    const at = (v, free) => { const n = parseFloat(v); return isNaN(n) ? free / 2 : /%$/.test(v) ? free * n / 100 : n; };
+    const ox = at(pos[0] || '50%', W - dw), oy = at(pos[1] || '50%', H - dh);
+    const off = document.createElement('canvas'); off.width = cw; off.height = ch;
+    const octx = off.getContext('2d', { willReadFrequently: true });
+    octx.fillStyle = getComputedStyle(el).backgroundColor; octx.fillRect(0, 0, cw, ch);
+    octx.imageSmoothingQuality = 'high'; octx.drawImage(img, ox / cell, oy / cell, dw / cell, dh / cell);
+    let col; try { col = new Uint32Array(octx.getImageData(0, 0, cw, ch).data.buffer); } catch (e) { return false; }
+    const c = document.createElement('canvas'); c.width = W; c.height = H; c.setAttribute('data-grain', ''); c.setAttribute('aria-hidden', 'true');
+    const ctx = c.getContext('2d'); if (!ctx) return false;
+    el.appendChild(c); el._fc = c;
+    const frame = ctx.createImageData(W, H), buf = new Uint32Array(frame.data.buffer), land = new Uint32Array(W * H);
+    const n = cw * ch, sx = new Float32Array(n), sy = new Float32Array(n), lag = new Float32Array(n), ph = new Float32Array(n), left = new Uint8Array(n).fill(1);
+    const fx = (parseFloat(el.getAttribute('data-fx')) || 50) / 100 * W, fy = (parseFloat(el.getAttribute('data-fy')) || 50) / 100 * H;
+    const reach = Math.hypot(Math.max(fx, W - fx), Math.max(fy, H - fy)) || 1;
+    // Start as the picture drawn out into long, folded sheets of grain (a few slow waves plus a little scatter),
+    // so the mass reads as silk gathering in rather than noise.
+    const p1 = Math.random() * 6.283, p2 = Math.random() * 6.283, p3 = Math.random() * 6.283, p4 = Math.random() * 6.283;
+    const AX = W * 0.42, AY = H * 0.5, JX = W * 0.05, JY = H * 0.06;
+    for (let i = 0; i < n; i++) {
+      const tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
+      sx[i] = tx + AX * (0.6 * Math.sin(ty / H * 5.2 + p1) + 0.4 * Math.sin((tx + ty) / W * 3.1 + p2)) + (Math.random() - 0.5) * 2 * JX;
+      sy[i] = ty + AY * (0.6 * Math.cos(tx / W * 4.3 + p3) + 0.4 * Math.sin((tx - ty) / H * 2.7 + p4)) + (Math.random() - 0.5) * 2 * JY;
+      lag[i] = 0.4 * (0.55 * Math.random() + 0.45 * Math.hypot(tx - fx, ty - fy) / reach); ph[i] = Math.random() * 6.283;
+    }
+    const g = Math.max(1, cell - 1), amp = Math.min(36, W * 0.03), TRAVEL = 0.9;
+    const block = (dst, x, y, size, v) => {
+      const x0 = Math.max(0, x | 0), y0 = Math.max(0, y | 0), x1 = Math.min(W, (x | 0) + size), y1 = Math.min(H, (y | 0) + size);
+      for (let yy = y0; yy < y1; yy++) { const row = yy * W; for (let xx = x0; xx < x1; xx++) dst[row + xx] = v; }
+    };
+    let t0 = 0, still = n;
+    const step = (now) => {
+      if (!t0) { t0 = now; c.setAttribute('data-on', ''); }
+      const sec = (now - t0) / 1000, wob = sec * 1.4;
+      buf.set(land);
+      for (let i = 0; i < n; i++) {
+        if (!left[i]) continue;
+        const tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
+        const t = Math.min(1, Math.max(0, (sec - lag[i]) / TRAVEL));
+        if (t >= 1) { left[i] = 0; still--; block(land, tx, ty, cell, col[i]); block(buf, tx, ty, cell, col[i]); continue; }
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, k = (1 - e) * amp;   // ease in-out, no overshoot
+        const x = sx[i] + (tx - sx[i]) * e + Math.sin(ph[i] + wob + ty * 0.012) * k;
+        const y = sy[i] + (ty - sy[i]) * e + Math.cos(ph[i] * 1.6 + wob * 0.8 + tx * 0.01) * k;
+        block(buf, x, y, g, col[i]);
+      }
+      ctx.putImageData(frame, 0, 0);
+      if (still > 0 && el._fc === c) { el._fr = requestAnimationFrame(step); return; }
+      if (el._fc !== c) return;
+      el.setAttribute('data-form-state', 'done');
+      el._fe = setTimeout(() => { if (el._fc === c) this._formStop(el); }, 220);
+    };
+    el.setAttribute('data-form-state', 'run');
+    el._fr = requestAnimationFrame(step);
+    return true;
   }
 
   // Card tilt: follows a mouse or pen over any [data-tilt] element (value = max degrees), eases flat on leave.
@@ -1005,7 +1069,7 @@ class Component extends DCLogic {
     if (this._reduce) { this._settled = true; this.setState({ marked: true }); return; }
     img.onload = () => { build(); start(); };
     if (img.complete && img.naturalWidth) { build(); start(); }
-    img.src = 'public/brand/logo_ivory_crop.png';
+    img.src = 'public/brand/logo_ivory_crop.webp';
     this._vis = new IntersectionObserver(([e]) => { e.isIntersecting ? start() : stop(); }, { threshold: 0 });
     const landing = document.getElementById('landing'); if (landing) this._vis.observe(landing);
     this._onHidden = () => { if (document.hidden) stop(); else if (document.getElementById('landing')?.getBoundingClientRect().bottom > 0) start(); };
@@ -1024,7 +1088,7 @@ class Component extends DCLogic {
     window.removeEventListener('scroll', this._onScroll);
     if (this._tiltMove) { document.removeEventListener('pointermove', this._tiltMove); document.removeEventListener('pointerout', this._tiltOut); }
     [this._rio, this._vis, this._fro, this._fio, this._ro, this._tabRO].forEach(o => o && o.disconnect());
-    document.querySelectorAll('[data-form]').forEach(el => { if (el._fo) el._fo.disconnect(); clearTimeout(el._ft); (el._fa || []).forEach(a => a.cancel()); });
+    document.querySelectorAll('[data-form],[data-form-state]').forEach(el => this._formStop(el));
     if (this._retry) cancelAnimationFrame(this._retry);
     if (this._tickRaf) cancelAnimationFrame(this._tickRaf);
     if (this._doneT) clearTimeout(this._doneT);
@@ -1109,7 +1173,7 @@ class Component extends DCLogic {
 
     const cats = CATS.map((c, i) => ({ ...c, href: catHref(c), i0: i, imgOrder: i % 2 ? 2 : 0, card: this._card('cat-' + c.slug) }));
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
-      hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.still ? undefined : '',
+      hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: '',
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
       hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', ruleTop: c.quote ? 'clamp(30px,3.4vw,48px)' : '0', qInk: inkOn(c.heroBg || '#3E000C'),
       metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ' ' + m.l : m.v, lVis: m.inline ? 'hidden' : 'visible', lHid: m.inline ? 'true' : undefined })) }));
@@ -1162,7 +1226,7 @@ class Component extends DCLogic {
         ft: cur ? 'translateX(0)' : prev ? 'translateX(' + (-100 * dir) + '%)' : 'translateX(' + (100 * dir) + '%)',
         sc: cur ? 'translateX(0)' : prev ? 'translateX(' + (50 * dir) + '%)' : 'translateX(' + (-50 * dir) + '%)',
         tr: cur || prev ? SLIDE_T : 'none', itr: cur || prev ? SLIDE_T : 'none',
-        go: () => this._slideTo(j) }; }) };
+        form: j ? undefined : '', load: j ? 'lazy' : 'eager', go: () => this._slideTo(j) }; }) };
     // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall).
     const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;
     const clampN = (lo, v, hi) => Math.min(hi, Math.max(lo, v));

@@ -31,6 +31,11 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (grain forming, new research art, lighter pages)
+- Case heroes (CHUK, Valuecent, Posh Gosh's first slide) and the How We Can Help illustrations now gather out of a mass of grains in their own colours, once per screen per visit, whole within 1.5s; this replaces the old radial fade
+- Customer & Market Research uses the new target-and-person artwork (offers-src/customer-market-research.webp, enhanced by build_offers.py, colours unchanged)
+- Weight: Posh Gosh slides, the Valuecent hero and the hero logo are served as WebP; the help art declares its display size so browsers fetch the 1920px file instead of 3840px; the unused Source Code Pro font is no longer requested
+
 ### Sync 2026-12-17 (help listing, Posh Gosh slides, Work heading)
 - How We Can Help pages: no 01-04 numbers; each offering's copy spans exactly the image height
 - Posh Gosh carousel: every 3.5s, the next image slides in from the right with a parallax (no crossfade)
