@@ -31,6 +31,13 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (offering pages back, case layout, testimonials 16:7)
+- How We Can Help pages live again with the home copy and the new artwork, enlarged to 8K (colours untouched)
+- Testimonials: case-hero size, linked to their case; case-page testimonial on the client colour, centred, no quotation mark
+- Case write-ups: label above justified text, rules between sections; chips one size, black
+- Tilt only on case figure cards, softer, no shadow; menu Work opens the Work page
+- One typeface (ITC Avant Garde Gothic Pro); hero line without full stop; tighter space after rules
+
 ### Sync 2026-12-17 (service tabs, testimonials section)
 - How We Can Help: full-width service tabs with a gliding pill and sliding panels (replaces the accordion)
 - Testimonials: own titled section, Work-image-sized cards, centred text, no quotation mark; stack pins and leaves in sync

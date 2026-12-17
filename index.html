@@ -28,7 +28,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
-body{margin:0;background:#FEFEEC;color:#231F20;font-family:'ITC Avant Garde Gothic','Century Gothic',Questrial,Poppins,sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#FEFEEC;color:#231F20;font-family:'ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
 ::selection{background:#231F20;color:#FEFEEC}
 :focus-visible{outline:2px solid #3E000C;outline-offset:4px;border-radius:2px}
 a{color:#231F20;text-decoration:none}
@@ -39,14 +39,12 @@ a:hover{color:#3E000C}
    (soft radial reveal from a per-image origin), then stays still. Thumbnails do not animate on their own. */
 @property --r{syntax:'<percentage>';inherits:false;initial-value:160%}
 .na-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* Tilt: metric cards on case pages, and the Work card images (.na-cc, a credit-card feel: a stronger lean, a
-   small lift, a deeper shadow and a glare that follows the pointer). Touch and reduced motion: flat. */
-[data-tilt]{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
-[data-tilt].is-tilt{transition:transform .16s ease-out}
+/* Tilt: only the figure cards inside case pages. A gentle lean that follows the pointer softly, a faint glare,
+   no shadow. Work thumbnails stay still. Touch and reduced motion: flat. */
+[data-tilt]{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .9s cubic-bezier(.22,1,.36,1);will-change:transform}
+[data-tilt].is-tilt{transition:transform .45s cubic-bezier(.22,1,.36,1)}
 [data-tilt]::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
 [data-tilt].is-tilt::after{opacity:1}
-.na-cc{--glare:rgba(255,255,255,.34);border-radius:10px;box-shadow:0 0 0 rgba(35,31,32,0);transition:transform .8s cubic-bezier(.22,1,.36,1),box-shadow .8s cubic-bezier(.22,1,.36,1)}
-.na-cc.is-tilt{--s:1.03;box-shadow:0 28px 50px -26px rgba(35,31,32,.5);transition:transform .16s ease-out,box-shadow .45s ease}
 [data-form-state="wait"] .na-art{opacity:0}
 [data-form-state="run"] .na-art{-webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r));mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 calc(var(--r) - 22%),transparent var(--r))}
 /* How We Can Help listing, once it stacks to one column (below ~905px): every offering reads image, then
@@ -66,8 +64,8 @@ a:hover{color:#3E000C}
 .na-tabpanel[data-state="on"]{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .55s ease .08s,transform .7s cubic-bezier(.22,1,.36,1) .04s,filter .55s ease .04s,visibility 0s}
 .na-tabpanel:focus-visible{outline:2px solid #3E000C;outline-offset:12px}
 .na-tabline{margin:0;max-width:520px;font-size:clamp(22px,2.3vw,32px);line-height:1.3;font-weight:500;letter-spacing:-0.015em;color:#231F20;text-wrap:balance}
-.na-tablist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid rgba(35,31,32,0.12)}
-.na-tablist li{display:flex;align-items:center;gap:16px;padding:clamp(13px,1.3vw,17px) 0;border-bottom:1px solid rgba(35,31,32,0.12);font-size:clamp(16px,1.4vw,19px);line-height:1.35;color:#3E000C;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
+.na-tablist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(4px,.6vw,8px)}
+.na-tablist li{display:flex;align-items:center;gap:16px;padding:clamp(6px,.7vw,9px) 0;font-size:clamp(16px,1.4vw,19px);line-height:1.35;color:#3E000C;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
 .na-tablist li>span:first-child{flex:none;width:18px;height:1px;background:currentColor;opacity:.5}
 .na-tabpanel[data-state="on"] .na-tablist li{opacity:1;transform:none;transition:opacity .5s ease calc(.18s + var(--d) * 70ms),transform .6s cubic-bezier(.22,1,.36,1) calc(.18s + var(--d) * 70ms)}
 @media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;border-radius:16px}.na-tab{min-height:58px;padding:12px 10px;font-size:clamp(14px,3.9vw,16px)}}
@@ -76,6 +74,8 @@ a:hover{color:#3E000C}
 .na-strip{display:flex;flex-direction:column;transform:translateY(0);transition-property:transform;transition-timing-function:cubic-bezier(.12,.8,.18,1)}
 .na-strip>span{display:block;height:1.2em;line-height:1.2em}
 [data-roll-on] .na-strip{transform:translateY(var(--to))}
+.na-reel,.na-strip{font-variant-numeric:tabular-nums}
+input,textarea,button,select{font-family:inherit}
 .na-vp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s ease,text-decoration-color .3s ease}
 a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:currentColor}
 @media(prefers-reduced-motion:reduce){[data-tilt]{transform:none!important}[data-tilt]::after{display:none}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
@@ -104,12 +104,12 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div onClick="{{ closeNav }}" aria-hidden="true" style="position:fixed;inset:0;z-index:200;background:rgba(20,0,4,0.55);opacity:{{ navOverlayOpacity }};pointer-events:{{ navPE }};transition:opacity 0.4s ease;"></div>
 <nav id="site-sidebar" aria-label="Primary" style="position:fixed;top:0;right:0;bottom:0;z-index:201;width:420px;max-width:88vw;background:#FEFEEC;border-left:1px solid rgba(35,31,32,0.16);transform:{{ navTransform }};transition:transform 0.6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow-y:auto;padding:clamp(84px,9vw,104px) clamp(24px,3vw,40px) clamp(28px,3.4vw,44px)">
 <button onClick="{{ closeNav }}" aria-label="Close navigation" style="position:absolute;top:clamp(12px,1.6vw,18px);right:clamp(20px,4vw,48px);width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(35,31,32,0.22);background:none;color:#231F20;cursor:pointer;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#DB3D1D;color:#FEFEEC;border-color:#DB3D1D"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-<div style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(35,31,32,0.63);letter-spacing:0.18em;margin-bottom:16px">MENU</div>
+<div style="font-family:inherit;font-size:11px;color:rgba(35,31,32,0.63);letter-spacing:0.18em;margin-bottom:16px">MENU</div>
 <ul role="list" style="list-style:none;margin:0;padding:0;border-top:1px solid rgba(35,31,32,0.12)">
 <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
 <li>
 <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" onClick="{{ n.onClick }}" aria-current="{{ n.cur }}" onMouseEnter="{{ n.row.enter }}" onMouseLeave="{{ n.row.leave }}" onFocus="{{ n.row.enter }}" onBlur="{{ n.row.leave }}" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};outline-offset:-2px" style-focus="outline:2px solid #3E000C"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:{{ n.row.flood }};background:#DB3D1D;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:{{ n.row.tc }};transition:color 0.4s ease;">{{ n.label }}</span><span style="display:flex;color:{{ n.row.ac }};transform:{{ n.row.nudge }};transition:color 0.4s ease,transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-if>
-<sc-if value="{{ n.soon }}" hint-placeholder-val="{{ false }}"><div aria-disabled="true" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};cursor:default;user-select:none;pointer-events:none"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:inset(0 calc(100% - 4px) 0 0);background:rgba(35,31,32,0.18);z-index:-1;"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:rgba(35,31,32,0.4)">{{ n.label }}<span class="na-sr"> (coming soon)</span></span><span aria-hidden="true" style="display:flex;align-items:center"><span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:999px;color:rgba(35,31,32,0.5);white-space:nowrap">Coming Soon</span></span></div></sc-if>
+<sc-if value="{{ n.soon }}" hint-placeholder-val="{{ false }}"><div aria-disabled="true" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};cursor:default;user-select:none;pointer-events:none"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:inset(0 calc(100% - 4px) 0 0);background:rgba(35,31,32,0.18);z-index:-1;"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:rgba(35,31,32,0.4)">{{ n.label }}<span class="na-sr"> (coming soon)</span></span><span aria-hidden="true" style="display:flex;align-items:center"><span style="font-family:inherit;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:999px;color:rgba(35,31,32,0.5);white-space:nowrap">Coming Soon</span></span></div></sc-if>
 </li>
 </sc-for>
 </ul>
@@ -127,22 +127,22 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h2 style="margin:0 0 clamp(18px,2vw,26px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;color:#F7EFEC;letter-spacing:-0.015em">Make an enquiry</h2>
 <form onSubmit="{{ onEnquire }}" noValidate style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px)">
 <div style="display:flex;flex-direction:column;gap:8px">
-<label for="enq-email" style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.65);letter-spacing:0.18em;text-transform:uppercase">Email *</label>
+<label for="enq-email" style="font-family:inherit;font-size:11px;color:rgba(247,239,236,0.65);letter-spacing:0.18em;text-transform:uppercase">Email *</label>
 <input id="enq-email" type="email" aria-invalid="{{ enqEmailBad }}" aria-describedby="enq-note" name="email" autoComplete="email" placeholder="you@company.com" value="{{ enqValue }}" onChange="{{ onEnqChange }}" style="width:100%;background:none;border:none;border-bottom:1px solid rgba(247,239,236,0.4);border-radius:0;padding:10px 2px;font-family:inherit;font-size:17px;color:#F7EFEC;outline:none" style-focus="border-bottom-color:#F7EFEC">
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<label for="enq-msg" style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.65);letter-spacing:0.18em;text-transform:uppercase">Message *</label>
+<label for="enq-msg" style="font-family:inherit;font-size:11px;color:rgba(247,239,236,0.65);letter-spacing:0.18em;text-transform:uppercase">Message *</label>
 <textarea id="enq-msg" aria-invalid="{{ enqMsgBad }}" aria-describedby="enq-note" name="message" rows="3" placeholder="What are you trying to work out?" value="{{ msgValue }}" onChange="{{ onMsgChange }}" style="width:100%;background:none;border:none;border-bottom:1px solid rgba(247,239,236,0.4);border-radius:0;padding:10px 2px;font-family:inherit;font-size:17px;color:#F7EFEC;outline:none;resize:vertical;min-height:72px;max-height:180px" style-focus="border-bottom-color:#F7EFEC"></textarea>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<span id="enq-note" aria-live="polite" style="flex:1 1 200px;min-width:0;line-height:1.5;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.08em;color:{{ enqNoteColor }}">{{ enqNote }}</span>
+<span id="enq-note" aria-live="polite" style="flex:1 1 200px;min-width:0;line-height:1.5;font-family:inherit;font-size:11px;letter-spacing:0.08em;color:{{ enqNoteColor }}">{{ enqNote }}</span>
 <button type="submit" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 clamp(28px,2.6vw,36px);gap:10px;border:1px solid #F7EFEC;border-radius:999px;background:#F7EFEC;font-family:inherit;font-size:16px;font-weight:500;color:#3E000C;cursor:pointer;transition:background 0.3s ease,color 0.3s ease;" style-hover="background:transparent;color:#F7EFEC">Send enquiry<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:18px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
 </div>
 </form>
 </div>
 <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:clamp(20px,2.4vw,30px);padding-top:clamp(6px,1vw,12px)">
 <div style="display:flex;flex-direction:column;gap:10px">
-<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.2em;text-transform:uppercase">Contact</span>
+<span style="font-family:inherit;font-size:11px;color:rgba(247,239,236,0.52);letter-spacing:0.2em;text-transform:uppercase">Contact</span>
 <a href="mailto:team@nishaan-a.com" style="align-self:flex-start;font-size:18px;font-weight:500;color:#F7EFEC;padding-bottom:3px;background-image:linear-gradient(#F7EFEC,#F7EFEC);background-size:0% 1px;background-position:left bottom;background-repeat:no-repeat;transition:background-size 0.4s ease;" style-hover="background-size:100% 1px;color:#F7EFEC">team@nishaan-a.com</a>
 
 </div>
@@ -151,9 +151,9 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="max-width:1180px;width:100%;margin:clamp(32px,3.6vw,52px) auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,28px)">
 <a href="#/" aria-label="nishaan-a, home" style="display:block"><img src="public/brand/logo_ivory_crop.png" alt="" style="height:40px;width:auto;display:block"></a>
 <a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" aria-label="nishaan-a on LinkedIn (opens in a new tab)" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;opacity:0.9;transition:opacity 0.25s;" style-hover="opacity:1"><span style="display:block;width:36px;height:36px;border-radius:10px;overflow:hidden;line-height:0"><iframe src="public/vendor/brand-orb-linkedin.html" title="" aria-hidden="true" tabindex="-1" sandbox="allow-scripts" loading="lazy" style="display:block;width:56px;height:56px;border:0;background:#050608;transform:scale(0.6429);transform-origin:0 0;pointer-events:none;filter:brightness(2) saturate(1.15)"></iframe></span></a>
-<a href="#/privacy/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Privacy</a>
-<a href="#/terms/" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Terms</a>
-<span style="font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.06em">© 2026 nishaan-a. All rights reserved.</span>
+<a href="#/privacy/" style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Privacy</a>
+<a href="#/terms/" style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Terms</a>
+<span style="font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.06em">© 2026 nishaan-a. All rights reserved.</span>
 </div>
 </div>
 </footer>
@@ -172,7 +172,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <span aria-hidden="true"></span>
 <img id="hero-mark" src="public/brand/logo_ivory_crop.png" alt="nishaan-a" draggable="false" style="max-height:{{ markHeight }};max-width:72vw;width:auto;height:auto;display:block;user-select:none;opacity:{{ logoOpacity }}">
 <div style="align-self:stretch;display:flex;align-items:center;justify-content:center">
-<div id="hero-strap" aria-hidden="true" style="display:flex;justify-content:center;white-space:nowrap;font-weight:400;font-size:clamp(12px,calc(7px + 0.6vw),16px);line-height:1;letter-spacing:0.05em;color:rgba(247,239,236,0.88)"><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">-</span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">&amp;</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">G</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">w</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">h</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">S</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">g</span><span style="display:inline-block;white-space:pre">y</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">u</span><span style="display:inline-block;white-space:pre">l</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">i</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">g</span><span style="display:inline-block;white-space:pre">.</span></div>
+<div id="hero-strap" aria-hidden="true" style="display:flex;justify-content:center;white-space:nowrap;font-weight:400;font-size:clamp(12px,calc(7px + 0.6vw),16px);line-height:1;letter-spacing:0.05em;color:rgba(247,239,236,0.88)"><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">-</span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">&amp;</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">G</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">w</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">h</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">S</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">g</span><span style="display:inline-block;white-space:pre">y</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">u</span><span style="display:inline-block;white-space:pre">l</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">i</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">g</span></div>
 </div>
 </div>
 </section>
@@ -189,10 +189,10 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 
-<!-- How We Can Help: read in place. The offering pages are parked (HELP_PAGES in the script). -->
+<!-- How We Can Help on the home page: service tabs. The menu opens the offering pages (#/how-we-can-help/). -->
 <section id="help" style="padding:0 0 clamp(56px,7vw,104px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<hr aria-hidden="true" style="margin:0 0 clamp(56px,7vw,104px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
+<hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 data-rv="h" style="margin:0 0 clamp(14px,1.6vw,20px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">How We Can Help</h2>
 <p data-rv="b" style="margin:0 0 clamp(36px,4.4vw,64px);font-size:clamp(17px,1.6vw,22px);line-height:1.55;color:rgba(35,31,32,0.86)">Commission one service or combine several</p>
 <div data-rv="r" class="na-tabs">
@@ -215,12 +215,12 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- Work -->
 <section id="work" style="padding:0 0 clamp(56px,7vw,104px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<hr aria-hidden="true" style="margin:0 0 clamp(56px,7vw,104px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
+<hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 class="na-sr">Work</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
-<div class="na-cc" data-tilt="11" style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
+<div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async" style="object-fit:{{ c.thumbFit }}">
 <sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
 </div>
@@ -232,19 +232,22 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 
-<!-- Testimonials: a scroll stack of cards the size of one Work image. Each card pins at the middle of the screen
+<!-- Testimonials: a scroll stack of cards the size of a case-page hero (16:7, full width); a client's card opens
+     that client's case. Each card pins at the middle of the screen
      a step lower than the one before; the next slides over it and the cards beneath settle back and dim
      (_stackPaint). Each card's margin box ends at the same line once pinned, so the three
      hold together after the last one lands and leave as one. Reduced motion: they pin. -->
 <section id="testimonials" aria-labelledby="tst-h" style="padding:0 0 clamp(88px,11vw,160px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<hr aria-hidden="true" style="margin:0 0 clamp(56px,7vw,104px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
+<hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 id="tst-h" data-rv="h" style="margin:0 0 clamp(36px,4.4vw,64px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">Testimonials</h2>
 <div data-stack="" style="position:relative">
-<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><figure data-stack-card="" style="position:sticky;top:{{ q.top }};width:{{ m.qW }};aspect-ratio:7/5;margin:{{ q.mt }} auto {{ q.mb }};transform-origin:50% 0;border-radius:10px;background:{{ q.bg }};color:#F7EFEC;padding:{{ m.qPad }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
-<blockquote style="margin:0"><p style="margin:0;font-size:{{ m.qFs }};line-height:1.3;font-weight:500;letter-spacing:-0.012em;text-wrap:balance">{{ q.line }}</p></blockquote>
-<figcaption style="display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;line-height:1.5;letter-spacing:0.12em;text-transform:uppercase;text-wrap:balance"><span style="color:#F7EFEC;font-weight:600">{{ q.name }}</span><span style="color:rgba(247,239,236,0.66)">{{ q.role }}</span></figcaption>
-</figure></sc-for>
+<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><a data-stack-card="" href="{{ q.href }}" aria-label="{{ q.aria }}" style="position:sticky;top:{{ q.top }};display:flex;width:100%;aspect-ratio:16/7;min-height:{{ m.qMinH }};margin:{{ q.mt }} 0 {{ q.mb }};transform-origin:50% 0;border-radius:10px;background:{{ q.bg }};color:#F7EFEC;cursor:{{ q.cur }};text-decoration:none">
+<figure style="margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,30px);padding:{{ m.qPad }};text-align:center">
+<blockquote style="margin:0"><p style="margin:0 auto;max-width:780px;font-size:{{ m.qFs }};line-height:1.25;font-weight:500;letter-spacing:-0.015em;text-wrap:balance">{{ q.line }}</p></blockquote>
+<figcaption style="display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;line-height:1.5;letter-spacing:0.14em;text-transform:uppercase;text-wrap:balance"><span style="color:#F7EFEC;font-weight:700">{{ q.name }}</span><span style="color:rgba(247,239,236,0.68)">{{ q.role }}</span></figcaption>
+</figure>
+</a></sc-for>
 <div aria-hidden="true" style="height:{{ m.qHold }}"></div>
 </div>
 </div>
@@ -254,10 +257,10 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section aria-label="Clients and partners" style="padding:clamp(32px,4vw,56px) 0;overflow:hidden">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px) 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <span style="font-size:clamp(13px,1.1vw,15px);font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Clients &amp; partners</span>
-<span style="display:{{ phDisplay }};font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Awaiting approved logos</span>
+<span style="display:{{ phDisplay }};font-family:inherit;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Awaiting approved logos</span>
 </div>
 <div style="display:flex;width:max-content;animation:nmarquee 48s linear infinite" style-hover="animation-play-state:paused">
-<sc-for list="{{ logoSlots }}" as="l" hint-placeholder-count="16"><div style="flex:none;width:{{ l.w }};height:44px;margin:0 clamp(22px,3vw,44px);border:1px solid rgba(35,31,32,0.18);display:flex;align-items:center;justify-content:center;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:10px;color:rgba(35,31,32,0.52);letter-spacing:0.14em">LOGO</div></sc-for>
+<sc-for list="{{ logoSlots }}" as="l" hint-placeholder-count="16"><div style="flex:none;width:{{ l.w }};height:44px;margin:0 clamp(22px,3vw,44px);border:1px solid rgba(35,31,32,0.18);display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:10px;color:rgba(35,31,32,0.52);letter-spacing:0.14em">LOGO</div></sc-for>
 </div>
 </section>
 </sc-if>
@@ -266,7 +269,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section aria-label="Testimonials" style="padding:clamp(64px,8vw,112px) 0 clamp(72px,9vw,120px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)">
 <h2 data-rv="h" style="margin:0;font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">Testimonials</h2>
-<span style="display:{{ phDisplay }};align-self:flex-start;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Awaiting approved quotations</span>
+<span style="display:{{ phDisplay }};align-self:flex-start;font-family:inherit;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Awaiting approved quotations</span>
 <figure data-rv="b" style="margin:0;display:flex;flex-direction:column;gap:20px">
 <blockquote style="margin:0;font-size:clamp(20px,2.4vw,30px);line-height:1.3;font-weight:500;color:rgba(35,31,32,0.52)">“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Client quotation goes here once approved.”</blockquote>
 <figcaption style="display:flex;align-items:center;gap:16px"><span style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(35,31,32,0.2);flex:none"></span><span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(35,31,32,0.63)">Client name / Designation / Company</span></figcaption>
@@ -282,7 +285,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- ============ INNER PAGES ============ -->
 <sc-if value="{{ inner }}" hint-placeholder-val="{{ false }}">
 <nav aria-label="Breadcrumb" style="padding:clamp(100px,10vw,132px) 0 0">
-<ol style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);list-style:none;display:flex;flex-wrap:wrap;gap:10px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.1em;text-transform:uppercase">
+<ol style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);list-style:none;display:flex;flex-wrap:wrap;gap:10px;font-family:inherit;font-size:16px;letter-spacing:0.1em;text-transform:uppercase">
 <sc-for list="{{ crumbs }}" as="b" hint-placeholder-count="2"><li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:{{ b.sepD }};color:rgba(35,31,32,0.4)">/</span><a href="{{ b.href }}" aria-current="{{ b.cur }}" style="display:inline-flex;align-items:center;min-height:40px;color:{{ b.color }};transition:color 0.2s;" style-hover="color:#3E000C">{{ b.label }}</a></li></sc-for>
 </ol>
 </nav>
@@ -302,8 +305,9 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start">
 <a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
-<span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span>
+<span style="font-family:inherit;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span>
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s;" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
+<p style="margin:0;max-width:460px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:#231F20;text-wrap:balance">{{ k.line }}</p>
 <ul style="list-style:none;margin:0;padding:0">
 <sc-for list="{{ k.services }}" as="s" hint-placeholder-count="5"><li style="padding:8px 0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.86)">{{ s }}</li></sc-for>
 </ul>
@@ -320,8 +324,9 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <article data-screen-label="Service category">
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(12px,1.5vw,19px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<span style="display:block;margin-bottom:14px;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ cat.n }} — How We Can Help</span>
+<span style="display:block;margin-bottom:14px;font-family:inherit;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ cat.n }} — How We Can Help</span>
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
+<p data-rv="b" style="margin:clamp(16px,1.8vw,24px) 0 0;max-width:640px;font-size:clamp(18px,1.7vw,23px);line-height:1.45;color:#231F20;text-wrap:balance">{{ cat.line }}</p>
 </div>
 </section>
 <div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
@@ -331,7 +336,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <ol style="list-style:none;margin:0;padding:0">
 <sc-for list="{{ cat.svcBlocks }}" as="s" hint-placeholder-count="6">
 <li id="{{ s.id }}" data-rv="r" data-rv-i="{{ s.i0 }}" style="display:flex;align-items:baseline;gap:clamp(16px,2.4vw,32px);padding:clamp(10px,1.2vw,14px) 0">
-<span style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ s.i }}</span>
+<span style="font-family:inherit;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ s.i }}</span>
 <span style="font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ s.name }}</span>
 </li>
 </sc-for>
@@ -345,7 +350,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)">
 <sc-for list="{{ cat.caseCards }}" as="c" hint-placeholder-count="2">
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
-<div class="na-cc" data-tilt="11" style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
+<div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async" style="object-fit:{{ c.thumbFit }}">
 <sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
 </div>
@@ -375,7 +380,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
-<div class="na-cc" data-tilt="8" style="position:relative;aspect-ratio:16/8;min-height:280px;background:{{ c.thumbBg }};overflow:hidden">
+<div style="position:relative;aspect-ratio:16/8;min-height:280px;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" loading="lazy" decoding="async" style="object-fit:{{ c.thumbFit }}">
 <sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
 </div>
@@ -397,7 +402,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(10px,1.2vw,16px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(48px,8vw,112px);line-height:0.95;font-weight:700;letter-spacing:-0.035em"><sc-if value="{{ cs.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.logo }}" alt="{{ cs.name }}" width="1200" height="236" style="display:block;height:clamp(40px,6.4vw,92px);width:auto;max-width:100%"></sc-if><sc-if value="{{ cs.noLogo }}" hint-placeholder-val="{{ true }}">{{ cs.name }}</sc-if></h1>
-<div data-rv="b" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:4px 0 6px"><span style="display:inline-flex;align-items:center;min-height:42px;padding:8px 20px;border-radius:999px;background:#FEFEEC;box-shadow:6px 6px 14px rgba(35,31,32,0.12),-6px -6px 14px rgba(255,255,255,0.95),inset 0 1px 0 rgba(255,255,255,0.7);font-size:clamp(15px,1.27vw,17px);font-weight:700;line-height:1.2;color:#231F20">{{ cs.sector }}</span><sc-for list="{{ cs.tags }}" as="t" hint-placeholder-count="1"><span style="display:inline-flex;align-items:center;min-height:36px;padding:6px 15px;border-radius:999px;background:#FEFEEC;box-shadow:6px 6px 14px rgba(35,31,32,0.12),-6px -6px 14px rgba(255,255,255,0.95),inset 0 1px 0 rgba(255,255,255,0.7);font-size:13px;font-weight:700;line-height:1.2;letter-spacing:0.08em;color:#3E000C">{{ t }}</span></sc-for></div>
+<div data-rv="b" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:4px 0 6px"><span style="display:inline-flex;align-items:center;min-height:42px;padding:8px 20px;border-radius:999px;background:#FEFEEC;box-shadow:6px 6px 14px rgba(35,31,32,0.12),-6px -6px 14px rgba(255,255,255,0.95),inset 0 1px 0 rgba(255,255,255,0.7);font-size:clamp(15px,1.27vw,17px);font-weight:700;line-height:1.2;color:#000000">{{ cs.sector }}</span><sc-for list="{{ cs.tags }}" as="t" hint-placeholder-count="1"><span style="display:inline-flex;align-items:center;min-height:42px;padding:8px 20px;border-radius:999px;background:#FEFEEC;box-shadow:6px 6px 14px rgba(35,31,32,0.12),-6px -6px 14px rgba(255,255,255,0.95),inset 0 1px 0 rgba(255,255,255,0.7);font-size:clamp(15px,1.27vw,17px);font-weight:700;line-height:1.2;color:#000000">{{ t }}</span></sc-for></div>
 </div>
 </section>
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
@@ -408,7 +413,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,14px)">
 <div style="display:flex;align-items:center;margin-left:-8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:28px;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.dop }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
-<span aria-hidden="true" style="font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:12px;letter-spacing:0.12em;color:rgba(35,31,32,0.63)">{{ car.count }}</span>
+<span aria-hidden="true" style="font-family:inherit;font-size:12px;letter-spacing:0.12em;color:rgba(35,31,32,0.63)">{{ car.count }}</span>
 </div>
 </sc-if>
 </div>
@@ -418,36 +423,35 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <hr aria-hidden="true" style="margin:clamp(36px,4.4vw,60px) 0 0;border:0;border-top:1px solid rgba(35,31,32,0.16)">
 </div>
 </section>
-<section style="padding:clamp(40px,5vw,72px) 0 clamp(64px,8vw,120px)">
-<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:{{ m.bGap }}">
+<section style="padding:0 0 clamp(64px,8vw,120px)">
+<div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column">
 <sc-for list="{{ cs.sections }}" as="s" hint-placeholder-count="5">
-<section data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(12px,3vw,48px)">
-<h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">{{ s.title }}</h2>
-<p style="margin:0;grid-column:span 2;min-width:0;font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:{{ s.color }};text-wrap:pretty">{{ s.text }}</p>
+<section data-rv="r" data-rv-i="0" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);padding:clamp(30px,3.4vw,48px) 0 clamp(34px,4vw,56px);border-top:{{ s.rule }}">
+<h2 style="margin:0;font-size:clamp(18px,1.7vw,23px);font-weight:500;line-height:1.2;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">{{ s.title }}</h2>
+<p style="margin:0;min-width:0;font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:{{ s.color }};text-align:justify;text-justify:inter-word;hyphens:manual">{{ s.text }}</p>
 </section>
 </sc-for>
 <sc-if value="{{ showPh }}" hint-placeholder-val="{{ false }}">
 <section data-rv="r" data-rv-i="0" aria-label="Client testimonial" style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px)">
 <h2 style="margin:0;font-size:{{ m.labelFs }};font-weight:500;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">Client testimonial</h2>
-<span style="display:{{ phDisplay }};align-self:flex-start;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Placeholder · not a client quote</span>
+<span style="display:{{ phDisplay }};align-self:flex-start;font-family:inherit;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3E000C;border:1px solid rgba(62,0,12,0.35);padding:3px 7px;border-radius:2px;white-space:nowrap">Placeholder · not a client quote</span>
 <blockquote style="margin:0;font-size:clamp(20px,2.4vw,30px);line-height:1.3;font-weight:500;color:rgba(35,31,32,0.52)">“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.”</blockquote>
 <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(35,31,32,0.63)">Client name / Designation / {{ cs.client }}</span>
 </section>
 </sc-if>
 <sc-if value="{{ cs.hasQuote }}" hint-placeholder-val="{{ false }}">
-<figure data-rv="r" data-rv-i="0" style="position:relative;margin:{{ m.qTop }} 0 0;background:#3E000C;color:#F7EFEC;padding:clamp(36px,5.6vw,84px) clamp(24px,6vw,92px);display:flex;flex-direction:column;gap:clamp(22px,2.8vw,36px);overflow:hidden">
-<span aria-hidden="true" style="display:block;height:0.42em;font-size:clamp(120px,15vw,220px);line-height:0.8;font-weight:700;letter-spacing:-0.04em;color:rgba(247,239,236,0.22)">“</span>
-<blockquote style="margin:0"><p style="margin:0;max-width:880px;font-size:clamp(19px,1.9vw,27px);line-height:1.45;font-weight:500;letter-spacing:-0.005em;text-wrap:pretty">{{ cs.quote.text }}</p></blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:6px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:1.5;letter-spacing:0.14em;text-transform:uppercase"><span style="color:#F7EFEC;font-weight:600">{{ cs.quote.name }}</span><span style="color:rgba(247,239,236,0.66)">{{ cs.quote.role }}</span></figcaption>
+<figure data-rv="r" data-rv-i="0" style="position:relative;margin:{{ m.qTop }} 0 0;border-radius:10px;background:{{ cs.qBg }};color:{{ cs.qInk }};padding:clamp(44px,6vw,96px) clamp(24px,7vw,112px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,2.8vw,36px);text-align:center;overflow:hidden">
+<blockquote style="margin:0"><p style="margin:0 auto;max-width:860px;font-size:clamp(19px,1.9vw,27px);line-height:1.45;font-weight:500;letter-spacing:-0.005em;text-wrap:pretty">{{ cs.quote.text }}</p></blockquote>
+<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.5;letter-spacing:0.14em;text-transform:uppercase"><span style="font-weight:700">{{ cs.quote.name }}</span><span style="opacity:0.72">{{ cs.quote.role }}</span></figcaption>
 </figure>
 </sc-if>
 <sc-if value="{{ cs.hasMetrics }}" hint-placeholder-val="{{ true }}"><div>
 <hr aria-hidden="true" style="margin:{{ m.qTop }} 0 clamp(36px,4.4vw,60px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
 <sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
-<div data-tilt="6" data-roll="" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
+<div data-tilt="3.5" data-roll="" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
 <span aria-hidden="{{ x.lHid }}" style="position:relative;font-size:11px;color:rgba(35,31,32,0.7);letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;visibility:{{ x.lVis }}">{{ x.l }}</span>
-<span style="position:relative;display:block;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%"><span class="na-sr">{{ x.said }}</span><span aria-hidden="true"><sc-for list="{{ x.chars }}" as="ch" hint-placeholder-count="4"><sc-if value="{{ ch.reel }}" hint-placeholder-val="{{ false }}"><span class="na-reel"><span class="na-strip" style="--to:{{ ch.to }};transition-duration:{{ ch.dur }};transition-delay:{{ ch.del }};"><sc-for list="{{ ch.seq }}" as="d" hint-placeholder-count="10"><span>{{ d }}</span></sc-for></span></span></sc-if><sc-if value="{{ ch.plain }}" hint-placeholder-val="{{ true }}"><span style="white-space:pre">{{ ch.t }}</span></sc-if></sc-for><sc-if value="{{ x.inline }}" hint-placeholder-val="{{ false }}"><span style="font-family:'ITC Avant Garde Gothic','Century Gothic',Questrial,Poppins,sans-serif;letter-spacing:-0.01em"> {{ x.l }}</span></sc-if></span></span>
+<span style="position:relative;display:block;font-family:inherit;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%"><span class="na-sr">{{ x.said }}</span><span aria-hidden="true"><sc-for list="{{ x.chars }}" as="ch" hint-placeholder-count="4"><sc-if value="{{ ch.reel }}" hint-placeholder-val="{{ false }}"><span class="na-reel"><span class="na-strip" style="--to:{{ ch.to }};transition-duration:{{ ch.dur }};transition-delay:{{ ch.del }};"><sc-for list="{{ ch.seq }}" as="d" hint-placeholder-count="10"><span>{{ d }}</span></sc-for></span></span></sc-if><sc-if value="{{ ch.plain }}" hint-placeholder-val="{{ true }}"><span style="white-space:pre">{{ ch.t }}</span></sc-if></sc-for><sc-if value="{{ x.inline }}" hint-placeholder-val="{{ false }}"><span style="font-family:'ITC Avant Garde Gothic','Century Gothic',Questrial,Poppins,sans-serif;letter-spacing:-0.01em"> {{ x.l }}</span></sc-if></span></span>
 </div>
 </sc-for>
 </div>
@@ -464,7 +468,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="max-width:780px">
 <h1 style="margin:0 0 clamp(12px,1.4vw,18px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ legal.title }}</h1>
 <sc-for list="{{ legal.blocks }}" as="b" hint-placeholder-count="8">
-<sc-if value="{{ b.meta }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 clamp(18px,2vw,26px);font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.08em;color:rgba(35,31,32,0.68)">{{ b.text }}</p></sc-if>
+<sc-if value="{{ b.meta }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 clamp(18px,2vw,26px);font-family:inherit;font-size:12px;letter-spacing:0.08em;color:rgba(35,31,32,0.68)">{{ b.text }}</p></sc-if>
 <sc-if value="{{ b.h2 }}" hint-placeholder-val="{{ false }}"><h2 style="margin:clamp(24px,2.8vw,36px) 0 10px;font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ b.text }}</h2></sc-if>
 <sc-if value="{{ b.h3 }}" hint-placeholder-val="{{ false }}"><h3 style="margin:clamp(16px,1.8vw,22px) 0 6px;font-size:clamp(16px,1.4vw,19px);font-weight:700;line-height:1.25">{{ b.text }}</h3></sc-if>
 <sc-if value="{{ b.p }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 14px;font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:{{ b.color }};text-wrap:pretty">{{ b.text }}</p></sc-if>
@@ -479,7 +483,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section data-screen-label="Perspectives" style="padding:clamp(8px,1.08vw,14px) 0 clamp(44px,5.4vw,72px);min-height:60vh">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px)">
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Perspectives</h1>
-<span data-rv="b" style="align-self:flex-start;font-family:'Source Code Variable','Source Code Pro',ui-monospace,monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3E000C;border:1px solid #3E000C;border-radius:999px;padding:8px 16px">Coming Soon</span>
+<span data-rv="b" style="align-self:flex-start;font-family:inherit;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3E000C;border:1px solid #3E000C;border-radius:999px;padding:8px 16px">Coming Soon</span>
 <p data-rv="b" style="margin:clamp(12px,1.6vw,20px) 0 0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">In the meantime, the work speaks for itself.</p>
 <div data-rv="b" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(8px,1vw,14px)"><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Work<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#help" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">How We Can Help<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
 </div>
@@ -499,30 +503,31 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <script type="text/x-dc" data-dc-script data-props="{&quot;markHeight&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:49,&quot;min&quot;:30,&quot;max&quot;:72,&quot;step&quot;:1,&quot;unit&quot;:&quot;vh&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;showPlaceholderTags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;showPlaceholderSections&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;}}">
 const SITE = 'https://nishaan-a.com';
 const EASE = 'cubic-bezier(.22,1,.36,1)';
-const CATS = [
-  { slug:'growth-strategy', n:'01', name:'Growth Strategy', img:'assets/illustrations/web/growth-strategy.jpg?v=3', bg:'#DB3D1D', ratio:'4/3', fx:'29%', fy:'82%',
-    alt:'Growth from one origin: every route branches out from a single point into hubs and markets',
-    services:['Go-to-Market Strategy','Route-to-Market Strategy','Market Entry','Pricing Strategy','Sales & Distribution Strategy','Customer Retention'], cases:['chuk','posh-gosh'] },
-  { slug:'customer-market-research', n:'02', name:'Customer & Market Research', img:'assets/illustrations/web/customer-market-research.jpg?v=3', bg:'#FAF1CA', ratio:'4/3', fx:'48%', fy:'55%',
-    alt:'Market map: a population resolving into four customer segments, each ringed by density contours',
-    services:['Customer Research & Segmentation','Customer Profiles','Market Sizing','Competitor Analysis','Consumer Research','Pricing Research','Market Entry Assessment'], cases:['chuk','valuecent','posh-gosh'] },
-  { slug:'brand-strategy', n:'03', name:'Brand Strategy', img:'assets/illustrations/web/brand-strategy.jpg?v=3', bg:'#3E000C', ratio:'4/3', fx:'50%', fy:'49%',
-    alt:'Three overlapping positioning territories with the brand at the point all three share',
-    services:['Brand Positioning','Brand Architecture','Naming','Rebranding','Brand Audit'], cases:['valuecent','posh-gosh'] },
-  { slug:'ai-data', n:'04', name:'AI & Data', img:'assets/illustrations/web/ai-data.jpg?v=3', bg:'#0B0A23', ratio:'4/3', fx:'50%', fy:'34%',
-    alt:'Interconnected server racks on parallel data lanes that converge on a single point',
-    services:['AI Strategy','AI Adoption','Business Automation','Data & Analytics'], cases:[] },
-];
-// The offering pages (#/how-we-can-help/ and one page per offering, built from CATS) are parked, not deleted:
-// set HELP_PAGES = true to bring the routes and menu link back. Until then How We Can Help is read on the home
-// page, from OFFERS.
-const HELP_PAGES = false;
+// The offering pages (#/how-we-can-help/ and one page per offering, built from CATS) are live again: the menu opens
+// them, and the home page keeps its own How We Can Help tabs (OFFERS). CATS takes its copy from OFFERS.
+// HELP_PAGES = false would park them again (links fall back to #help).
+const HELP_PAGES = true;
 const OFFERS = [
   { n:'01', name:'Growth Strategy', line:'Whom to sell to, through which channels and at what price.', list:'Go-to-Market · Route-to-Market · Pricing · Market Entry · Customer Retention & CRM' },
   { n:'02', name:'Brand Strategy', line:'What to stand for and where to sit in the market.', list:'Positioning · Brand Naming · Repositioning · Rebranding' },
   { n:'03', name:'Customer & Market Research', line:'Who buys, who uses, how big the market is and who already serves it.', list:'Customer Segmentation & Profiles · Consumer Research · Market Sizing · Competitor Analysis' },
   { n:'04', name:'AI Strategy & Adoption', line:'Where to use AI and how to make it part of everyday work.', list:'Implementation · Automation · Data & Analytics' },
 ];
+// Offering pages: same names, one-liners and services as the home tabs, plus artwork and related work.
+// Artwork: build_offers.py (the supplied images, colours untouched, enlarged to 8K with a srcset).
+const ART = {
+  'growth-strategy': { img:'assets/illustrations/web/growth-strategy-1920.webp 1920w, assets/illustrations/web/growth-strategy-3840.webp 3840w, assets/illustrations/web/growth-strategy-7680.webp 7680w', bg:'#055A3B', fx:'50%', fy:'48%',
+    alt:'An arrow rising from a stem whose crossbars widen towards the top, drawn in glowing white on deep green', cases:['chuk','posh-gosh'] },
+  'brand-strategy': { img:'assets/illustrations/web/brand-strategy-1920.webp 1920w, assets/illustrations/web/brand-strategy-3840.webp 3840w, assets/illustrations/web/brand-strategy-7680.webp 7680w', bg:'#7D96F4', fx:'50%', fy:'50%',
+    alt:'Three corners of a triangle drawn around a single point, in soft white on periwinkle blue', cases:['valuecent','posh-gosh'] },
+  'customer-market-research': { img:'assets/illustrations/web/customer-market-research-1920.webp 1920w, assets/illustrations/web/customer-market-research-3840.webp 3840w, assets/illustrations/web/customer-market-research-7680.webp 7680w', bg:'#FCAA3C', fx:'49%', fy:'48%',
+    alt:'An open eye drawn in glowing white on warm orange', cases:['chuk','valuecent','posh-gosh'] },
+  'ai-strategy-adoption': { img:'assets/illustrations/web/ai-strategy-1920.webp 1920w, assets/illustrations/web/ai-strategy-3840.webp 3840w, assets/illustrations/web/ai-strategy-7680.webp 7680w', bg:'#04126E', fx:'50%', fy:'72%',
+    alt:'A glowing network of connected points rising like a landscape against a deep blue sky', cases:[] },
+};
+const slugOf = name => name.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const CATS = OFFERS.map(o => { const slug = slugOf(o.name), a = ART[slug];
+  return { slug, n: o.n, name: o.name, line: o.line, services: o.list.split(' · '), img: a.img, bg: a.bg, ratio:'4/3', fx: a.fx, fy: a.fy, alt: a.alt, cases: a.cases }; });
 const CASES = [
   { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-hero.webp', thumbBg:'#FCBD33', fx:'50%', fy:'48%',
     hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33',
@@ -612,8 +617,8 @@ class Component extends DCLogic {
     let title = 'nishaan-a | Cross-Border Brand & Growth Strategy Consulting';
     let desc = 'Cultural and commercial understanding under one roof, for brands across India, the UK and beyond.';
     let robots = 'index, follow';
-    if (p[0]==='how-we-can-help' && !p[1]) { title = 'How We Can Help | nishaan-a'; desc = 'Growth Strategy, Customer & Market Research, Brand Strategy, and AI & Data from nishaan-a.'; }
-    if (cat) { title = cat.name + ' | How We Can Help | nishaan-a'; desc = cat.name + ' from nishaan-a: ' + cat.services.join(', ') + '.'; }
+    if (p[0]==='how-we-can-help' && !p[1]) { title = 'How We Can Help | nishaan-a'; desc = 'Growth Strategy, Brand Strategy, Customer & Market Research, and AI Strategy & Adoption from nishaan-a.'; }
+    if (cat) { title = cat.name + ' | How We Can Help | nishaan-a'; desc = cat.name + ' from nishaan-a. ' + cat.line + ' ' + cat.services.join(', ') + '.'; }
     if (p[0]==='clients' && !p[1]) { title = 'Work | nishaan-a'; desc = 'Work from nishaan-a: CHUK, Valuecent and Posh Gosh.'; }
     if (cs) { title = cs.name + ' | Work | nishaan-a'; desc = cs.name + ', ' + cs.sector + ': ' + cs.scope.join(', ') + '.'; }
     if ((p[0]==='privacy' || p[0]==='terms') && !p[1]) { title = LEGAL[p[0]].title + ' | nishaan-a'; desc = LEGAL[p[0]].title + ' for nishaan-a.com.'; }
@@ -1066,6 +1071,8 @@ class Component extends DCLogic {
     const catHref = c => '#/how-we-can-help/' + c.slug + '/';
     const caseHref = c => '#/clients/' + c.slug + '/';
     const idx = i => String(i + 1).padStart(2, '0');
+    // Readable ink on a brand colour: near-black on light fields, ivory on dark ones.
+    const inkOn = hex => { const v = parseInt(hex.slice(1), 16), L = (0.2126 * (v >> 16) + 0.7152 * ((v >> 8) & 255) + 0.0722 * (v & 255)) / 255; return L > 0.55 ? '#231F20' : '#F7EFEC'; };
 
     // A figure split into text and digit reels. Each reel spins up through 0-9 (more turns further right, a
     // little later each) and stops on its digit. hold: leading digits that stay still (Posh Gosh's 0).
@@ -1088,7 +1095,7 @@ class Component extends DCLogic {
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
       hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.still ? undefined : '',
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
-      hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' },
+      hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', qInk: inkOn(c.heroBg || '#3E000C'),
       metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ' ' + m.l : m.v, lVis: m.inline ? 'hidden' : 'visible', lHid: m.inline ? 'true' : undefined })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
     const helpTab = s.helpTab;
@@ -1122,7 +1129,7 @@ class Component extends DCLogic {
     const ph = 'rgba(35,31,32,0.52)', ink = 'rgba(35,31,32,0.86)';
     const cs = curCase ? { ...curCase,
       // Challenge · Shift · Outcome (Posh Gosh: Challenge · Strategy · Impact), from each case's block labels
-      sections: curCase.blocks.map((b, j, all) => ({ title: b.label, text: b.text + (j === all.length - 1 && curCase.credit ? ' Partner credit: ' + curCase.credit + '.' : ''), color: ink })),
+      sections: curCase.blocks.map((b, j, all) => ({ title: b.label, text: b.text + (j === all.length - 1 && curCase.credit ? ' Partner credit: ' + curCase.credit + '.' : ''), color: ink, rule: j ? '1px solid rgba(35,31,32,0.16)' : '0' })),
       services: curCase.services.map(sl => cats.find(c => c.slug === sl)).map(c => ({ name:c.name, href:c.href })) }
       : { metrics: [], sections: [], scope: [], services: [], tags: [] };
     const slides = curCase && curCase.slides ? curCase.slides : [], si = slides.length ? s.slide % slides.length : 0, sp = s.slidePrev;
@@ -1138,16 +1145,17 @@ class Component extends DCLogic {
         tr: cur ? 'opacity 0.9s ease' : prev ? 'none' : 'opacity 0s linear 0.95s',
         sc: cur || prev ? 'scale(1)' : 'scale(1.045)', itr: cur ? 'transform 1.8s cubic-bezier(.22,1,.36,1)' : prev ? 'none' : 'transform 0s linear 0.95s',
         go: () => this._slideTo(j) }; }) };
-    // One Work image: the Work grid's column width at this viewport (same padding, gap and 300px minimum).
+    // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall).
     const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;
     const clampN = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
     const inner = Math.min(1180, Math.min(1300, vw) - 2 * clampN(20, vw * 0.04, 40)) - 2 * clampN(24, vw * 0.06, 80);
-    const wGap = clampN(20, vw * 0.026, 36), wCols = Math.max(1, Math.min(3, Math.floor((inner + wGap) / (300 + wGap))));
-    const qW = Math.max(240, Math.floor((inner - (wCols - 1) * wGap) / wCols)), qH = Math.round(qW * 5 / 7);
+    const qH = Math.max(260, Math.round(inner * 7 / 16));
     const qBg = ['#3E000C', '#4A0815', '#330009'];
     const quotes = ENDORSEMENTS.map((q, i, all) => { const c = q.from ? CASES.find(x => x.slug === q.from).quote : q;
       const step = narrow ? 12 : 16, lift = Math.round(qH / 2 + step * (all.length - 1) / 2);
+      const to = q.from ? CASES.find(x => x.slug === q.from) : null;
       return { line: c.line, name: c.name, role: c.role, bg: qBg[i % qBg.length],
+        href: to ? caseHref(to) : undefined, cur: to ? 'pointer' : 'default', aria: to ? c.name + ' on ' + to.name + ': ' + c.line + ' Open the ' + to.name + ' case' : undefined,
         top: 'max(' + (84 + i * step) + 'px, calc(50vh - ' + lift + 'px + ' + (i * step) + 'px))',
         mt: i ? (narrow ? '22vh' : '26vh') : '0', mb: ((all.length - 1 - i) * step) + 'px' }; });
 
@@ -1158,7 +1166,7 @@ class Component extends DCLogic {
       { label:'What We Do', href:'#about', onClick:(e) => { e.preventDefault(); closeNav(); if (location.hash !== '#about') location.hash = 'about'; else this._go(); }, cur: false },
       HELP_PAGES ? { label:'How We Can Help', href:'#/how-we-can-help/', onClick: closeNav, cur: p[0] === 'how-we-can-help' }
         : { label:'How We Can Help', href:'#help', onClick:(e) => { e.preventDefault(); closeNav(); if (location.hash !== '#help') location.hash = 'help'; else this._go(); }, cur: false },
-      { label:'Work', href:'#work', onClick:(e) => { e.preventDefault(); closeNav(); if (location.hash !== '#work') location.hash = 'work'; else this._go(); }, cur: p[0] === 'clients' },
+      { label:'Work', href:'#/clients/', onClick: closeNav, cur: p[0] === 'clients' },
       { label:'Perspectives', soon: true },
       { label:'Contact', href:'#contact', onClick: this._toContact, cur: false },
     ];
@@ -1186,8 +1194,8 @@ class Component extends DCLogic {
         titleFs: narrow ? 'clamp(20px,5.4vw,28px)' : 'clamp(24px,2.8vw,36px)',
         bGap: narrow ? 'clamp(30px,7vw,40px)' : 'clamp(36px,3.4vw,52px)',
         qTop: narrow ? 'clamp(18px,4vw,26px)' : 'clamp(20px,2.4vw,36px)',
-        qPad: 'clamp(16px,1.6vw,22px) clamp(18px,2vw,26px)', qW: qW + 'px', qHold: narrow ? '22vh' : '26vh',
-        qFs: narrow ? 'clamp(17px,4.6vw,19px)' : 'clamp(17px,1.35vw,19px)',
+        qPad: narrow ? '36px 24px' : 'clamp(48px,6vw,88px) clamp(48px,8vw,128px)', qMinH: '260px', qHold: narrow ? '22vh' : '26vh',
+        qFs: narrow ? 'clamp(20px,5.4vw,24px)' : 'clamp(24px,2.6vw,36px)',
         gridCols: narrow ? '1fr' : 'repeat(auto-fit,minmax(min(220px,100%),1fr))',
         gridGap: narrow ? 'clamp(10px,2vw,16px)' : 'clamp(14px,1.6vw,22px)',
         cardPad: narrow ? 'clamp(18px,4vw,26px) clamp(16px,4vw,22px)' : 'clamp(24px,2.6vw,32px) clamp(22px,2.4vw,30px)',
