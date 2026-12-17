@@ -31,6 +31,11 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (even rules, copy)
+- Space above every rule now equals the space below it (home and case pages)
+- Pradeep Kumar's line: "Their work is precise..."; number label removed from the offering pages
+- Guard against a stray hero-animation frame after the mark settles
+
 ### Sync 2026-12-17 (offering pages back, case layout, testimonials 16:7)
 - How We Can Help pages live again with the home copy and the new artwork, enlarged to 8K (colours untouched)
 - Testimonials: case-hero size, linked to their case; case-page testimonial on the client colour, centred, no quotation mark

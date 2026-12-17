@@ -182,7 +182,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div id="about-cover" style="position:relative;margin-top:-100dvh;z-index:2;background:#FEFEEC;overflow:clip">
 <div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
 
-<section id="about" style="padding:clamp(72px,9vw,128px) 0 clamp(56px,7vw,104px)">
+<section id="about" style="padding:clamp(72px,9vw,128px) 0 clamp(28px,3.5vw,52px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <h2 class="na-sr">What We Do</h2>
 <p data-rv="b" style="margin:0;max-width:880px;font-size:clamp(17px,1.6vw,22px);line-height:1.55;text-wrap:pretty">A cross-border consulting firm built by people from marketing, advertising and data analytics, bringing cultural and commercial understanding under one roof for brands across India, the UK and beyond.</p>
@@ -190,7 +190,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- How We Can Help on the home page: service tabs. The menu opens the offering pages (#/how-we-can-help/). -->
-<section id="help" style="padding:0 0 clamp(56px,7vw,104px)">
+<section id="help" style="padding:0 0 calc(clamp(28px,3.5vw,52px) - clamp(6px,.7vw,9px))">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 data-rv="h" style="margin:0 0 clamp(14px,1.6vw,20px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">How We Can Help</h2>
@@ -213,7 +213,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- Work -->
-<section id="work" style="padding:0 0 clamp(56px,7vw,104px)">
+<section id="work" style="padding:0 0 clamp(28px,3.5vw,52px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 class="na-sr">Work</h2>
@@ -324,7 +324,6 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <article data-screen-label="Service category">
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(12px,1.5vw,19px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<span style="display:block;margin-bottom:14px;font-family:inherit;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ cat.n }} — How We Can Help</span>
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 <p data-rv="b" style="margin:clamp(16px,1.8vw,24px) 0 0;max-width:640px;font-size:clamp(18px,1.7vw,23px);line-height:1.45;color:#231F20;text-wrap:balance">{{ cat.line }}</p>
 </div>
@@ -420,15 +419,15 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section aria-label="Work delivered" style="padding:clamp(20px,2.2vw,28px) 0 0">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <div role="list" style="display:flex;flex-wrap:wrap;gap:{{ m.scopeGap }}"><sc-for list="{{ cs.scope }}" as="sc" hint-placeholder-count="4"><span role="listitem" style="display:inline-flex;align-items:center;padding:{{ m.pillPad }};border:1.5px solid #3E000C;border-radius:999px;font-size:{{ m.pillFs }};font-weight:700;line-height:1.2;color:#3E000C;background:transparent;white-space:{{ m.pillWs }};cursor:default;transition:background 0.3s ease,color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC">{{ sc }}</span></sc-for></div>
-<hr aria-hidden="true" style="margin:clamp(36px,4.4vw,60px) 0 0;border:0;border-top:1px solid rgba(35,31,32,0.16)">
+<hr aria-hidden="true" style="margin:clamp(30px,3.4vw,48px) 0 0;border:0;border-top:1px solid rgba(35,31,32,0.16)">
 </div>
 </section>
 <section style="padding:0 0 clamp(64px,8vw,120px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column">
 <sc-for list="{{ cs.sections }}" as="s" hint-placeholder-count="5">
-<section data-rv="r" data-rv-i="0" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);padding:clamp(30px,3.4vw,48px) 0 clamp(34px,4vw,56px);border-top:{{ s.rule }}">
+<section data-rv="r" data-rv-i="0" style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);padding:clamp(30px,3.4vw,48px) 0;border-top:{{ s.rule }}">
 <h2 style="margin:0;font-size:clamp(18px,1.7vw,23px);font-weight:500;line-height:1.2;color:#3E000C;letter-spacing:0.12em;text-transform:uppercase">{{ s.title }}</h2>
-<p style="margin:0;min-width:0;font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:{{ s.color }};text-align:justify;text-justify:inter-word;hyphens:manual">{{ s.text }}</p>
+<p style="margin:0 0 -0.2em;min-width:0;font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:{{ s.color }};text-align:justify;text-justify:inter-word;hyphens:manual">{{ s.text }}</p>
 </section>
 </sc-for>
 <sc-if value="{{ showPh }}" hint-placeholder-val="{{ false }}">
@@ -440,13 +439,13 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 </sc-if>
 <sc-if value="{{ cs.hasQuote }}" hint-placeholder-val="{{ false }}">
-<figure data-rv="r" data-rv-i="0" style="position:relative;margin:{{ m.qTop }} 0 0;border-radius:10px;background:{{ cs.qBg }};color:{{ cs.qInk }};padding:clamp(44px,6vw,96px) clamp(24px,7vw,112px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,2.8vw,36px);text-align:center;overflow:hidden">
+<figure data-rv="r" data-rv-i="0" style="position:relative;margin:0;border-radius:10px;background:{{ cs.qBg }};color:{{ cs.qInk }};padding:clamp(44px,6vw,96px) clamp(24px,7vw,112px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,2.8vw,36px);text-align:center;overflow:hidden">
 <blockquote style="margin:0"><p style="margin:0 auto;max-width:860px;font-size:clamp(19px,1.9vw,27px);line-height:1.45;font-weight:500;letter-spacing:-0.005em;text-wrap:pretty">{{ cs.quote.text }}</p></blockquote>
 <figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.5;letter-spacing:0.14em;text-transform:uppercase"><span style="font-weight:700">{{ cs.quote.name }}</span><span style="opacity:0.72">{{ cs.quote.role }}</span></figcaption>
 </figure>
 </sc-if>
 <sc-if value="{{ cs.hasMetrics }}" hint-placeholder-val="{{ true }}"><div>
-<hr aria-hidden="true" style="margin:{{ m.qTop }} 0 clamp(36px,4.4vw,60px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
+<hr aria-hidden="true" style="margin:{{ cs.ruleTop }} 0 clamp(30px,3.4vw,48px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
 <sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
 <div data-tilt="3.5" data-roll="" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
@@ -573,7 +572,7 @@ const LEGAL = {"privacy": {"title": "Privacy Policy", "blocks": [["p", "Last upd
 const ENDORSEMENTS = [
   { from:'chuk' },
   { from:'valuecent' },
-  { line:'His work is precise and keeps business and creative moving in tandem.', name:'Pradeep Kumar', role:'Senior Creative Director (McCann Erickson, MullenLowe Lintas, Ogilvy, Leo Burnett)' },
+  { line:'Their work is precise and keeps business and creative moving in tandem.', name:'Pradeep Kumar', role:'Senior Creative Director (McCann Erickson, MullenLowe Lintas, Ogilvy, Leo Burnett)' },
 ];
 const LOGO_W = [120, 84, 150, 64, 132, 96, 164, 76];
 const ALIAS = { 'what-we-do':'how-we-can-help', 'case-studies':'clients' };
@@ -956,6 +955,7 @@ class Component extends DCLogic {
       grain = step * 1.15; shard = Math.max(0.6, step * 0.5); t0 = performance.now(); return true;
     };
     const draw = (now) => {
+      if (!mctx || !cctx) { this._raf = 0; return; } // a frame queued before the mark settled and freed its buffers
       const el = (now - t0) / 1000;
       mctx.clearRect(0, 0, W, H); mctx.fillStyle = '#fff'; ctx.clearRect(0, 0, W, H);
       let flying = 0, worst = 0;
@@ -1095,7 +1095,7 @@ class Component extends DCLogic {
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
       hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.still ? undefined : '',
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
-      hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', qInk: inkOn(c.heroBg || '#3E000C'),
+      hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', ruleTop: c.quote ? 'clamp(30px,3.4vw,48px)' : '0', qInk: inkOn(c.heroBg || '#3E000C'),
       metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ' ' + m.l : m.v, lVis: m.inline ? 'hidden' : 'visible', lHid: m.inline ? 'true' : undefined })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
     const helpTab = s.helpTab;
