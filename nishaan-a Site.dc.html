@@ -302,14 +302,15 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section style="padding:0 0 clamp(33px,4.05vw,54px)">
 <div class="na-help" style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
-<article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:start">
-<a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
+<article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:stretch">
+<a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};height:100%;background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" alt="" decoding="async"></a>
+<div style="display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,2.4vw,32px)">
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
-<span style="font-family:inherit;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ k.n }}</span>
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s;" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
 <p style="margin:0;max-width:460px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:#231F20;text-wrap:balance">{{ k.line }}</p>
+</div>
 <ul style="list-style:none;margin:0;padding:0">
-<sc-for list="{{ k.services }}" as="s" hint-placeholder-count="5"><li style="padding:8px 0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.86)">{{ s }}</li></sc-for>
+<sc-for list="{{ k.services }}" as="s" hint-placeholder-count="5"><li style="padding:6px 0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.86)">{{ s }}</li></sc-for>
 </ul>
 </div>
 </article>
@@ -339,7 +340,6 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <ol style="list-style:none;margin:0;padding:0">
 <sc-for list="{{ cat.svcBlocks }}" as="s" hint-placeholder-count="6">
 <li id="{{ s.id }}" data-rv="r" data-rv-i="{{ s.i0 }}" style="display:flex;align-items:baseline;gap:clamp(16px,2.4vw,32px);padding:clamp(10px,1.2vw,14px) 0">
-<span style="font-family:inherit;font-size:13px;letter-spacing:0.08em;color:#3E000C">{{ s.i }}</span>
 <span style="font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ s.name }}</span>
 </li>
 </sc-for>
@@ -379,7 +379,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div data-screen-label="Work">
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(33px,4.05vw,54px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Work</h1>
+<h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
@@ -412,7 +412,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" tabindex="0" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.focus }}" onBlur="{{ car.blur }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" onKeyDown="{{ car.key }}" style="position:relative;width:100%;aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C;touch-action:pan-y;user-select:none;-webkit-user-select:none">
-<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" style="position:absolute;inset:0;overflow:hidden;opacity:{{ sl.op }};z-index:{{ sl.z }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
+<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,14px)">
 <div style="display:flex;align-items:center;margin-left:-8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:28px;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.dop }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
@@ -583,7 +583,7 @@ const ALIAS = { 'what-we-do':'how-we-can-help', 'case-studies':'clients' };
 
 class Component extends DCLogic {
   state = { route: { path: '/', parts: [] }, navOpen:false, hdrHidden:false, hdrDark:false, scrolled:false, marked:false, footerH:0,
-            enq:'', msg:'', enqNote:'', enqBad:false, hover:{}, slide:0, slidePrev:-1, helpTab:0, w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
+            enq:'', msg:'', enqNote:'', enqBad:false, hover:{}, slide:0, slidePrev:-1, slideIn:-1, slideDir:1, helpTab:0, w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
   _lastY = 0;
 
   _parse() {
@@ -603,7 +603,7 @@ class Component extends DCLogic {
     const changed = route.path !== this.state.route.path;
     const p = route.parts;
     if (changed) { this._carHold = false; this._carStart(); }
-    this.setState(x => ({ route, navOpen:false, hover:{}, slide: changed ? 0 : x.slide, slidePrev: changed ? -1 : x.slidePrev }), () => {
+    this.setState(x => ({ route, navOpen:false, hover:{}, slide: changed ? 0 : x.slide, slidePrev: changed ? -1 : x.slidePrev, slideIn: changed ? -1 : x.slideIn, slideDir: changed ? 1 : x.slideDir }), () => {
       if (changed) document.querySelectorAll('[data-roll]').forEach(el => { el.removeAttribute('data-roll-on'); el.removeAttribute('data-roll-obs'); });
       this._rollScan(); this._stackPaint();
       this._onScroll(); this._scanReveal();
@@ -720,15 +720,26 @@ class Component extends DCLogic {
     this._initParticles();
   }
 
-  // Carousel (cases with slides): one image fills the frame and the next crossfades in every 2s. A mouse or pen
-  // over it, or keyboard focus inside it, holds the current image; leaving resumes. Swipe, arrow keys and the
-  // dots move it by hand (and restart the 2s count). Reduced motion: no autoplay.
+  // Carousel (cases with slides): one image fills the frame; every 3.5s the next one slides in from the right
+  // with a parallax (each image travels half as far as its frame, so it trails its own edge). A mouse or pen over
+  // it, or keyboard focus inside it, holds the current image; leaving resumes. Swipe, arrow keys and the dots
+  // move it by hand (going back slides the other way) and restart the count. Reduced motion: no autoplay.
   _carStart() {
     clearInterval(this._carT);
     this._carT = setInterval(() => {
       if (this._reduce || this._carHold || document.hidden) return;
-      const n = this._slideCount(); if (n > 1) this.setState(x => ({ slidePrev: x.slide % n, slide: (x.slide + 1) % n }));
-    }, 2000);
+      const n = this._slideCount(); if (n > 1) this._slideGo((this.state.slide + 1) % n, 1);
+    }, 3500);
+  }
+  // Two steps: park the incoming slide off the edge it comes from (no transition), then on the next frames
+  // move it in while the current one leaves the other way.
+  _slideGo(j, dir) {
+    cancelAnimationFrame(this._slideRaf);
+    this.setState({ slideIn: j, slideDir: dir }, () => {
+      this._slideRaf = requestAnimationFrame(() => { this._slideRaf = requestAnimationFrame(() => {
+        this.setState(x => ({ slidePrev: x.slide, slide: j, slideIn: -1 }));
+      }); });
+    });
   }
   _slideCount() {
     const p = this.state.route.parts, c = p[0] === 'clients' && CASES.find(x => x.slug === p[1]);
@@ -736,8 +747,9 @@ class Component extends DCLogic {
   }
   _slideTo(i) {
     const n = this._slideCount(); if (!n) return;
-    const j = ((i % n) + n) % n;
-    this.setState(x => (j === x.slide % n ? null : { slidePrev: x.slide % n, slide: j }));
+    const j = ((i % n) + n) % n, cur = this.state.slide % n;
+    if (j === cur) return;
+    this._slideGo(j, i > cur ? 1 : -1);
     this._carStart();
   }
 
@@ -1005,7 +1017,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    clearInterval(this._carT); if (this._rollIO) this._rollIO.disconnect();
+    clearInterval(this._carT); cancelAnimationFrame(this._slideRaf); if (this._rollIO) this._rollIO.disconnect();
     window.removeEventListener('hashchange', this._go);
     window.removeEventListener('keydown', this._onKey);
     window.removeEventListener('resize', this._onResize);
@@ -1136,7 +1148,8 @@ class Component extends DCLogic {
       sections: curCase.blocks.map((b, j, all) => ({ title: b.label, text: b.text + (j === all.length - 1 && curCase.credit ? ' Partner credit: ' + curCase.credit + '.' : ''), color: ink, rule: j ? '1px solid rgba(35,31,32,0.16)' : '0' })),
       services: curCase.services.map(sl => cats.find(c => c.slug === sl)).map(c => ({ name:c.name, href:c.href })) }
       : { metrics: [], sections: [], scope: [], services: [], tags: [] };
-    const slides = curCase && curCase.slides ? curCase.slides : [], si = slides.length ? s.slide % slides.length : 0, sp = s.slidePrev;
+    const slides = curCase && curCase.slides ? curCase.slides : [], si = slides.length ? s.slide % slides.length : 0, sp = s.slidePrev, dir = s.slideDir || 1;
+    const SLIDE_T = 'transform 1.25s cubic-bezier(.7,0,.2,1)';
     // Crossfade: the incoming slide fades in on top of the outgoing one, which stays put until it is covered.
     const car = { count: String(si + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0'),
       hold: () => { if (this._fine) this._carHold = true; }, free: () => { this._carHold = false; },
@@ -1145,9 +1158,10 @@ class Component extends DCLogic {
       key: (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); this._slideTo(si + (e.key === 'ArrowRight' ? 1 : -1)); } },
       slides: slides.map((sl, j) => { const cur = j === si, prev = j === sp && !cur; return { ...sl, label: (j + 1) + ' of ' + slides.length, dot: 'Show slide ' + (j + 1) + ' of ' + slides.length,
         cur: cur ? 'true' : undefined, hid: cur ? undefined : 'true', dop: cur ? '1' : '0.25',
-        op: cur || prev ? '1' : '0', z: cur ? '2' : prev ? '1' : '0',
-        tr: cur ? 'opacity 0.9s ease' : prev ? 'none' : 'opacity 0s linear 0.95s',
-        sc: cur || prev ? 'scale(1)' : 'scale(1.045)', itr: cur ? 'transform 1.8s cubic-bezier(.22,1,.36,1)' : prev ? 'none' : 'transform 0s linear 0.95s',
+        z: cur ? '2' : prev ? '1' : '0',
+        ft: cur ? 'translateX(0)' : prev ? 'translateX(' + (-100 * dir) + '%)' : 'translateX(' + (100 * dir) + '%)',
+        sc: cur ? 'translateX(0)' : prev ? 'translateX(' + (50 * dir) + '%)' : 'translateX(' + (-50 * dir) + '%)',
+        tr: cur || prev ? SLIDE_T : 'none', itr: cur || prev ? SLIDE_T : 'none',
         go: () => this._slideTo(j) }; }) };
     // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall).
     const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;

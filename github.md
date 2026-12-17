@@ -31,6 +31,11 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (help listing, Posh Gosh slides, Work heading)
+- How We Can Help pages: no 01-04 numbers; each offering's copy spans exactly the image height
+- Posh Gosh carousel: every 3.5s, the next image slides in from the right with a parallax (no crossfade)
+- Work page heading reads "Our Clients in Action"
+
 ### Sync 2026-12-17 (offering page statement)
 - Each offering page sets its one-liner as a large statement under the image, the same on all four
 
