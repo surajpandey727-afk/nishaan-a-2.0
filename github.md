@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (How We Can Help spacing)
+- How We Can Help and service pages: more room under the page title (up to 64px) and between offerings (up to 120px), in line with the home page sections
+
 ### Sync 2026-12-17 (hero line size)
 - Hero line "Cross-Border Brand & Growth Strategy Consulting" is 1.5x larger (to 24px); on narrow phones it is as large as fits on one line
 
