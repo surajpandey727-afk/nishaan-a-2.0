@@ -31,6 +31,14 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (refinements, testimonials, QA)
+- Posh Gosh carousel: one full-frame image, crossfade every 2s, pauses on hover
+- How We Can Help: no numbers, no click outline, services one per line, more space between sections
+- Testimonials: full quotes on CHUK and Valuecent, home scroll stack with one line each (incl. Pradeep Kumar)
+- Figures roll in digit by digit; chips read label above value
+- "Work" replaces "Our Clients in Action"; "Perspectives" (Coming Soon); breadcrumbs larger, no Home
+- Static title and meta description for link previews; footer no longer leaves an empty band; two broken CSS rules fixed
+
 ### Sync 2026-12-16 (parallax carousel, help accordion)
 - Posh Gosh: draggable parallax carousel of whole brand-book slides, no arrows, no blurred fill (own build; React Bits Pro needs a licence key the project doesn't have)
 - How We Can Help: accordion with the menu's hover flood and a small particle burst on toggle
