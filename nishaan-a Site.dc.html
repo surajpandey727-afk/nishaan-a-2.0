@@ -45,11 +45,9 @@ a:hover{color:#3E000C}
 [data-tilt].is-tilt{transition:transform .45s cubic-bezier(.22,1,.36,1)}
 [data-tilt]::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
 [data-tilt].is-tilt::after{opacity:1}
-[data-form-state] img{opacity:0}
-[data-form-state="done"] img{opacity:1;transition:opacity .2s ease}
-canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;opacity:0;transition:opacity .12s linear}
-canvas[data-grain][data-on]{opacity:1}
-[data-form-state="done"] canvas[data-grain]{opacity:0;transition:opacity .2s ease}
+[data-form-state="wait"] img{opacity:0}
+canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
 /* How We Can Help listing, once it stacks to one column (below ~905px): every offering reads image, then
    number, title and services, with clear air before the next one. Desktop keeps the alternating zig-zag. */
 @media(max-width:904px){.na-help{gap:clamp(56px,12vw,80px)!important}.na-help>article{gap:clamp(18px,4.5vw,26px)!important}.na-help-art{order:0!important}}
@@ -68,12 +66,13 @@ canvas[data-grain][data-on]{opacity:1}
 .na-tabpanel:focus-visible{outline:2px solid #3E000C;outline-offset:12px}
 .na-tabline{margin:0;max-width:520px;font-size:clamp(22px,2.3vw,32px);line-height:1.3;font-weight:500;letter-spacing:-0.015em;color:#231F20;text-wrap:balance}
 .na-tablist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(4px,.6vw,8px)}
-.na-tablist li{display:flex;align-items:center;gap:16px;padding:clamp(6px,.7vw,9px) 0;font-size:clamp(16px,1.4vw,19px);line-height:1.35;color:#3E000C;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
-.na-tablist li>span:first-child{flex:none;width:18px;height:1px;background:currentColor;opacity:.5}
+.na-tablist li{display:flex;align-items:center;gap:12px;padding:clamp(5px,.6vw,8px) 0;font-size:clamp(16px,1.4vw,19px);line-height:1.35;font-weight:500;color:#3E000C;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
+.na-tablist li>span:first-child{flex:none}
+.na-bul{flex:none;font-family:'Segoe UI Symbol','Cambria Math','STIX Two Math','Noto Sans Math','DejaVu Sans',sans-serif;font-size:1.5em;line-height:0.8;font-weight:400;color:#3E000C}
 .na-tabpanel[data-state="on"] .na-tablist li{opacity:1;transform:none;transition:opacity .5s ease calc(.18s + var(--d) * 70ms),transform .6s cubic-bezier(.22,1,.36,1) calc(.18s + var(--d) * 70ms)}
 @media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;border-radius:16px}.na-tab{min-height:58px;padding:12px 10px;font-size:clamp(14px,3.9vw,16px)}}
 /* Rolling figures: each digit is a reel that spins up through 0-9 and settles on its value once the card is on screen. */
-.na-reel{display:inline-block;height:1.2em;overflow:hidden;vertical-align:top}
+.na-reel{display:block;height:1.2em;overflow:hidden}
 .na-strip{display:flex;flex-direction:column;transform:translateY(0);transition-property:transform;transition-timing-function:cubic-bezier(.12,.8,.18,1)}
 .na-strip>span{display:block;height:1.2em;line-height:1.2em}
 [data-roll-on] .na-strip{transform:translateY(var(--to))}
@@ -207,7 +206,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-for list="{{ offers }}" as="k" hint-placeholder-count="4"><div id="{{ k.pid }}" role="tabpanel" aria-labelledby="{{ k.bid }}" aria-hidden="{{ k.hid }}" tabindex="{{ k.pti }}" class="na-tabpanel" data-state="{{ k.state }}" style="--x:{{ k.x }};grid-template-columns:{{ m.accCols }};gap:{{ m.accGap }}">
 <p class="na-tabline">{{ k.line }}</p>
 <ul role="list" class="na-tablist">
-<sc-for list="{{ k.items }}" as="it" hint-placeholder-count="5"><li style="--d:{{ it.d }}"><span aria-hidden="true"></span><span>{{ it.t }}</span></li></sc-for>
+<sc-for list="{{ k.items }}" as="it" hint-placeholder-count="5"><li style="--d:{{ it.d }}"><span class="na-bul" aria-hidden="true">⊹</span><span>{{ it.t }}</span></li></sc-for>
 </ul>
 </div></sc-for>
 </div>
@@ -247,8 +246,8 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div data-stack="" style="position:relative">
 <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><a data-stack-card="" href="{{ q.href }}" aria-label="{{ q.aria }}" style="position:sticky;top:{{ q.top }};display:flex;width:100%;aspect-ratio:16/7;min-height:{{ m.qMinH }};margin:{{ q.mt }} 0 {{ q.mb }};transform-origin:50% 0;border-radius:10px;background:{{ q.bg }};color:#F7EFEC;cursor:{{ q.cur }};text-decoration:none">
 <figure style="margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,30px);padding:{{ m.qPad }};text-align:center">
-<blockquote style="margin:0"><p style="margin:0 auto;max-width:780px;font-size:{{ m.qFs }};line-height:1.25;font-weight:500;letter-spacing:-0.015em;text-wrap:balance">{{ q.line }}</p></blockquote>
-<figcaption style="display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;line-height:1.5;letter-spacing:0.14em;text-transform:uppercase;text-wrap:balance"><span style="color:#F7EFEC;font-weight:700">{{ q.name }}</span><span style="color:rgba(247,239,236,0.68)">{{ q.role }}</span></figcaption>
+<blockquote style="margin:0"><p style="margin:0 auto;max-width:780px;font-size:{{ m.qFs }};line-height:1.25;font-weight:500;letter-spacing:-0.015em;text-wrap:balance">“{{ q.line }}”</p></blockquote>
+<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;letter-spacing:0.12em;text-transform:uppercase;text-wrap:balance"><span style="color:#F7EFEC;font-weight:700">{{ q.name }}</span><span style="color:rgba(247,239,236,0.68)">{{ q.role }}</span></figcaption>
 </figure>
 </a></sc-for>
 <div aria-hidden="true" style="height:{{ m.qHold }}"></div>
@@ -287,11 +286,12 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 
 <!-- ============ INNER PAGES ============ -->
 <sc-if value="{{ inner }}" hint-placeholder-val="{{ false }}">
-<nav aria-label="Breadcrumb" style="padding:clamp(100px,10vw,132px) 0 0">
+<div aria-hidden="true" style="height:clamp(100px,10vw,132px)"></div>
+<sc-if value="{{ showCrumbs }}" hint-placeholder-val="{{ true }}"><nav aria-label="Breadcrumb">
 <ol style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);list-style:none;display:flex;flex-wrap:wrap;gap:10px;font-family:inherit;font-size:16px;letter-spacing:0.1em;text-transform:uppercase">
 <sc-for list="{{ crumbs }}" as="b" hint-placeholder-count="2"><li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:{{ b.sepD }};color:rgba(35,31,32,0.4)">/</span><a href="{{ b.href }}" aria-current="{{ b.cur }}" style="display:inline-flex;align-items:center;min-height:40px;color:{{ b.color }};transition:color 0.2s;" style-hover="color:#3E000C">{{ b.label }}</a></li></sc-for>
 </ol>
-</nav>
+</nav></sc-if>
 </sc-if>
 
 <!-- HOW WE CAN HELP -->
@@ -306,14 +306,14 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div class="na-help" style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(25px,3.1vw,43px)">
 <sc-for list="{{ cats }}" as="k" hint-placeholder-count="4">
 <article data-rv="r" data-rv-i="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:stretch">
-<a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};height:100%;background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" sizes="(max-width: 860px) 90vw, 560px" alt="" decoding="async"></a>
-<div style="display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,2.4vw,32px)">
+<a class="na-help-art" href="{{ k.href }}" aria-label="{{ k.name }}" tabindex="-1" data-form="" data-plate="{{ k.plate }}" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};height:100%;background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" sizes="(max-width: 860px) 90vw, 560px" alt="" decoding="async"></a>
+<div style="display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,2.6vw,34px)">
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
 <h2 style="margin:0"><a href="{{ k.href }}" onMouseEnter="{{ k.card.enter }}" onMouseLeave="{{ k.card.leave }}" style="display:inline-flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20;padding-bottom:6px;background-image:linear-gradient(#3E000C,#3E000C);background-repeat:no-repeat;background-position:left bottom;background-size:{{ k.card.ul }};transition:background-size 0.55s cubic-bezier(.22,1,.36,1),color 0.3s;" style-hover="color:#3E000C">{{ k.name }}<span style="display:flex;align-self:center;transform:{{ k.card.nudge }};transition:transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:0.62em"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></h2>
 <p style="margin:0;max-width:460px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:#231F20;text-wrap:balance">{{ k.line }}</p>
 </div>
 <ul style="list-style:none;margin:0;padding:0">
-<sc-for list="{{ k.services }}" as="s" hint-placeholder-count="5"><li style="padding:6px 0;font-size:clamp(15px,1.27vw,17px);line-height:1.4;color:rgba(35,31,32,0.86)">{{ s }}</li></sc-for>
+<sc-for list="{{ k.services }}" as="s" hint-placeholder-count="5"><li style="display:flex;align-items:center;gap:12px;padding:clamp(5px,.6vw,8px) 0;font-size:clamp(16px,1.35vw,18px);line-height:1.4;font-weight:500;color:#231F20"><span class="na-bul" aria-hidden="true">⊹</span><span>{{ s }}</span></li></sc-for>
 </ul>
 </div>
 </article>
@@ -331,7 +331,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 </div>
 </section>
-<div data-form="" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" sizes="(max-width: 1300px) 92vw, 1180px" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
+<div data-form="" data-plate="{{ cat.plate }}" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" sizes="(max-width: 1300px) 92vw, 1180px" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
 <section aria-label="In short" style="padding:clamp(40px,5vw,76px) 0 clamp(28px,3.4vw,52px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <p data-rv="b" style="margin:0;max-width:920px;font-size:clamp(26px,3.3vw,46px);line-height:1.16;font-weight:500;letter-spacing:-0.022em;color:#231F20;text-wrap:balance">{{ cat.line }}</p>
@@ -342,8 +342,8 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h2 data-rv="h" style="margin:0 0 clamp(28px,3vw,44px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em">What’s included</h2>
 <ol style="list-style:none;margin:0;padding:0">
 <sc-for list="{{ cat.svcBlocks }}" as="s" hint-placeholder-count="6">
-<li id="{{ s.id }}" data-rv="r" data-rv-i="{{ s.i0 }}" style="display:flex;align-items:baseline;gap:clamp(16px,2.4vw,32px);padding:clamp(10px,1.2vw,14px) 0">
-<span style="font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ s.name }}</span>
+<li id="{{ s.id }}" data-rv="r" data-rv-i="{{ s.i0 }}" style="display:flex;align-items:center;gap:clamp(12px,1.4vw,18px);padding:clamp(8px,1vw,12px) 0">
+<span class="na-bul" aria-hidden="true" style="font-size:clamp(20px,2.2vw,28px)">⊹</span><span style="font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ s.name }}</span>
 </li>
 </sc-for>
 </ol>
@@ -412,14 +412,13 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
+<sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-plate="{{ cs.plate }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" tabindex="0" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.focus }}" onBlur="{{ car.blur }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" onKeyDown="{{ car.key }}" style="position:relative;width:100%;aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C;touch-action:pan-y;user-select:none;-webkit-user-select:none">
-<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" data-form="{{ sl.form }}" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
+<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,14px)">
 <div style="display:flex;align-items:center;margin-left:-8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:28px;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.dop }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
-<span aria-hidden="true" style="font-family:inherit;font-size:12px;letter-spacing:0.12em;color:rgba(35,31,32,0.63)">{{ car.count }}</span>
 </div>
 </sc-if>
 </div>
@@ -447,8 +446,8 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </sc-if>
 <sc-if value="{{ cs.hasQuote }}" hint-placeholder-val="{{ false }}">
 <figure data-rv="r" data-rv-i="0" style="position:relative;margin:0;border-radius:10px;background:{{ cs.qBg }};color:{{ cs.qInk }};padding:clamp(44px,6vw,96px) clamp(24px,7vw,112px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,2.8vw,36px);text-align:center;overflow:hidden">
-<blockquote style="margin:0"><p style="margin:0 auto;max-width:860px;font-size:clamp(19px,1.9vw,27px);line-height:1.45;font-weight:500;letter-spacing:-0.005em;text-wrap:pretty">{{ cs.quote.text }}</p></blockquote>
-<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.5;letter-spacing:0.14em;text-transform:uppercase"><span style="font-weight:700">{{ cs.quote.name }}</span><span style="opacity:0.72">{{ cs.quote.role }}</span></figcaption>
+<blockquote style="margin:0"><p style="margin:0 auto;max-width:860px;font-size:clamp(19px,1.9vw,27px);line-height:1.45;font-weight:500;letter-spacing:-0.005em;text-wrap:pretty">“{{ cs.quote.text }}”</p></blockquote>
+<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;letter-spacing:0.12em;text-transform:uppercase"><span style="font-weight:700">{{ cs.quote.name }}</span><span style="opacity:0.72">{{ cs.quote.role }}</span></figcaption>
 </figure>
 </sc-if>
 <sc-if value="{{ cs.hasMetrics }}" hint-placeholder-val="{{ true }}"><div>
@@ -456,8 +455,8 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
 <sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
 <div data-tilt="3.5" data-roll="" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
-<span aria-hidden="{{ x.lHid }}" style="position:relative;font-size:11px;color:rgba(35,31,32,0.7);letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;visibility:{{ x.lVis }}">{{ x.l }}</span>
-<span style="position:relative;display:block;font-family:inherit;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%"><span class="na-sr">{{ x.said }}</span><span aria-hidden="true"><sc-for list="{{ x.chars }}" as="ch" hint-placeholder-count="4"><sc-if value="{{ ch.reel }}" hint-placeholder-val="{{ false }}"><span class="na-reel"><span class="na-strip" style="--to:{{ ch.to }};transition-duration:{{ ch.dur }};transition-delay:{{ ch.del }};"><sc-for list="{{ ch.seq }}" as="d" hint-placeholder-count="10"><span>{{ d }}</span></sc-for></span></span></sc-if><sc-if value="{{ ch.plain }}" hint-placeholder-val="{{ true }}"><span style="white-space:pre">{{ ch.t }}</span></sc-if></sc-for><sc-if value="{{ x.inline }}" hint-placeholder-val="{{ false }}"><span style="font-family:'ITC Avant Garde Gothic','Century Gothic',Questrial,Poppins,sans-serif;letter-spacing:-0.01em"> {{ x.l }}</span></sc-if></span></span>
+<span aria-hidden="{{ x.lHid }}" style="position:relative;font-size:11px;color:rgba(35,31,32,0.7);letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;display:{{ x.lDisp }}">{{ x.l }}</span>
+<span style="position:relative;display:block;font-family:inherit;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%"><span class="na-sr">{{ x.said }}</span><span aria-hidden="true" style="display:flex;align-items:flex-start"><sc-for list="{{ x.chars }}" as="ch" hint-placeholder-count="4"><sc-if value="{{ ch.reel }}" hint-placeholder-val="{{ false }}"><span class="na-reel"><span class="na-strip" style="--to:{{ ch.to }};transition-duration:{{ ch.dur }};transition-delay:{{ ch.del }};"><sc-for list="{{ ch.seq }}" as="d" hint-placeholder-count="10"><span>{{ d }}</span></sc-for></span></span></sc-if><sc-if value="{{ ch.plain }}" hint-placeholder-val="{{ true }}"><span style="display:block;height:1.2em;white-space:pre">{{ ch.t }}</span></sc-if></sc-for><sc-if value="{{ x.inline }}" hint-placeholder-val="{{ false }}"><span style="display:block;height:1.2em;white-space:pre">{{ x.inl }}</span></sc-if></span></span>
 </div>
 </sc-for>
 </div>
@@ -523,20 +522,20 @@ const OFFERS = [
 // Artwork: build_offers.py (the supplied images, colours untouched, enlarged to 8K with a srcset).
 const ART = {
   'growth-strategy': { img:'assets/illustrations/web/growth-strategy-1920.webp 1920w, assets/illustrations/web/growth-strategy-3840.webp 3840w, assets/illustrations/web/growth-strategy-7680.webp 7680w', bg:'#055A3B', fx:'50%', fy:'48%',
-    alt:'An arrow rising from a stem whose crossbars widen towards the top, drawn in glowing white on deep green', cases:['chuk','posh-gosh'] },
+    alt:'An arrow rising from a stem whose crossbars widen towards the top, drawn in glowing white on deep green', cases:['chuk','posh-gosh'], plate:'assets/illustrations/web/growth-strategy-plate.webp' },
   'brand-strategy': { img:'assets/illustrations/web/brand-strategy-1920.webp 1920w, assets/illustrations/web/brand-strategy-3840.webp 3840w, assets/illustrations/web/brand-strategy-7680.webp 7680w', bg:'#7D96F4', fx:'50%', fy:'50%',
-    alt:'Three corners of a triangle drawn around a single point, in soft white on periwinkle blue', cases:['valuecent','posh-gosh'] },
+    alt:'Three corners of a triangle drawn around a single point, in soft white on periwinkle blue', cases:['valuecent','posh-gosh'], plate:'assets/illustrations/web/brand-strategy-plate.webp' },
   'customer-market-research': { img:'assets/illustrations/web/customer-market-research-1920.webp 1920w, assets/illustrations/web/customer-market-research-3840.webp 3840w, assets/illustrations/web/customer-market-research-7680.webp 7680w', bg:'#FCAA3C', fx:'49%', fy:'48%',
-    alt:'An open eye drawn in glowing white on warm orange', cases:['chuk','valuecent','posh-gosh'] },
+    alt:'An open eye drawn in glowing white on warm orange', cases:['chuk','valuecent','posh-gosh'], plate:'assets/illustrations/web/customer-market-research-plate.webp' },
   'ai-strategy-adoption': { img:'assets/illustrations/web/ai-strategy-1920.webp 1920w, assets/illustrations/web/ai-strategy-3840.webp 3840w, assets/illustrations/web/ai-strategy-7680.webp 7680w', bg:'#04126E', fx:'50%', fy:'72%',
-    alt:'A glowing network of connected points rising like a landscape against a deep blue sky', cases:[] },
+    alt:'A glowing network of connected points rising like a landscape against a deep blue sky', cases:[], plate:'assets/illustrations/web/ai-strategy-plate.webp' },
 };
 const slugOf = name => name.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const CATS = OFFERS.map(o => { const slug = slugOf(o.name), a = ART[slug];
-  return { slug, n: o.n, name: o.name, line: o.line, services: o.list.split(' · '), img: a.img, bg: a.bg, ratio:'4/3', fx: a.fx, fy: a.fy, alt: a.alt, cases: a.cases }; });
+  return { slug, n: o.n, name: o.name, line: o.line, services: o.list.split(' · '), img: a.img, bg: a.bg, ratio:'4/3', fx: a.fx, fy: a.fy, alt: a.alt, cases: a.cases, plate: a.plate }; });
 const CASES = [
   { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-hero.webp', thumbBg:'#FCBD33', fx:'50%', fy:'48%',
-    hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33',
+    hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33', plate:'assets/clients/chuk-plate-hero-plate.webp',
     alt:'Illustration of a CHUK three-compartment compostable tray, embossed with the CHUK logo and “100% compostable”, on a yellow background',
     metrics:[{v:'$284K → $714K',l:'B2C Revenue',count:true},{v:'Over 150%',l:'YoY Growth',count:true}],
     quote:{ text:'nishaan-a helped us shape our B2C strategy and put it into action. The result has been significant growth for CHUK in the segment. What I appreciate most is how proactive they are. They bring us ideas and directions for the brand and often go beyond what we expect.',
@@ -547,7 +546,7 @@ const CASES = [
       {label:'Shift', text:'The B2B space was crowded, which resulted in lower margins for CHUK. So we set out to identify their actual buyer, across three cities, and what would justify a higher price. Willingness to pay rose sharply once functional and health-related quality criteria were met. That let the brand raise its prices instead of competing on cost, and shaped a distribution plan built around modern retail, market by market, with quick commerce as the interim channel while that presence grew.'},
       {label:'Outcome', text:'CHUK’s B2C revenue grew from roughly $284,000 to $714,000. PAKKA’s most recent public statements describe B2C as its fastest-growing channel, with continued growth expected ahead of B2B.'}],
     credit:'Fire & Waterr', services:['growth-strategy','customer-market-research'] },
-  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent-hero.webp', thumbBg:'#00193C', hero:'assets/illustrations/web/case-valuecent-hero.webp', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
+  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent-hero.webp', thumbBg:'#00193C', hero:'assets/illustrations/web/case-valuecent-hero.webp', plate:'assets/illustrations/web/case-valuecent-hero-plate.webp', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
     alt:'A dotted globe on a deep blue field, with corridors arcing from India to offices in the UK, Netherlands, US and UAE and lighter routes reaching markets worldwide',
     metrics:[],
     quote:{ text:'nishaan-a repositioned Valuecent and defined a category we can credibly own. Where one of our ideas would not hold up, they said so and offered a stronger option. Their challenge gave us a position that sets us apart. Working with them has been a great experience, and I would recommend nishaan-a to any firm that wants an honest read on where it stands and where it could go next.',
@@ -813,33 +812,39 @@ class Component extends DCLogic {
   // origin, then leave the finished image still. Keyed by image src, so a new
   // case/offering (link, back/forward, refresh or direct URL) replays it and ordinary re-renders never do.
   // Reduced motion, a failed image or a slow network all fall through to the finished state.
-  // Grain forming (case heroes, Posh Gosh's first slide, the How We Can Help illustrations): the first time a
-  // [data-form] frame is on screen in a visit, its picture gathers out of a loose, billowing mass of grains, each
-  // grain carrying the exact colour of the spot it lands on, the way the hero logo forms but easing in with no
-  // overshoot. It is whole by 1.3s and hands over to the real image by 1.5s. Each picture forms once per screen in a visit;
-  // reduced motion, a missing image or a 4s load stall shows the picture as it is.
+  // Grain forming (CHUK's and Valuecent's case heroes, the How We Can Help illustrations): the first time a
+  // [data-form] frame is on screen in a visit, its object (the plate, the globe, the symbol) gathers out of a
+  // flowing mass of grains in its own colours, the way the hero logo forms but easing in with no overshoot, and
+  // is whole by 1.3s. The background is the real image the whole time and never moves: a "plate" (the picture
+  // with the object painted out, alpha = the object's footprint, made by assets/illustrations/build_plates.py)
+  // hides only the object, and each cell a grain lands on lifts the plate there, so the real object shows
+  // through underneath. When the last grain lands the plate is gone and the overlay is simply removed: nothing
+  // is swapped or crossfaded, so there is no blink. Once per screen per visit; reduced motion, a missing plate
+  // or a 4s load stall shows the picture as it is.
   _formScan() {
     document.querySelectorAll('[data-form-state]:not([data-form])').forEach(el => { this._formStop(el); el._fk = null; });
     const formed = this._formed || (this._formed = new Set());
     document.querySelectorAll('[data-form]').forEach(el => {
-      const img = el.querySelector('img'); if (!img) return;
+      const img = el.querySelector('img'), pu = el.getAttribute('data-plate'); if (!img) return;
       const key = (location.hash || '#/') + '|' + (img.getAttribute('srcset') || img.getAttribute('src'));   // once per screen
       if (el._fk === key) return;
       this._formStop(el); el._fk = key;
-      if (formed.has(key) || this._reduce || !window.IntersectionObserver) return;
+      if (!pu || formed.has(key) || this._reduce || !window.IntersectionObserver) return;
       el.setAttribute('data-form-state', 'wait');
-      let seen = false, ready = false, done = false;
+      const plate = new Image(); plate.decoding = 'async'; plate.src = pu;
+      let seen = false, imgOk = false, plateOk = false, done = false;
       const go = () => {
-        if (done || !seen || !ready || el._fk !== key) return;
+        if (done || !seen || !imgOk || !plateOk || el._fk !== key) return;
         done = true; clearTimeout(el._ft); formed.add(key);
-        if (!this._grainForm(el, img)) this._formStop(el);
+        if (!this._grainForm(el, img, plate)) this._formStop(el);
       };
       const bail = () => { if (done || el._fk !== key) return; done = true; this._formStop(el); };
-      if (img.complete && img.naturalWidth > 1) ready = true;
-      else {
-        img.addEventListener('load', () => { (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { ready = true; go(); }); }, { once: true });
-        img.addEventListener('error', bail, { once: true });
-      }
+      const whenReady = (im, set) => {
+        if (im.complete && im.naturalWidth > 1) { set(); return; }
+        im.addEventListener('load', () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { set(); go(); }); }, { once: true });
+        im.addEventListener('error', bail, { once: true });
+      };
+      whenReady(img, () => { imgOk = true; }); whenReady(plate, () => { plateOk = true; });
       el._fo = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
         seen = true; el._fo.disconnect(); el._fo = null;
@@ -850,69 +855,89 @@ class Component extends DCLogic {
   }
   _formStop(el) {
     if (el._fo) { el._fo.disconnect(); el._fo = null; }
-    clearTimeout(el._ft); clearTimeout(el._fe); cancelAnimationFrame(el._fr);
+    clearTimeout(el._ft); cancelAnimationFrame(el._fr);
     if (el._fc) { el._fc.remove(); el._fc = null; }
     el.removeAttribute('data-form-state');
   }
-  _grainForm(el, img) {
+  _grainForm(el, img, plate) {
     const r = el.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
     const iw = img.naturalWidth, ih = img.naturalHeight;
-    if (W < 8 || H < 8 || iw < 2 || ih < 2) return false;
-    // One grain per cell; cells grow on big frames so a frame never moves more than ~42k grains.
+    if (W < 8 || H < 8 || iw < 2 || ih < 2 || plate.naturalWidth < 2) return false;
+    // One grain per cell; cells grow on big frames so no frame moves more than ~42k grains.
     const cell = Math.max(2, Math.ceil(Math.sqrt(W * H / 42000))), cw = Math.ceil(W / cell), ch = Math.ceil(H / cell);
     // Where the picture sits in its frame (object-fit and object-position as the browser lays it out).
     const st = getComputedStyle(img), sc = st.objectFit === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih);
     const dw = iw * sc, dh = ih * sc, pos = (st.objectPosition || '50% 50%').split(' ');
     const at = (v, free) => { const n = parseFloat(v); return isNaN(n) ? free / 2 : /%$/.test(v) ? free * n / 100 : n; };
     const ox = at(pos[0] || '50%', W - dw), oy = at(pos[1] || '50%', H - dh);
+    // Per cell: the picture's colour there, and whether the plate (the object's footprint) covers it.
     const off = document.createElement('canvas'); off.width = cw; off.height = ch;
-    const octx = off.getContext('2d', { willReadFrequently: true });
-    octx.fillStyle = getComputedStyle(el).backgroundColor; octx.fillRect(0, 0, cw, ch);
-    octx.imageSmoothingQuality = 'high'; octx.drawImage(img, ox / cell, oy / cell, dw / cell, dh / cell);
-    let col; try { col = new Uint32Array(octx.getImageData(0, 0, cw, ch).data.buffer); } catch (e) { return false; }
-    const c = document.createElement('canvas'); c.width = W; c.height = H; c.setAttribute('data-grain', ''); c.setAttribute('aria-hidden', 'true');
+    const octx = off.getContext('2d', { willReadFrequently: true }); octx.imageSmoothingQuality = 'high';
+    let col, foot;
+    try {
+      octx.drawImage(img, ox / cell, oy / cell, dw / cell, dh / cell); col = new Uint32Array(octx.getImageData(0, 0, cw, ch).data.buffer.slice(0));
+      octx.clearRect(0, 0, cw, ch); octx.drawImage(plate, ox / cell, oy / cell, dw / cell, dh / cell); foot = octx.getImageData(0, 0, cw, ch).data;
+    } catch (e) { return false; }
+    const ids = []; for (let i = 0; i < cw * ch; i++) if (foot[i * 4 + 3] > 6) ids.push(i);
+    if (!ids.length) return false;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    c.setAttribute('data-grain', ''); c.setAttribute('aria-hidden', 'true');
     const ctx = c.getContext('2d'); if (!ctx) return false;
-    el.appendChild(c); el._fc = c;
-    const frame = ctx.createImageData(W, H), buf = new Uint32Array(frame.data.buffer), land = new Uint32Array(W * H);
-    const n = cw * ch, sx = new Float32Array(n), sy = new Float32Array(n), lag = new Float32Array(n), ph = new Float32Array(n), left = new Uint8Array(n).fill(1);
+    // hold = which cells still hide the object (one pixel per cell, scaled up softly)
+    const hold = document.createElement('canvas'); hold.width = cw; hold.height = ch;
+    const hctx = hold.getContext('2d'), hd = hctx.createImageData(cw, ch);
+    for (const i of ids) hd.data[i * 4 + 3] = 255;
+    hctx.putImageData(hd, 0, 0);
+    const gc = document.createElement('canvas'); gc.width = W; gc.height = H;
+    const gctx = gc.getContext('2d'), frame = gctx.createImageData(W, H), buf = new Uint32Array(frame.data.buffer);
+    const n = ids.length, sx = new Float32Array(n), sy = new Float32Array(n), lag = new Float32Array(n), ph = new Float32Array(n), left = new Uint8Array(n).fill(1);
     const fx = (parseFloat(el.getAttribute('data-fx')) || 50) / 100 * W, fy = (parseFloat(el.getAttribute('data-fy')) || 50) / 100 * H;
     const reach = Math.hypot(Math.max(fx, W - fx), Math.max(fy, H - fy)) || 1;
-    // Start as the picture drawn out into long, folded sheets of grain (a few slow waves plus a little scatter),
-    // so the mass reads as silk gathering in rather than noise.
+    // Start as the object drawn out into long, folded sheets of grain (a few slow waves plus a little scatter).
     const p1 = Math.random() * 6.283, p2 = Math.random() * 6.283, p3 = Math.random() * 6.283, p4 = Math.random() * 6.283;
     const AX = W * 0.42, AY = H * 0.5, JX = W * 0.05, JY = H * 0.06;
-    for (let i = 0; i < n; i++) {
-      const tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
-      sx[i] = tx + AX * (0.6 * Math.sin(ty / H * 5.2 + p1) + 0.4 * Math.sin((tx + ty) / W * 3.1 + p2)) + (Math.random() - 0.5) * 2 * JX;
-      sy[i] = ty + AY * (0.6 * Math.cos(tx / W * 4.3 + p3) + 0.4 * Math.sin((tx - ty) / H * 2.7 + p4)) + (Math.random() - 0.5) * 2 * JY;
-      lag[i] = 0.4 * (0.55 * Math.random() + 0.45 * Math.hypot(tx - fx, ty - fy) / reach); ph[i] = Math.random() * 6.283;
+    for (let k = 0; k < n; k++) {
+      const i = ids[k], tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
+      sx[k] = tx + AX * (0.6 * Math.sin(ty / H * 5.2 + p1) + 0.4 * Math.sin((tx + ty) / W * 3.1 + p2)) + (Math.random() - 0.5) * 2 * JX;
+      sy[k] = ty + AY * (0.6 * Math.cos(tx / W * 4.3 + p3) + 0.4 * Math.sin((tx - ty) / H * 2.7 + p4)) + (Math.random() - 0.5) * 2 * JY;
+      lag[k] = 0.4 * (0.55 * Math.random() + 0.45 * Math.hypot(tx - fx, ty - fy) / reach); ph[k] = Math.random() * 6.283;
     }
     const g = Math.max(1, cell - 1), amp = Math.min(36, W * 0.03), TRAVEL = 0.9;
-    const block = (dst, x, y, size, v) => {
-      const x0 = Math.max(0, x | 0), y0 = Math.max(0, y | 0), x1 = Math.min(W, (x | 0) + size), y1 = Math.min(H, (y | 0) + size);
-      for (let yy = y0; yy < y1; yy++) { const row = yy * W; for (let xx = x0; xx < x1; xx++) dst[row + xx] = v; }
+    const block = (x, y, v) => {
+      const x0 = Math.max(0, x | 0), y0 = Math.max(0, y | 0), x1 = Math.min(W, (x | 0) + g), y1 = Math.min(H, (y | 0) + g);
+      for (let yy = y0; yy < y1; yy++) { const row = yy * W; for (let xx = x0; xx < x1; xx++) buf[row + xx] = v; }
     };
     let t0 = 0, still = n;
-    const step = (now) => {
-      if (!t0) { t0 = now; c.setAttribute('data-on', ''); }
-      const sec = (now - t0) / 1000, wob = sec * 1.4;
-      buf.set(land);
-      for (let i = 0; i < n; i++) {
-        if (!left[i]) continue;
-        const tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
-        const t = Math.min(1, Math.max(0, (sec - lag[i]) / TRAVEL));
-        if (t >= 1) { left[i] = 0; still--; block(land, tx, ty, cell, col[i]); block(buf, tx, ty, cell, col[i]); continue; }
-        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, k = (1 - e) * amp;   // ease in-out, no overshoot
-        const x = sx[i] + (tx - sx[i]) * e + Math.sin(ph[i] + wob + ty * 0.012) * k;
-        const y = sy[i] + (ty - sy[i]) * e + Math.cos(ph[i] * 1.6 + wob * 0.8 + tx * 0.01) * k;
-        block(buf, x, y, g, col[i]);
+    const paint = (sec) => {
+      buf.fill(0);
+      let landed = false; const wob = sec * 1.4;
+      for (let k = 0; k < n; k++) {
+        if (!left[k]) continue;
+        const i = ids[k], tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
+        const t = Math.min(1, Math.max(0, (sec - lag[k]) / TRAVEL));
+        if (t >= 1) { left[k] = 0; still--; hd.data[i * 4 + 3] = 0; landed = true; continue; }
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, a = (1 - e) * amp;   // ease in-out, no overshoot
+        block(sx[k] + (tx - sx[k]) * e + Math.sin(ph[k] + wob + ty * 0.012) * a,
+              sy[k] + (ty - sy[k]) * e + Math.cos(ph[k] * 1.6 + wob * 0.8 + tx * 0.01) * a, col[i]);
       }
-      ctx.putImageData(frame, 0, 0);
-      if (still > 0 && el._fc === c) { el._fr = requestAnimationFrame(step); return; }
-      if (el._fc !== c) return;
-      el.setAttribute('data-form-state', 'done');
-      el._fe = setTimeout(() => { if (el._fc === c) this._formStop(el); }, 220);
+      if (landed) hctx.putImageData(hd, 0, 0);
+      gctx.putImageData(frame, 0, 0);
+      ctx.globalCompositeOperation = 'copy'; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(plate, ox * dpr, oy * dpr, dw * dpr, dh * dpr);
+      ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(hold, 0, 0, cw * cell * dpr, ch * cell * dpr);
+      ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false; ctx.globalAlpha = Math.min(1, sec / 0.18);
+      ctx.drawImage(gc, 0, 0, W * dpr, H * dpr); ctx.globalAlpha = 1;
     };
+    const step = (now) => {
+      if (el._fc !== c) return;
+      if (!t0) t0 = now;
+      paint((now - t0) / 1000);
+      if (still > 0) { el._fr = requestAnimationFrame(step); return; }
+      this._formStop(el);                      // the plate is all lifted: the overlay is empty, take it away
+    };
+    paint(0);                                  // object hidden before the picture is shown, so it never flashes
+    el.appendChild(c); el._fc = c;
     el.setAttribute('data-form-state', 'run');
     el._fr = requestAnimationFrame(step);
     return true;
@@ -1173,10 +1198,10 @@ class Component extends DCLogic {
 
     const cats = CATS.map((c, i) => ({ ...c, href: catHref(c), i0: i, imgOrder: i % 2 ? 2 : 0, card: this._card('cat-' + c.slug) }));
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
-      hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: '',
+      hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.plate ? '' : undefined, plate: c.plate,
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
       hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', ruleTop: c.quote ? 'clamp(30px,3.4vw,48px)' : '0', qInk: inkOn(c.heroBg || '#3E000C'),
-      metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ' ' + m.l : m.v, lVis: m.inline ? 'hidden' : 'visible', lHid: m.inline ? 'true' : undefined })) }));
+      metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ': ' + m.l : m.v, inl: ': ' + m.l, lDisp: m.inline ? 'none' : 'block', lHid: m.inline ? 'true' : undefined })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
     const helpTab = s.helpTab;
     const offers = OFFERS.map((o, i) => { const on = helpTab === i; return { ...o, i0: i,
@@ -1226,7 +1251,7 @@ class Component extends DCLogic {
         ft: cur ? 'translateX(0)' : prev ? 'translateX(' + (-100 * dir) + '%)' : 'translateX(' + (100 * dir) + '%)',
         sc: cur ? 'translateX(0)' : prev ? 'translateX(' + (50 * dir) + '%)' : 'translateX(' + (-50 * dir) + '%)',
         tr: cur || prev ? SLIDE_T : 'none', itr: cur || prev ? SLIDE_T : 'none',
-        form: j ? undefined : '', load: j ? 'lazy' : 'eager', go: () => this._slideTo(j) }; }) };
+        load: j ? 'lazy' : 'eager', go: () => this._slideTo(j) }; }) };
     // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall).
     const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;
     const clampN = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
@@ -1265,7 +1290,7 @@ class Component extends DCLogic {
       tglBorder: tg.lit ? (onDark ? '#F7EFEC' : '#3E000C') : (onDark ? 'rgba(247,239,236,0.42)' : 'rgba(35,31,32,0.22)'),
       toContact: this._toContact,
       enqEmailBad: s.enqBad === 'email' ? 'true' : 'false', enqMsgBad: s.enqBad === 'msg' ? 'true' : 'false',
-      cats, cases, helpRows, offers, tabKey, car, quotes, cat, cs, crumbs, navItems,
+      cats, cases, helpRows, offers, tabKey, car, quotes, cat, cs, crumbs, showCrumbs: crumbs.length > 1, navItems,
       isHelp, isCat, isCases, isCase, isInsights, isLegal, legal, isMissing, inner: !isHome,
       homeDisplay: isHome ? 'block' : 'none',
       logoSlots: [...LOGO_W, ...LOGO_W].map(w => ({ w: w + 'px' })),
@@ -1285,7 +1310,7 @@ class Component extends DCLogic {
         scopeGap: narrow ? '8px' : '10px',
         accCols: s.w <= 760 ? '1fr' : 'minmax(0,5fr) minmax(0,6fr)', accGap: s.w <= 760 ? '20px' : 'clamp(32px,5vw,80px)',
         accPad: narrow ? '0 clamp(14px,3.5vw,20px) clamp(30px,7vw,40px)' : '0 clamp(20px,3vw,40px) clamp(36px,4vw,56px)',
-        pillPad: narrow ? '7px 14px' : '9px 17px', pillFs: narrow ? 'clamp(12px,3.2vw,13px)' : 'clamp(12px,1.05vw,13px)', pillWs: narrow ? 'normal' : 'nowrap',
+        pillPad: narrow ? '8px 16px' : '10px 20px', pillFs: 'clamp(16px,1.35vw,19px)', pillWs: narrow ? 'normal' : 'nowrap',
         labelFs: narrow ? 'clamp(13px,3.5vw,15px)' : 'clamp(13px,1.1vw,15px)',
         bodyFs: narrow ? 'clamp(14px,3.7vw,16px)' : 'clamp(15px,1.2vw,17px)',
       },

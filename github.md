@@ -31,6 +31,12 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (object-only forming, case and list polish)
+- Grain forming now moves only the object (CHUK plate, Valuecent globe, the four symbols); the background is the real image throughout, and nothing is swapped at the end, so there is no blink. Plates come from assets/illustrations/build_plates.py. Posh Gosh no longer forms
+- Case pages: scope pills at body size; figures share one baseline; "0 → 1: Brand Build" centred in its card; no slide counter
+- Testimonials: “ ” around every quote in the text colour; larger name and role lines
+- How We Can Help lists use ⊹ bullets at a heavier weight with even spacing; single-level breadcrumbs (a repeat of the title) are gone
+
 ### Sync 2026-12-17 (grain forming, new research art, lighter pages)
 - Case heroes (CHUK, Valuecent, Posh Gosh's first slide) and the How We Can Help illustrations now gather out of a mass of grains in their own colours, once per screen per visit, whole within 1.5s; this replaces the old radial fade
 - Customer & Market Research uses the new target-and-person artwork (offers-src/customer-market-research.webp, enhanced by build_offers.py, colours unchanged)
