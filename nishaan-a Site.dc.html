@@ -52,7 +52,25 @@ a:hover{color:#3E000C}
 /* How We Can Help listing, once it stacks to one column (below ~905px): every offering reads image, then
    number, title and services, with clear air before the next one. Desktop keeps the alternating zig-zag. */
 @media(max-width:904px){.na-help{gap:clamp(56px,12vw,80px)!important}.na-help>article{gap:clamp(18px,4.5vw,26px)!important}.na-help-art{order:0!important}}
-.na-acc:focus-visible{outline:2px solid #3E000C;outline-offset:-2px;border-radius:0}
+/* How We Can Help: a full-width row of service tabs. The selected one sits on an oxblood pill that glides to it
+   (clip-path, measured in _tabPaint); its panel slides in from the side it was chosen from while the old one
+   slides out the other way, and its services follow one by one. Panels share one cell, so the page never jumps. */
+.na-tabbar{position:relative;isolation:isolate;display:flex;gap:4px;padding:6px;border:1px solid rgba(35,31,32,0.12);border-radius:18px;background:rgba(62,0,12,0.035)}
+.na-tabpill{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#3E000C;box-shadow:0 10px 26px -14px rgba(35,31,32,.55);clip-path:inset(50% 50% 50% 50% round 13px);transition:clip-path .62s cubic-bezier(.22,1,.36,1)}
+.na-tab{flex:1 1 auto;min-width:0;min-height:64px;padding:16px clamp(14px,1.6vw,24px);border:0;border-radius:13px;background:transparent;font:inherit;font-size:clamp(15px,1.3vw,18px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;text-align:center;text-wrap:balance;color:rgba(35,31,32,0.62);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .45s ease,background-color .35s ease}
+@media(hover:hover){.na-tab:hover{color:#3E000C;background-color:rgba(62,0,12,0.06)}}
+.na-tab[aria-selected="true"]{color:#FEFEEC;background-color:transparent;cursor:default}
+.na-tab:focus-visible{outline:2px solid #3E000C;outline-offset:2px;border-radius:13px}
+.na-tabpanels{display:grid;padding-top:clamp(44px,5.4vw,80px)}
+.na-tabpanel{grid-area:1/1;display:grid;align-items:start;align-content:start;padding:0 clamp(4px,1.6vw,24px);opacity:0;visibility:hidden;transform:translateX(var(--x));filter:blur(6px);transition:opacity .4s ease,transform .62s cubic-bezier(.22,1,.36,1),filter .5s ease,visibility 0s linear .62s}
+.na-tabpanel[data-state="on"]{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .55s ease .08s,transform .7s cubic-bezier(.22,1,.36,1) .04s,filter .55s ease .04s,visibility 0s}
+.na-tabpanel:focus-visible{outline:2px solid #3E000C;outline-offset:12px}
+.na-tabline{margin:0;max-width:520px;font-size:clamp(22px,2.3vw,32px);line-height:1.3;font-weight:500;letter-spacing:-0.015em;color:#231F20;text-wrap:balance}
+.na-tablist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid rgba(35,31,32,0.12)}
+.na-tablist li{display:flex;align-items:center;gap:16px;padding:clamp(13px,1.3vw,17px) 0;border-bottom:1px solid rgba(35,31,32,0.12);font-size:clamp(16px,1.4vw,19px);line-height:1.35;color:#3E000C;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
+.na-tablist li>span:first-child{flex:none;width:18px;height:1px;background:currentColor;opacity:.5}
+.na-tabpanel[data-state="on"] .na-tablist li{opacity:1;transform:none;transition:opacity .5s ease calc(.18s + var(--d) * 70ms),transform .6s cubic-bezier(.22,1,.36,1) calc(.18s + var(--d) * 70ms)}
+@media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;border-radius:16px}.na-tab{min-height:58px;padding:12px 10px;font-size:clamp(14px,3.9vw,16px)}}
 /* Rolling figures: each digit is a reel that spins up through 0-9 and settles on its value once the card is on screen. */
 .na-reel{display:inline-block;height:1.2em;overflow:hidden;vertical-align:top}
 .na-strip{display:flex;flex-direction:column;transform:translateY(0);transition-property:transform;transition-timing-function:cubic-bezier(.12,.8,.18,1)}
@@ -150,9 +168,12 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section id="landing" style="position:relative;height:100dvh;background:#3E000C;display:flex;align-items:center;justify-content:center;overflow:hidden">
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0">nishaan-a | Cross-Border Brand &amp; Growth Strategy Consulting</h1>
 <canvas id="particle-canvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:{{ canvasOpacity }}"></canvas>
-<div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(44px,7vh,84px);pointer-events:none">
+<div style="position:relative;z-index:1;width:100%;height:100%;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;pointer-events:none">
+<span aria-hidden="true"></span>
 <img id="hero-mark" src="public/brand/logo_ivory_crop.png" alt="nishaan-a" draggable="false" style="max-height:{{ markHeight }};max-width:72vw;width:auto;height:auto;display:block;user-select:none;opacity:{{ logoOpacity }}">
+<div style="align-self:stretch;display:flex;align-items:center;justify-content:center">
 <div id="hero-strap" aria-hidden="true" style="display:flex;justify-content:center;white-space:nowrap;font-weight:400;font-size:clamp(12px,calc(7px + 0.6vw),16px);line-height:1;letter-spacing:0.05em;color:rgba(247,239,236,0.88)"><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">-</span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">B</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">d</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">&amp;</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">G</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">w</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">h</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">S</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">r</span><span style="display:inline-block;white-space:pre">a</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">e</span><span style="display:inline-block;white-space:pre">g</span><span style="display:inline-block;white-space:pre">y</span><span style="display:inline-block;white-space:pre"> </span><span style="display:inline-block;white-space:pre">C</span><span style="display:inline-block;white-space:pre">o</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">s</span><span style="display:inline-block;white-space:pre">u</span><span style="display:inline-block;white-space:pre">l</span><span style="display:inline-block;white-space:pre">t</span><span style="display:inline-block;white-space:pre">i</span><span style="display:inline-block;white-space:pre">n</span><span style="display:inline-block;white-space:pre">g</span><span style="display:inline-block;white-space:pre">.</span></div>
+</div>
 </div>
 </section>
 </div>
@@ -174,26 +195,19 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <hr aria-hidden="true" style="margin:0 0 clamp(56px,7vw,104px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 data-rv="h" style="margin:0 0 clamp(14px,1.6vw,20px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">How We Can Help</h2>
 <p data-rv="b" style="margin:0 0 clamp(36px,4.4vw,64px);font-size:clamp(17px,1.6vw,22px);line-height:1.55;color:rgba(35,31,32,0.86)">Commission one service or combine several</p>
-<div>
-<sc-for list="{{ offers }}" as="k" hint-placeholder-count="4">
-<div data-rv="r" data-rv-i="{{ k.i0 }}">
-<h3 style="margin:0"><button class="na-acc" type="button" id="{{ k.bid }}" aria-expanded="{{ k.exp }}" aria-controls="{{ k.pid }}" onClick="{{ k.toggle }}" onMouseEnter="{{ k.row.enter }}" onMouseLeave="{{ k.row.leave }}" onFocus="{{ k.focus }}" onBlur="{{ k.row.leave }}" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:space-between;gap:{{ m.hGap }};padding:{{ m.hPad }};border:none;border-radius:0;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent">
-<span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:{{ k.flood }};background:#3E000C;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span>
-<span style="min-width:0;font-size:{{ m.titleFs }};font-weight:700;line-height:1.1;letter-spacing:-0.02em;color:{{ k.row.tc }};transition:color 0.45s ease;">{{ k.name }}</span>
-<span data-acc-icon="" aria-hidden="true" style="flex:none;position:relative;width:18px;height:18px;color:{{ k.row.ac }};transform:{{ k.spin }};transition:color 0.45s ease,transform 0.5s cubic-bezier(.22,1,.36,1);"><span style="position:absolute;left:0;top:8px;width:18px;height:1.75px;border-radius:2px;background:currentColor"></span><span style="position:absolute;left:8px;top:0;width:1.75px;height:18px;border-radius:2px;background:currentColor;transform:{{ k.bar }};transition:transform 0.5s cubic-bezier(.22,1,.36,1);"></span></span>
-</button></h3>
-<div id="{{ k.pid }}" role="region" aria-labelledby="{{ k.bid }}" aria-hidden="{{ k.hid }}" style="display:grid;grid-template-rows:{{ k.rows }};transition:grid-template-rows 0.55s cubic-bezier(.22,1,.36,1);">
-<div style="overflow:hidden;min-height:0">
-<div style="display:grid;grid-template-columns:{{ m.accCols }};gap:{{ m.accGap }};align-items:start;padding:{{ m.accPad }};opacity:{{ k.op }};transform:{{ k.ty }};transition:opacity 0.45s ease,transform 0.55s cubic-bezier(.22,1,.36,1);">
-<p style="margin:0;max-width:460px;font-size:clamp(18px,1.7vw,23px);line-height:1.45;letter-spacing:-0.005em;color:#231F20;text-wrap:balance">{{ k.line }}</p>
-<ul role="list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(10px,1.1vw,14px)">
-<sc-for list="{{ k.items }}" as="it" hint-placeholder-count="5"><li style="display:flex;align-items:baseline;gap:14px;font-size:clamp(15px,1.3vw,18px);line-height:1.35;color:#3E000C"><span aria-hidden="true" style="flex:none;width:16px;height:1px;background:currentColor;opacity:0.45;transform:translateY(-0.3em)"></span><span>{{ it }}</span></li></sc-for>
+<div data-rv="r" class="na-tabs">
+<div role="tablist" aria-label="Services" data-tabbar="" class="na-tabbar" onKeyDown="{{ tabKey }}">
+<span aria-hidden="true" data-tabpill="" class="na-tabpill"></span>
+<sc-for list="{{ offers }}" as="k" hint-placeholder-count="4"><button class="na-tab" type="button" role="tab" id="{{ k.bid }}" aria-selected="{{ k.sel }}" aria-controls="{{ k.pid }}" tabindex="{{ k.ti }}" onClick="{{ k.pick }}">{{ k.name }}</button></sc-for>
+</div>
+<div class="na-tabpanels">
+<sc-for list="{{ offers }}" as="k" hint-placeholder-count="4"><div id="{{ k.pid }}" role="tabpanel" aria-labelledby="{{ k.bid }}" aria-hidden="{{ k.hid }}" tabindex="{{ k.pti }}" class="na-tabpanel" data-state="{{ k.state }}" style="--x:{{ k.x }};grid-template-columns:{{ m.accCols }};gap:{{ m.accGap }}">
+<p class="na-tabline">{{ k.line }}</p>
+<ul role="list" class="na-tablist">
+<sc-for list="{{ k.items }}" as="it" hint-placeholder-count="5"><li style="--d:{{ it.d }}"><span aria-hidden="true"></span><span>{{ it.t }}</span></li></sc-for>
 </ul>
+</div></sc-for>
 </div>
-</div>
-</div>
-</div>
-</sc-for>
 </div>
 </div>
 </section>
@@ -218,18 +232,20 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 
-<!-- Testimonials: a scroll stack. Each card pins under the header; the next one slides over it and the cards
-     beneath settle back and fade (_stackPaint). Reduced motion: the cards simply pin. -->
+<!-- Testimonials: a scroll stack of cards the size of one Work image. Each card pins at the middle of the screen
+     a step lower than the one before; the next slides over it and the cards beneath settle back and dim
+     (_stackPaint). Each card's margin box ends at the same line once pinned, so the three
+     hold together after the last one lands and leave as one. Reduced motion: they pin. -->
 <section id="testimonials" aria-labelledby="tst-h" style="padding:0 0 clamp(88px,11vw,160px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <hr aria-hidden="true" style="margin:0 0 clamp(56px,7vw,104px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
-<h2 id="tst-h" class="na-sr">Testimonials</h2>
+<h2 id="tst-h" data-rv="h" style="margin:0 0 clamp(36px,4.4vw,64px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">Testimonials</h2>
 <div data-stack="" style="position:relative">
-<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><figure data-stack-card="" style="position:sticky;top:{{ q.top }};margin:0 0 {{ q.mb }};transform-origin:50% 0;background:{{ q.bg }};color:#F7EFEC;padding:{{ m.qPad }};min-height:{{ m.qMin }};display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,3.6vw,48px)">
-<span aria-hidden="true" style="display:block;height:0.42em;font-size:clamp(110px,13vw,190px);line-height:0.8;font-weight:700;letter-spacing:-0.04em;color:rgba(247,239,236,0.24)">“</span>
-<blockquote style="margin:0"><p style="margin:0;max-width:900px;font-size:clamp(24px,3.1vw,44px);line-height:1.18;font-weight:500;letter-spacing:-0.018em;text-wrap:balance">{{ q.line }}</p></blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:6px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:1.5;letter-spacing:0.14em;text-transform:uppercase"><span style="color:#F7EFEC;font-weight:600">{{ q.name }}</span><span style="color:rgba(247,239,236,0.66)">{{ q.role }}</span></figcaption>
+<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><figure data-stack-card="" style="position:sticky;top:{{ q.top }};width:{{ m.qW }};aspect-ratio:7/5;margin:{{ q.mt }} auto {{ q.mb }};transform-origin:50% 0;border-radius:10px;background:{{ q.bg }};color:#F7EFEC;padding:{{ m.qPad }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+<blockquote style="margin:0"><p style="margin:0;font-size:{{ m.qFs }};line-height:1.3;font-weight:500;letter-spacing:-0.012em;text-wrap:balance">{{ q.line }}</p></blockquote>
+<figcaption style="display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Source Code Variable','Source Code Pro','IBM Plex Mono',ui-monospace,monospace;font-size:11px;line-height:1.5;letter-spacing:0.12em;text-transform:uppercase;text-wrap:balance"><span style="color:#F7EFEC;font-weight:600">{{ q.name }}</span><span style="color:rgba(247,239,236,0.66)">{{ q.role }}</span></figcaption>
 </figure></sc-for>
+<div aria-hidden="true" style="height:{{ m.qHold }}"></div>
 </div>
 </div>
 </section>
@@ -559,7 +575,7 @@ const ALIAS = { 'what-we-do':'how-we-can-help', 'case-studies':'clients' };
 
 class Component extends DCLogic {
   state = { route: { path: '/', parts: [] }, navOpen:false, hdrHidden:false, hdrDark:false, scrolled:false, marked:false, footerH:0,
-            enq:'', msg:'', enqNote:'', enqBad:false, hover:{}, slide:0, slidePrev:-1, openHelp:-1, w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
+            enq:'', msg:'', enqNote:'', enqBad:false, hover:{}, slide:0, slidePrev:-1, helpTab:0, w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
   _lastY = 0;
 
   _parse() {
@@ -690,6 +706,8 @@ class Component extends DCLogic {
     this._globeScan();
     this._rollScan();
     this._carStart();
+    this._tabPaint();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._tabPaint());
     this._initTilt();
     this._initParticles();
   }
@@ -721,6 +739,21 @@ class Component extends DCLogic {
       if (!e.isIntersecting) return; e.target.setAttribute('data-roll-on', ''); this._rollIO.unobserve(e.target);
     }), { threshold: 0.5 });
     document.querySelectorAll('[data-roll]:not([data-roll-obs])').forEach(el => { el.setAttribute('data-roll-obs', ''); this._rollIO.observe(el); });
+  }
+
+  // How We Can Help: move the oxblood pill onto the selected tab (clip-path insets measured from the tab bar).
+  // The first placement is instant; later ones glide.
+  _tabPaint() {
+    const bar = document.querySelector('[data-tabbar]'), pill = bar && bar.querySelector('[data-tabpill]');
+    const t = bar && bar.querySelector('[aria-selected="true"]');
+    if (!pill || !t || bar.offsetParent === null) return;
+    if (!this._tabRO && window.ResizeObserver) { this._tabRO = new ResizeObserver(() => this._tabPaint()); this._tabRO.observe(bar); }
+    const W = bar.clientWidth, H = bar.clientHeight, bl = bar.clientLeft, bt = bar.clientTop;
+    const l = t.offsetLeft, tp = t.offsetTop, r = W - l - t.offsetWidth, btm = H - tp - t.offsetHeight;
+    const clip = 'inset(' + tp + 'px ' + r + 'px ' + btm + 'px ' + l + 'px round 13px)';
+    if (pill.style.clipPath === clip) return;
+    if (!this._tabPlaced) { pill.style.transition = 'none'; pill.style.clipPath = clip; void pill.offsetWidth; pill.style.transition = ''; this._tabPlaced = true; }
+    else pill.style.clipPath = clip;
   }
 
   // Scroll stack (home testimonials): as a card slides over the one pinned beneath it, the lower card eases back
@@ -862,6 +895,7 @@ class Component extends DCLogic {
     this._formScan();
     this._globeScan();
     this._rollScan();
+    this._tabPaint();
     if (!this._settled && this._rebuild && prev && prev.markHeight !== this.props.markHeight) requestAnimationFrame(() => this._rebuild());
   }
 
@@ -968,7 +1002,7 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this._onResize);
     window.removeEventListener('scroll', this._onScroll);
     if (this._tiltMove) { document.removeEventListener('pointermove', this._tiltMove); document.removeEventListener('pointerout', this._tiltOut); }
-    [this._rio, this._vis, this._fro, this._fio, this._ro].forEach(o => o && o.disconnect());
+    [this._rio, this._vis, this._fro, this._fio, this._ro, this._tabRO].forEach(o => o && o.disconnect());
     document.querySelectorAll('[data-form]').forEach(el => { if (el._fo) el._fo.disconnect(); clearTimeout(el._ft); (el._fa || []).forEach(a => a.cancel()); });
     if (this._retry) cancelAnimationFrame(this._retry);
     if (this._tickRaf) cancelAnimationFrame(this._tickRaf);
@@ -1000,7 +1034,7 @@ class Component extends DCLogic {
     const h = this._hov(key), lit = on || h.lit;
     return { ...h, flood: lit ? 'inset(0 0 0 0)' : 'inset(0 calc(100% - 4px) 0 0)', floodR: lit ? 'inset(0 0 0 0)' : 'inset(0 0 0 calc(100% - 4px))', tc: lit ? '#FEFEEC' : '#231F20', mc: lit ? 'rgba(254,254,236,0.72)' : 'rgba(35,31,32,0.68)', ac: lit ? '#FEFEEC' : 'rgba(35,31,32,0.35)', nudge: lit ? 'translateX(4px)' : 'none' };
   }
-  // A few small specks burst from the accordion icon when a row opens or closes, in the icon's own colour.
+  // A few small specks burst from a service tab when it is chosen, in the tab's own colour.
   _burst(host) {
     if (this._reduce || !host || !host.animate) return;
     const r = host.getBoundingClientRect(), col = getComputedStyle(host).color;
@@ -1057,11 +1091,18 @@ class Component extends DCLogic {
       hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' },
       metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ' ' + m.l : m.v, lVis: m.inline ? 'hidden' : 'visible', lHid: m.inline ? 'true' : undefined })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
-    const offers = OFFERS.map((o, i) => { const open = s.openHelp === i, row = this._row('offer-' + i, false); return { ...o, i0: i, row, items: o.list.split(' · '),
-      flood: row.lit ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', focus: (e) => { if (e.currentTarget.matches(':focus-visible')) row.enter(); },
-      bid: 'offer-h-' + i, pid: 'offer-p-' + i, exp: open ? 'true' : 'false', hid: open ? undefined : 'true',
-      rows: open ? '1fr' : '0fr', op: open ? '1' : '0', ty: open ? 'none' : 'translateY(-6px)', spin: open ? 'rotate(180deg)' : 'none', bar: open ? 'scaleY(0)' : 'none',
-      toggle: (e) => { const ic = e.currentTarget.querySelector('[data-acc-icon]'); this.setState(x => ({ openHelp: x.openHelp === i ? -1 : i })); this._burst(ic); } }; });
+    const helpTab = s.helpTab;
+    const offers = OFFERS.map((o, i) => { const on = helpTab === i; return { ...o, i0: i,
+      items: o.list.split(' · ').map((t, j) => ({ t, d: j })),
+      bid: 'offer-t-' + i, pid: 'offer-p-' + i, sel: on ? 'true' : 'false', ti: on ? '0' : '-1', pti: on ? '0' : undefined,
+      hid: on ? undefined : 'true', state: on ? 'on' : 'off', x: on ? '0px' : (i < helpTab ? '-56px' : '56px'),
+      pick: (e) => { if (this.state.helpTab === i) return; this.setState({ helpTab: i }); this._burst(e.currentTarget); } }; });
+    const tabKey = (e) => {
+      const n = OFFERS.length, cur = this.state.helpTab;
+      const to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (cur + 1) % n : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (cur - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+      if (to < 0) return; e.preventDefault();
+      this.setState({ helpTab: to }, () => { const b = document.getElementById('offer-t-' + to); if (b) b.focus(); });
+    };
 
     const curCat = p[0] === 'how-we-can-help' && p[1] ? cats.find(c => c.slug === p[1]) : null;
     const curCaseI = p[0] === 'clients' && p[1] ? cases.findIndex(c => c.slug === p[1]) : -1;
@@ -1097,9 +1138,18 @@ class Component extends DCLogic {
         tr: cur ? 'opacity 0.9s ease' : prev ? 'none' : 'opacity 0s linear 0.95s',
         sc: cur || prev ? 'scale(1)' : 'scale(1.045)', itr: cur ? 'transform 1.8s cubic-bezier(.22,1,.36,1)' : prev ? 'none' : 'transform 0s linear 0.95s',
         go: () => this._slideTo(j) }; }) };
+    // One Work image: the Work grid's column width at this viewport (same padding, gap and 300px minimum).
+    const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;
+    const clampN = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
+    const inner = Math.min(1180, Math.min(1300, vw) - 2 * clampN(20, vw * 0.04, 40)) - 2 * clampN(24, vw * 0.06, 80);
+    const wGap = clampN(20, vw * 0.026, 36), wCols = Math.max(1, Math.min(3, Math.floor((inner + wGap) / (300 + wGap))));
+    const qW = Math.max(240, Math.floor((inner - (wCols - 1) * wGap) / wCols)), qH = Math.round(qW * 5 / 7);
     const qBg = ['#3E000C', '#4A0815', '#330009'];
     const quotes = ENDORSEMENTS.map((q, i, all) => { const c = q.from ? CASES.find(x => x.slug === q.from).quote : q;
-      return { line: c.line, name: c.name, role: c.role, bg: qBg[i % qBg.length], top: 'calc(' + (narrow ? '84px' : 'clamp(96px,13vh,132px)') + ' + ' + (i * (narrow ? 12 : 18)) + 'px)', mb: i === all.length - 1 ? '0' : (narrow ? '18vh' : '24vh') }; });
+      const step = narrow ? 12 : 16, lift = Math.round(qH / 2 + step * (all.length - 1) / 2);
+      return { line: c.line, name: c.name, role: c.role, bg: qBg[i % qBg.length],
+        top: 'max(' + (84 + i * step) + 'px, calc(50vh - ' + lift + 'px + ' + (i * step) + 'px))',
+        mt: i ? (narrow ? '22vh' : '26vh') : '0', mb: ((all.length - 1 - i) * step) + 'px' }; });
 
     const crumbs = this._crumbs(s.route).slice(1).map((b, i, a) => ({ ...b, sepD: i ? 'inline' : 'none', cur: i === a.length - 1 ? 'page' : undefined, color: i === a.length - 1 ? '#231F20' : 'rgba(35,31,32,0.63)' }));
 
@@ -1125,7 +1175,7 @@ class Component extends DCLogic {
       tglBorder: tg.lit ? (onDark ? '#F7EFEC' : '#3E000C') : (onDark ? 'rgba(247,239,236,0.42)' : 'rgba(35,31,32,0.22)'),
       toContact: this._toContact,
       enqEmailBad: s.enqBad === 'email' ? 'true' : 'false', enqMsgBad: s.enqBad === 'msg' ? 'true' : 'false',
-      cats, cases, helpRows, offers, car, quotes, cat, cs, crumbs, navItems,
+      cats, cases, helpRows, offers, tabKey, car, quotes, cat, cs, crumbs, navItems,
       isHelp, isCat, isCases, isCase, isInsights, isLegal, legal, isMissing, inner: !isHome,
       homeDisplay: isHome ? 'block' : 'none',
       logoSlots: [...LOGO_W, ...LOGO_W].map(w => ({ w: w + 'px' })),
@@ -1136,8 +1186,8 @@ class Component extends DCLogic {
         titleFs: narrow ? 'clamp(20px,5.4vw,28px)' : 'clamp(24px,2.8vw,36px)',
         bGap: narrow ? 'clamp(30px,7vw,40px)' : 'clamp(36px,3.4vw,52px)',
         qTop: narrow ? 'clamp(18px,4vw,26px)' : 'clamp(20px,2.4vw,36px)',
-        qPad: narrow ? 'clamp(28px,7vw,40px) clamp(22px,6vw,32px)' : 'clamp(40px,5vw,72px) clamp(36px,5.4vw,80px)',
-        qMin: narrow ? 'min(56vh,380px)' : 'min(64vh,520px)',
+        qPad: 'clamp(16px,1.6vw,22px) clamp(18px,2vw,26px)', qW: qW + 'px', qHold: narrow ? '22vh' : '26vh',
+        qFs: narrow ? 'clamp(17px,4.6vw,19px)' : 'clamp(17px,1.35vw,19px)',
         gridCols: narrow ? '1fr' : 'repeat(auto-fit,minmax(min(220px,100%),1fr))',
         gridGap: narrow ? 'clamp(10px,2vw,16px)' : 'clamp(14px,1.6vw,22px)',
         cardPad: narrow ? 'clamp(18px,4vw,26px) clamp(16px,4vw,22px)' : 'clamp(24px,2.6vw,32px) clamp(22px,2.4vw,30px)',

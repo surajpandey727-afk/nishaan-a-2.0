@@ -31,6 +31,11 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-17 (service tabs, testimonials section)
+- How We Can Help: full-width service tabs with a gliding pill and sliding panels (replaces the accordion)
+- Testimonials: own titled section, Work-image-sized cards, centred text, no quotation mark; stack pins and leaves in sync
+- Hero line centred between the logo and the bottom of the ox-blood screen
+
 ### Sync 2026-12-17 (card tilt, about copy)
 - Work card images tilt in 3D under the pointer with a glare, small lift and shadow (own build; React Bits Pro needs a licence key the project doesn't have)
 - New About paragraph
