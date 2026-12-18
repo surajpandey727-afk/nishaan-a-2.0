@@ -31,6 +31,13 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-18 (figure cards, typeface)
+- Case pages: figure cards back to their earlier look: figure on top in Source Code Pro 700, small uppercase label underneath
+- Every figure character sits in a 1.5em box, so no glyph top or bottom is cut, also while the digits roll in
+- The arrow is drawn as a shape centred on the capitals, so it never rides high whatever font renders
+- Card content is optically centred (space above the figure vs below the label within 2px)
+- Site typeface: @font-face 'NA Avant Garde' maps the installed ITC Avant Garde Gothic (Pro or classic) Book/Medium/Bold by exact name, ahead of the old stack; no font files are published
+
 ### Sync 2026-12-17 (pinned Testimonials heading)
 - Home: the "Testimonials" heading pins under the header while the cards stack and leaves together with them; the cards now pin just below it
 

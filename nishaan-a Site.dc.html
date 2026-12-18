@@ -31,11 +31,17 @@
 <link rel="apple-touch-icon" href="public/brand/home_ox_180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
 <style>
+/* ITC Avant Garde Gothic, picked up by its exact installed names (Pro and classic cuts), one family at the
+   three weights the site uses. No font files are published here: the typeface is licensed per user, so
+   visitors who do not have it fall back to Century Gothic. Self-host a web-licensed WOFF2 to change that. */
+@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:100 400;src:local('ITC Avant Garde Gothic Pro Book'),local('ITCAvantGardePro-Bk'),local('ITC Avant Garde Gothic Book'),local('AvantGarde-Book'),local('ITC Avant Garde Gothic CE Book'),local('AvantGardeCE-Book')}
+@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:401 599;src:local('ITC Avant Garde Gothic Pro Medium'),local('ITCAvantGardePro-Md'),local('ITC Avant Garde Gothic Medium'),local('AvantGarde-Medium'),local('ITC Avant Garde Gothic CE Medium'),local('AvantGardeCE-Medium')}
+@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:600 900;src:local('ITC Avant Garde Gothic Pro Bold'),local('ITCAvantGardePro-Bold'),local('ITC Avant Garde Gothic Bold'),local('AvantGarde-Bold'),local('ITC Avant Garde Gothic CE Bold'),local('AvantGardeCE-Bold')}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
-body{margin:0;background:#FEFEEC;color:#231F20;font-family:'ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#FEFEEC;color:#231F20;font-family:'NA Avant Garde','ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
 ::selection{background:#231F20;color:#FEFEEC}
 :focus-visible{outline:2px solid #3E000C;outline-offset:4px;border-radius:2px}
 a{color:#231F20;text-decoration:none}
@@ -79,9 +85,9 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 .na-tabpanel[data-state="on"] .na-tablist li{opacity:1;transform:none;transition:opacity .5s ease calc(.18s + var(--d) * 70ms),transform .6s cubic-bezier(.22,1,.36,1) calc(.18s + var(--d) * 70ms)}
 @media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;border-radius:16px}.na-tab{min-height:58px;padding:12px 10px;font-size:clamp(14px,3.9vw,16px)}}
 /* Rolling figures: each digit is a reel that spins up through 0-9 and settles on its value once the card is on screen. */
-.na-reel{display:block;height:1.2em;overflow:hidden}
+.na-reel{display:block;height:1.5em;overflow:hidden}
 .na-strip{display:flex;flex-direction:column;transform:translateY(0);transition-property:transform;transition-timing-function:cubic-bezier(.12,.8,.18,1)}
-.na-strip>span{display:block;height:1.2em;line-height:1.2em}
+.na-strip>span{display:block;height:1.5em;line-height:1.5em}
 [data-roll-on] .na-strip{transform:translateY(var(--to))}
 .na-reel,.na-strip{font-variant-numeric:tabular-nums}
 input,textarea,button,select{font-family:inherit}
@@ -102,7 +108,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- HEADER -->
 <header style="position:fixed;top:0;left:0;right:0;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(12px,1.6vw,18px) clamp(20px,4vw,48px);background:{{ hdrBg }};backdrop-filter:{{ hdrBlur }};-webkit-backdrop-filter:{{ hdrBlur }};border-bottom:1px solid {{ hdrRule }};transform:{{ hdrTransform }};transition:transform 0.55s cubic-bezier(.22,1,.36,1),background 0.4s ease,border-color 0.4s ease;pointer-events:none">
 <div style="display:flex;align-items:center;gap:clamp(14px,2vw,24px);opacity:{{ hdrLeftO }};transition:opacity 0.4s ease;pointer-events:{{ hdrLeftPE }}">
-<a href="#/" aria-label="nishaan-a, home" style="display:flex;align-items:center;min-height:48px;font-family:'ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic','URW Gothic',Poppins,sans-serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:-0.025em;color:#3E000C;text-transform:lowercase">nishaan-a</a>
+<a href="#/" aria-label="nishaan-a, home" style="display:flex;align-items:center;min-height:48px;font-family:'NA Avant Garde','ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:-0.025em;color:#3E000C;text-transform:lowercase">nishaan-a</a>
 </div>
 <div style="display:flex;align-items:center;gap:clamp(6px,1.2vw,14px);pointer-events:auto">
 <button id="nav-toggle" onClick="{{ toggleNav }}" onMouseEnter="{{ tgl.enter }}" onMouseLeave="{{ tgl.leave }}" aria-label="Open navigation" aria-expanded="{{ navOpenStr }}" aria-controls="site-sidebar" style="width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid {{ tglBorder }};background:{{ tglBg }};color:{{ tglInk }};cursor:pointer;transition:background 0.35s ease,color 0.35s ease,border-color 0.35s ease;"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
@@ -436,9 +442,9 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-if value="{{ cs.hasMetrics }}" hint-placeholder-val="{{ true }}"><div style="padding-top:clamp(30px,3.4vw,48px)">
 <div style="display:grid;grid-template-columns:{{ m.gridCols }};gap:{{ m.gridGap }}">
 <sc-for list="{{ cs.metrics }}" as="x" hint-placeholder-count="3">
-<div data-tilt="3.5" data-roll="" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
+<div data-tilt="3.5" data-roll="" style="--glare:rgba(62,0,12,0.07);position:relative;border:1.5px solid rgba(62,0,12,0.15);border-radius:10px;background:#FEFEEC;padding:{{ m.cardPad }};display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:{{ m.cardMinH }};overflow:{{ m.cardOvf }}">
+<span style="position:relative;display:block;font-family:'Source Code Pro','Source Code Variable',ui-monospace,monospace;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.5;white-space:nowrap;max-width:100%;margin:{{ x.vMar }}"><span class="na-sr">{{ x.said }}</span><span aria-hidden="true" style="display:flex;align-items:flex-start"><sc-for list="{{ x.chars }}" as="ch" hint-placeholder-count="4"><sc-if value="{{ ch.reel }}" hint-placeholder-val="{{ false }}"><span class="na-reel"><span class="na-strip" style="--to:{{ ch.to }};transition-duration:{{ ch.dur }};transition-delay:{{ ch.del }};"><sc-for list="{{ ch.seq }}" as="d" hint-placeholder-count="10"><span>{{ d }}</span></sc-for></span></span></sc-if><sc-if value="{{ ch.arrow }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;height:1.5em"><svg viewBox="0 0 40 16" style="display:block;width:1.3em;height:0.52em;transform:translateY(0.03em);overflow:visible" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="miter"><path d="M0 8H37M30 1.5L38 8L30 14.5"/></svg></span></sc-if><sc-if value="{{ ch.plain }}" hint-placeholder-val="{{ true }}"><span style="display:block;height:1.5em;white-space:pre">{{ ch.t }}</span></sc-if></sc-for><sc-if value="{{ x.inline }}" hint-placeholder-val="{{ false }}"><span style="display:block;height:1.5em;white-space:pre">{{ x.inl }}</span></sc-if></span></span>
 <span aria-hidden="{{ x.lHid }}" style="position:relative;font-size:11px;color:rgba(35,31,32,0.7);letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;display:{{ x.lDisp }}">{{ x.l }}</span>
-<span style="position:relative;display:block;font-family:inherit;font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%"><span class="na-sr">{{ x.said }}</span><span aria-hidden="true" style="display:flex;align-items:flex-start"><sc-for list="{{ x.chars }}" as="ch" hint-placeholder-count="4"><sc-if value="{{ ch.reel }}" hint-placeholder-val="{{ false }}"><span class="na-reel"><span class="na-strip" style="--to:{{ ch.to }};transition-duration:{{ ch.dur }};transition-delay:{{ ch.del }};"><sc-for list="{{ ch.seq }}" as="d" hint-placeholder-count="10"><span>{{ d }}</span></sc-for></span></span></sc-if><sc-if value="{{ ch.plain }}" hint-placeholder-val="{{ true }}"><span style="display:block;height:1.2em;white-space:pre">{{ ch.t }}</span></sc-if></sc-for><sc-if value="{{ x.inline }}" hint-placeholder-val="{{ false }}"><span style="display:block;height:1.2em;white-space:pre">{{ x.inl }}</span></sc-if></span></span>
 </div>
 </sc-for>
 </div>
@@ -1190,15 +1196,16 @@ class Component extends DCLogic {
     // little later each) and stops on its digit. hold: leading digits that stay still (Posh Gosh's 0).
     const reels = (m) => {
       const out = []; let buf = '', k = 0;
-      const flush = () => { if (buf) out.push({ plain: true, reel: false, t: buf }); buf = ''; };
+      const flush = () => { if (buf) out.push({ plain: true, reel: false, arrow: false, t: buf }); buf = ''; };
       for (const ch of m.v) {
+        if (ch === '→') { flush(); out.push({ arrow: true, plain: false, reel: false }); continue; }
         if (!m.count || !/\d/.test(ch)) { buf += ch; continue; }
         const at = k++; if (at < (m.hold || 0)) { buf += ch; continue; }
         flush();
         const seq = [], turns = 2 + Math.min(at, 3);
         for (let t = 0; t < turns; t++) for (let q = 0; q < 10; q++) seq.push(q);
         for (let q = 0; q <= +ch; q++) seq.push(q);
-        out.push({ reel: true, plain: false, seq, to: '-' + ((seq.length - 1) * 1.2).toFixed(1) + 'em', dur: (1.5 + at * 0.16).toFixed(2) + 's', del: (at * 0.06).toFixed(2) + 's' });
+        out.push({ reel: true, plain: false, arrow: false, seq, to: '-' + ((seq.length - 1) * 1.5).toFixed(1) + 'em', dur: (1.5 + at * 0.16).toFixed(2) + 's', del: (at * 0.06).toFixed(2) + 's' });
       }
       flush(); return out;
     };
@@ -1208,7 +1215,7 @@ class Component extends DCLogic {
       hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.plate ? '' : undefined, plate: c.plate,
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
       hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', ruleTop: c.quote ? 'clamp(30px,3.4vw,48px)' : '0', qInk: inkOn(c.heroBg || '#3E000C'),
-      metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ': ' + m.l : m.v, inl: ': ' + m.l, lDisp: m.inline ? 'none' : 'block', lHid: m.inline ? 'true' : undefined })) }));
+      metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ': ' + m.l : m.v, inl: ': ' + m.l, lDisp: m.inline ? 'none' : 'block', vMar: m.inline ? '-0.15em 0' : '-0.32em 0 -0.15em', lHid: m.inline ? 'true' : undefined })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
     const helpTab = s.helpTab;
     const offers = OFFERS.map((o, i) => { const on = helpTab === i; return { ...o, i0: i,
