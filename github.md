@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-18 (Posh Gosh reveal)
+- Posh Gosh first image: the radial reveal is replaced by a 0.9s settle: fades up out of a soft blur (0.6s) while easing down from a 6% zoom (expo-out); once per screen per visit
+
 ### Sync 2026-12-18 (About full width)
 - Home About paragraph: the 880px cap removed, so it runs the full content width, flush with the rule below
 

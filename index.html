@@ -54,7 +54,6 @@ a:hover{color:#3E000C}
 [data-tilt].is-tilt::after{opacity:1}
 [data-form-state="wait"] img{opacity:0}
 [data-fade-state="wait"] img{opacity:0}
-[data-fade-state="run"] img{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--r) - 22%),transparent var(--r));mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--r) - 22%),transparent var(--r))}
 canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* How We Can Help listing, once it stacks to one column (below ~905px): every offering reads image, then
@@ -873,8 +872,8 @@ class Component extends DCLogic {
       el._fo.observe(el);
     });
   }
-  // Posh Gosh's first image keeps the original quick reveal (fade in, opening from the centre), once per
-  // screen per visit. Waits for the image to decode and be on screen; reduced motion or a stall skips it.
+  // Posh Gosh's first image settles in once per screen per visit: it fades up out of a soft blur (0.6s) while
+  // easing down from a slight zoom (0.9s, expo-out), like a lens finding focus. Waits for the image to decode and be on screen; reduced motion or a stall skips it.
   _fadeScan() {
     const formed = this._formed || (this._formed = new Set());
     document.querySelectorAll('[data-fade-state]:not([data-fade])').forEach(el => this._fadeStop(el));
@@ -890,8 +889,10 @@ class Component extends DCLogic {
         if (done || !seen || !ready || el._dk !== key) return;
         done = true; clearTimeout(el._dt); formed.add(key);
         el.setAttribute('data-fade-state', 'run');
-        el._da = img.animate([{ opacity: 0, '--r': '0%' }, { opacity: 1, offset: 0.4 }, { opacity: 1, '--r': '160%' }], { duration: 1800, easing: 'cubic-bezier(.3,.1,.2,1)' });
-        el._da.finished.then(() => { if (el._dk === key) el.removeAttribute('data-fade-state'); }, () => {});
+        const fade = img.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)' });
+        const settle = img.animate([{ transform: 'translateX(0) scale(1.06)' }, { transform: 'translateX(0) scale(1)' }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' });
+        el._da = [fade, settle];
+        settle.finished.then(() => { if (el._dk === key) el.removeAttribute('data-fade-state'); }, () => {});
       };
       const isReal = () => img.currentSrc && !img.currentSrc.startsWith('data:') && img.complete && img.naturalWidth > 1;
       if (isReal()) ready = true;
@@ -903,7 +904,7 @@ class Component extends DCLogic {
   }
   _fadeStop(el) {
     if (el._do) { el._do.disconnect(); el._do = null; }
-    clearTimeout(el._dt); if (el._da) { el._da.cancel(); el._da = null; }
+    clearTimeout(el._dt); if (el._da) { el._da.forEach(a => a.cancel()); el._da = null; }
     el.removeAttribute('data-fade-state');
   }
   _formStop(el) {
