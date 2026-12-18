@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-18 (About full width)
+- Home About paragraph: the 880px cap removed, so it runs the full content width, flush with the rule below
+
 ### Sync 2026-12-18 (typeface reverted)
 - TeX Gyre Adventor removed (files and font rules); the site is back on its original stack: installed ITC Avant Garde Gothic, then Century Gothic. Figure cards keep Source Code Pro
 
