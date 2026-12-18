@@ -68,7 +68,7 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 @media(hover:hover){.na-tab:hover{color:#3E000C;background-color:rgba(62,0,12,0.06)}}
 .na-tab[aria-selected="true"]{color:#FEFEEC;background-color:transparent;cursor:default}
 .na-tab:focus-visible{outline:2px solid #3E000C;outline-offset:2px;border-radius:13px}
-.na-tabpanels{display:grid;padding-top:clamp(44px,5.4vw,80px);transition:height .6s cubic-bezier(.22,1,.36,1)}
+.na-tabpanels{display:grid;padding-top:clamp(44px,5.4vw,80px);transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
 .na-tabpanel{grid-area:1/1;align-self:start;display:grid;align-items:start;align-content:start;padding:0 clamp(4px,1.6vw,24px);opacity:0;visibility:hidden;transform:translateX(var(--x));filter:blur(6px);transition:opacity .4s ease,transform .62s cubic-bezier(.22,1,.36,1),filter .5s ease,visibility 0s linear .62s}
 .na-tabpanel[data-state="on"]{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .55s ease .08s,transform .7s cubic-bezier(.22,1,.36,1) .04s,filter .55s ease .04s,visibility 0s}
 .na-tabpanel:focus-visible{outline:2px solid #3E000C;outline-offset:12px}
@@ -783,10 +783,10 @@ class Component extends DCLogic {
     // distance above the rule that follows.
     const wrap = bar.parentElement.querySelector('.na-tabpanels'), on = wrap && wrap.querySelector('.na-tabpanel[data-state="on"]');
     if (on) {
-      const h = Math.ceil(parseFloat(getComputedStyle(wrap).paddingTop) + on.offsetHeight) + 'px';
-      if (wrap.style.height !== h) {
-        if (!this._tabSized) { wrap.style.transition = 'none'; wrap.style.height = h; void wrap.offsetHeight; wrap.style.transition = ''; this._tabSized = true; }
-        else wrap.style.height = h;
+      const h = Math.ceil(on.offsetHeight) + 'px';   // the single grid row takes the open panel's height
+      if (wrap.style.gridTemplateRows !== h) {
+        if (!this._tabSized) { wrap.style.transition = 'none'; wrap.style.gridTemplateRows = h; void wrap.offsetHeight; wrap.style.transition = ''; this._tabSized = true; }
+        else wrap.style.gridTemplateRows = h;
       }
     }
     const W = bar.clientWidth, H = bar.clientHeight, bl = bar.clientLeft, bt = bar.clientTop;
