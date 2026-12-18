@@ -29,20 +29,13 @@
 <meta name="theme-color" content="#3E000C">
 <link rel="icon" type="image/png" href="public/brand/home_ox_64.png">
 <link rel="apple-touch-icon" href="public/brand/home_ox_180.png">
-<link rel="preload" href="public/fonts/tex-gyre-adventor-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="public/fonts/tex-gyre-adventor-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
 <style>
-/* Site typeface: TeX Gyre Adventor (GUST Font License), a free revival of the Avant Garde Gothic design,
-   self-hosted as Latin WOFF2 subsets. Regular serves weights up to 549 (so 500 renders as Regular), Bold the rest.
-   The shared metric overrides keep both weights on the same line metrics on every platform. */
-@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:100 549;font-display:swap;ascent-override:98%;descent-override:26%;line-gap-override:0%;src:url('public/fonts/tex-gyre-adventor-regular.woff2') format('woff2')}
-@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:550 900;font-display:swap;ascent-override:98%;descent-override:26%;line-gap-override:0%;src:url('public/fonts/tex-gyre-adventor-bold.woff2') format('woff2')}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
-body{margin:0;background:#FEFEEC;color:#231F20;font-family:'NA Avant Garde','ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#FEFEEC;color:#231F20;font-family:'ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
 ::selection{background:#231F20;color:#FEFEEC}
 :focus-visible{outline:2px solid #3E000C;outline-offset:4px;border-radius:2px}
 a{color:#231F20;text-decoration:none}
@@ -111,7 +104,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- HEADER -->
 <header style="position:fixed;top:0;left:0;right:0;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(12px,1.6vw,18px) clamp(20px,4vw,48px);background:{{ hdrBg }};backdrop-filter:{{ hdrBlur }};-webkit-backdrop-filter:{{ hdrBlur }};border-bottom:1px solid {{ hdrRule }};transform:{{ hdrTransform }};transition:transform 0.55s cubic-bezier(.22,1,.36,1),background 0.4s ease,border-color 0.4s ease;pointer-events:none">
 <div style="display:flex;align-items:center;gap:clamp(14px,2vw,24px);opacity:{{ hdrLeftO }};transition:opacity 0.4s ease;pointer-events:{{ hdrLeftPE }}">
-<a href="#/" aria-label="nishaan-a, home" style="display:flex;align-items:center;min-height:48px;font-family:'NA Avant Garde','ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:-0.025em;color:#3E000C;text-transform:lowercase">nishaan-a</a>
+<a href="#/" aria-label="nishaan-a, home" style="display:flex;align-items:center;min-height:48px;font-family:'ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic','URW Gothic',Poppins,sans-serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:-0.025em;color:#3E000C;text-transform:lowercase">nishaan-a</a>
 </div>
 <div style="display:flex;align-items:center;gap:clamp(6px,1.2vw,14px);pointer-events:auto">
 <button id="nav-toggle" onClick="{{ toggleNav }}" onMouseEnter="{{ tgl.enter }}" onMouseLeave="{{ tgl.leave }}" aria-label="Open navigation" aria-expanded="{{ navOpenStr }}" aria-controls="site-sidebar" style="width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid {{ tglBorder }};background:{{ tglBg }};color:{{ tglInk }};cursor:pointer;transition:background 0.35s ease,color 0.35s ease,border-color 0.35s ease;"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
