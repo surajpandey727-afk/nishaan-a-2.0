@@ -60,6 +60,8 @@ a:hover{color:#3E000C}
 [data-tilt]::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
 [data-tilt].is-tilt::after{opacity:1}
 [data-form-state="wait"] img{opacity:0}
+[data-fade-state="wait"] img{opacity:0}
+[data-fade-state="run"] img{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--r) - 22%),transparent var(--r));mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--r) - 22%),transparent var(--r))}
 canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* How We Can Help listing, once it stacks to one column (below ~905px): every offering reads image, then
@@ -74,8 +76,8 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 @media(hover:hover){.na-tab:hover{color:#3E000C;background-color:rgba(62,0,12,0.06)}}
 .na-tab[aria-selected="true"]{color:#FEFEEC;background-color:transparent;cursor:default}
 .na-tab:focus-visible{outline:2px solid #3E000C;outline-offset:2px;border-radius:13px}
-.na-tabpanels{display:grid;padding-top:clamp(44px,5.4vw,80px)}
-.na-tabpanel{grid-area:1/1;display:grid;align-items:start;align-content:start;padding:0 clamp(4px,1.6vw,24px);opacity:0;visibility:hidden;transform:translateX(var(--x));filter:blur(6px);transition:opacity .4s ease,transform .62s cubic-bezier(.22,1,.36,1),filter .5s ease,visibility 0s linear .62s}
+.na-tabpanels{display:grid;padding-top:clamp(44px,5.4vw,80px);transition:height .6s cubic-bezier(.22,1,.36,1)}
+.na-tabpanel{grid-area:1/1;align-self:start;display:grid;align-items:start;align-content:start;padding:0 clamp(4px,1.6vw,24px);opacity:0;visibility:hidden;transform:translateX(var(--x));filter:blur(6px);transition:opacity .4s ease,transform .62s cubic-bezier(.22,1,.36,1),filter .5s ease,visibility 0s linear .62s}
 .na-tabpanel[data-state="on"]{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .55s ease .08s,transform .7s cubic-bezier(.22,1,.36,1) .04s,filter .55s ease .04s,visibility 0s}
 .na-tabpanel:focus-visible{outline:2px solid #3E000C;outline-offset:12px}
 .na-tabline{margin:0;max-width:520px;font-size:clamp(22px,2.3vw,32px);line-height:1.3;font-weight:500;letter-spacing:-0.015em;color:#231F20;text-wrap:balance}
@@ -206,7 +208,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 
 <!-- How We Can Help on the home page: service tabs. The menu opens the offering pages (#/how-we-can-help/). -->
-<section id="help" style="padding:0 0 calc(clamp(28px,3.5vw,52px) - clamp(6px,.7vw,9px))">
+<section id="help" style="padding:0 0 clamp(18px,2.1vw,30px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 data-rv="h" style="margin:0 0 clamp(14px,1.6vw,20px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20"><a href="#/how-we-can-help/" style="color:inherit;text-decoration:none;transition:color 0.3s ease;" style-hover="color:#3E000C">How We Can Help</a></h2>
@@ -429,7 +431,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-plate="{{ cs.plate }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" tabindex="0" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.focus }}" onBlur="{{ car.blur }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" onKeyDown="{{ car.key }}" style="position:relative;width:100%;aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C;touch-action:pan-y;user-select:none;-webkit-user-select:none">
-<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
+<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" data-fade="{{ sl.fade }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,14px)">
 <div style="display:flex;align-items:center;margin-left:-8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:28px;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.dop }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
@@ -726,7 +728,7 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this._onScroll, { passive:true });
     this._onScroll();
     this._scanReveal();
-    this._formScan();
+    this._formScan(); this._fadeScan();
     this._globeScan();
     this._rollScan();
     this._carStart();
@@ -783,7 +785,18 @@ class Component extends DCLogic {
     const bar = document.querySelector('[data-tabbar]'), pill = bar && bar.querySelector('[data-tabpill]');
     const t = bar && bar.querySelector('[aria-selected="true"]');
     if (!pill || !t || bar.offsetParent === null) return;
-    if (!this._tabRO && window.ResizeObserver) { this._tabRO = new ResizeObserver(() => this._tabPaint()); this._tabRO.observe(bar); }
+    if (!this._tabRO && window.ResizeObserver) { this._tabRO = new ResizeObserver(() => this._tabPaint()); this._tabRO.observe(bar); document.querySelectorAll('.na-tabpanel').forEach(p => this._tabRO.observe(p)); }
+    // The panels share one grid cell, so on their own they would always be as tall as the longest list.
+    // Size the stack to the open panel instead (gliding between lists), so every list ends the same
+    // distance above the rule that follows.
+    const wrap = bar.parentElement.querySelector('.na-tabpanels'), on = wrap && wrap.querySelector('.na-tabpanel[data-state="on"]');
+    if (on) {
+      const h = Math.ceil(parseFloat(getComputedStyle(wrap).paddingTop) + on.offsetHeight) + 'px';
+      if (wrap.style.height !== h) {
+        if (!this._tabSized) { wrap.style.transition = 'none'; wrap.style.height = h; void wrap.offsetHeight; wrap.style.transition = ''; this._tabSized = true; }
+        else wrap.style.height = h;
+      }
+    }
     const W = bar.clientWidth, H = bar.clientHeight, bl = bar.clientLeft, bt = bar.clientTop;
     const l = t.offsetLeft, tp = t.offsetTop, r = W - l - t.offsetWidth, btm = H - tp - t.offsetHeight;
     const clip = 'inset(' + tp + 'px ' + r + 'px ' + btm + 'px ' + l + 'px round 13px)';
@@ -866,6 +879,39 @@ class Component extends DCLogic {
       }, { threshold: 0.15 });
       el._fo.observe(el);
     });
+  }
+  // Posh Gosh's first image keeps the original quick reveal (fade in, opening from the centre), once per
+  // screen per visit. Waits for the image to decode and be on screen; reduced motion or a stall skips it.
+  _fadeScan() {
+    const formed = this._formed || (this._formed = new Set());
+    document.querySelectorAll('[data-fade-state]:not([data-fade])').forEach(el => this._fadeStop(el));
+    document.querySelectorAll('[data-fade]').forEach(el => {
+      const img = el.querySelector('img'); if (!img) return;
+      const key = 'fade|' + (location.hash || '#/') + '|' + (img.getAttribute('srcset') || img.getAttribute('src'));
+      if (el._dk === key) return;
+      this._fadeStop(el); el._dk = key;
+      if (formed.has(key) || this._reduce || !img.animate || !window.IntersectionObserver) return;
+      el.setAttribute('data-fade-state', 'wait');
+      let seen = false, ready = false, done = false;
+      const go = () => {
+        if (done || !seen || !ready || el._dk !== key) return;
+        done = true; clearTimeout(el._dt); formed.add(key);
+        el.setAttribute('data-fade-state', 'run');
+        el._da = img.animate([{ opacity: 0, '--r': '0%' }, { opacity: 1, offset: 0.4 }, { opacity: 1, '--r': '160%' }], { duration: 1800, easing: 'cubic-bezier(.3,.1,.2,1)' });
+        el._da.finished.then(() => { if (el._dk === key) el.removeAttribute('data-fade-state'); }, () => {});
+      };
+      const isReal = () => img.currentSrc && !img.currentSrc.startsWith('data:') && img.complete && img.naturalWidth > 1;
+      if (isReal()) ready = true;
+      else img.addEventListener('load', function onL() { if (!isReal()) return; img.removeEventListener('load', onL); (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { ready = true; go(); }); });
+      el._do = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen = true; el._do.disconnect(); el._do = null; go(); } }, { threshold: 0.15 });
+      el._do.observe(el);
+      el._dt = setTimeout(() => { if (!done && el._dk === key) { done = true; this._fadeStop(el); } }, 4000);
+    });
+  }
+  _fadeStop(el) {
+    if (el._do) { el._do.disconnect(); el._do = null; }
+    clearTimeout(el._dt); if (el._da) { el._da.cancel(); el._da = null; }
+    el.removeAttribute('data-fade-state');
   }
   _formStop(el) {
     if (el._fo) { el._fo.disconnect(); el._fo = null; }
@@ -1015,7 +1061,7 @@ class Component extends DCLogic {
   componentDidUpdate(prev) {
     if (this._navWas !== this.state.navOpen) { const was = !!this._navWas; this._navWas = this.state.navOpen; this._syncNav(was); }
     this._scanReveal();
-    this._formScan();
+    this._formScan(); this._fadeScan();
     this._globeScan();
     this._rollScan();
     this._tabPaint();
@@ -1128,6 +1174,7 @@ class Component extends DCLogic {
     if (this._tiltMove) { document.removeEventListener('pointermove', this._tiltMove); document.removeEventListener('pointerout', this._tiltOut); }
     [this._rio, this._vis, this._fro, this._fio, this._ro, this._tabRO].forEach(o => o && o.disconnect());
     document.querySelectorAll('[data-form],[data-form-state]').forEach(el => this._formStop(el));
+    document.querySelectorAll('[data-fade],[data-fade-state]').forEach(el => this._fadeStop(el));
     if (this._retry) cancelAnimationFrame(this._retry);
     if (this._tickRaf) cancelAnimationFrame(this._tickRaf);
     if (this._doneT) clearTimeout(this._doneT);
@@ -1266,7 +1313,7 @@ class Component extends DCLogic {
         ft: cur ? 'translateX(0)' : prev ? 'translateX(' + (-100 * dir) + '%)' : 'translateX(' + (100 * dir) + '%)',
         sc: cur ? 'translateX(0)' : prev ? 'translateX(' + (50 * dir) + '%)' : 'translateX(' + (-50 * dir) + '%)',
         tr: cur || prev ? SLIDE_T : 'none', itr: cur || prev ? SLIDE_T : 'none',
-        load: j ? 'lazy' : 'eager', go: () => this._slideTo(j) }; }) };
+        load: j ? 'lazy' : 'eager', fade: j ? undefined : '', go: () => this._slideTo(j) }; }) };
     // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall).
     const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;
     const clampN = (lo, v, hi) => Math.min(hi, Math.max(lo, v));

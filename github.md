@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-18 (tab gap, Posh Gosh fade)
+- Home How We Can Help tabs: the panel area now follows the open list's height (gliding between tabs), so every list ends the same distance above the rule; that gap is halved (Customer & Market Research 79px -> 40px at 1440, 24px on phones)
+- Posh Gosh: the first carousel image gets the original quick reveal back (fades in while opening from the centre, 1.8s), once per screen per visit; other slides and the grain-formed images are unchanged
+
 ### Sync 2026-12-18 (self-hosted typeface)
 - Site typeface is now TeX Gyre Adventor (GUST Font License), a free revival of the Avant Garde Gothic design, self-hosted as Latin WOFF2 subsets in public/fonts (Regular 20 KB, Bold 21 KB, preloaded); every visitor sees the same face
 - Weights up to 549 render Regular (no Medium cut exists); 550 and up render Bold
