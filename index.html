@@ -29,16 +29,17 @@
 <meta name="theme-color" content="#3E000C">
 <link rel="icon" type="image/png" href="public/brand/home_ox_64.png">
 <link rel="apple-touch-icon" href="public/brand/home_ox_180.png">
+<link rel="preload" href="public/fonts/tex-gyre-adventor-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/tex-gyre-adventor-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Questrial&amp;family=Poppins:wght@400;500;700&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
 <style>
-/* ITC Avant Garde Gothic, picked up by its exact installed names (Pro and classic cuts), one family at the
-   three weights the site uses. No font files are published here: the typeface is licensed per user, so
-   visitors who do not have it fall back to Century Gothic. Self-host a web-licensed WOFF2 to change that. */
-@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:100 400;src:local('ITC Avant Garde Gothic Pro Book'),local('ITCAvantGardePro-Bk'),local('ITC Avant Garde Gothic Book'),local('AvantGarde-Book'),local('ITC Avant Garde Gothic CE Book'),local('AvantGardeCE-Book')}
-@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:401 599;src:local('ITC Avant Garde Gothic Pro Medium'),local('ITCAvantGardePro-Md'),local('ITC Avant Garde Gothic Medium'),local('AvantGarde-Medium'),local('ITC Avant Garde Gothic CE Medium'),local('AvantGardeCE-Medium')}
-@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:600 900;src:local('ITC Avant Garde Gothic Pro Bold'),local('ITCAvantGardePro-Bold'),local('ITC Avant Garde Gothic Bold'),local('AvantGarde-Bold'),local('ITC Avant Garde Gothic CE Bold'),local('AvantGardeCE-Bold')}
+/* Site typeface: TeX Gyre Adventor (GUST Font License), a free revival of the Avant Garde Gothic design,
+   self-hosted as Latin WOFF2 subsets. Regular serves weights up to 549 (so 500 renders as Regular), Bold the rest.
+   The shared metric overrides keep both weights on the same line metrics on every platform. */
+@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:100 549;font-display:swap;ascent-override:98%;descent-override:26%;line-gap-override:0%;src:url('public/fonts/tex-gyre-adventor-regular.woff2') format('woff2')}
+@font-face{font-family:'NA Avant Garde';font-style:normal;font-weight:550 900;font-display:swap;ascent-override:98%;descent-override:26%;line-gap-override:0%;src:url('public/fonts/tex-gyre-adventor-bold.woff2') format('woff2')}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 body{margin:0;background:#FEFEEC;color:#231F20;font-family:'NA Avant Garde','ITC Avant Garde Gothic Pro','ITC Avant Garde Gothic','Avant Garde','Century Gothic',Questrial,Poppins,sans-serif;font-weight:400;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}

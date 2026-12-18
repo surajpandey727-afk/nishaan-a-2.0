@@ -31,6 +31,12 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-18 (self-hosted typeface)
+- Site typeface is now TeX Gyre Adventor (GUST Font License), a free revival of the Avant Garde Gothic design, self-hosted as Latin WOFF2 subsets in public/fonts (Regular 20 KB, Bold 21 KB, preloaded); every visitor sees the same face
+- Weights up to 549 render Regular (no Medium cut exists); 550 and up render Bold
+- Shared metric overrides keep both weights on identical line metrics on every platform
+- The ITC Avant Garde files on hand came from fontsgeek.com and are not licensed for the web, so they are not published; licence notes in public/fonts/README.md
+
 ### Sync 2026-12-18 (figure cards, typeface)
 - Case pages: figure cards back to their earlier look: figure on top in Source Code Pro 700, small uppercase label underneath
 - Every figure character sits in a 1.5em box, so no glyph top or bottom is cut, also while the digits roll in
