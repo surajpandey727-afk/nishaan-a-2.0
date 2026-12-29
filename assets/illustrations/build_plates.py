@@ -1,6 +1,6 @@
 """Background plates for the grain-forming images.
 
-For each picture that "forms" on the site (case heroes, How We Can Help art) this writes <image>-plate.webp:
+For each case hero that "forms" on the site (the How We Can Help plates come from build_offers.py) this writes <image>-plate.webp:
 the picture's background with the object (symbol, plate, globe) painted out, and an alpha channel that is
 the object's footprint. At run time the plate sits over the real image and hides only the object; grains in
 the object's own colours fly in, and each cell they land on lifts the plate there, so the real object shows
@@ -21,10 +21,6 @@ JOBS = {
     # name: (source image, plate out, difference threshold, extra halo as share of width[, mode])
     # mode "rows": the background is a top-to-bottom gradient, so it is rebuilt row by row from the pixels
     # either side of the object; "down" also counts everything below the object's top edge as object.
-    "growth-strategy": ("assets/illustrations/web/growth-strategy-1920.webp", "assets/illustrations/web/growth-strategy-plate.webp", 16, 0.022),
-    "brand-strategy": ("assets/illustrations/web/brand-strategy-1920.webp", "assets/illustrations/web/brand-strategy-plate.webp", 14, 0.022),
-    "customer-market-research": ("assets/illustrations/web/customer-market-research-1920.webp", "assets/illustrations/web/customer-market-research-plate.webp", 16, 0.022),
-    "ai-strategy": ("assets/illustrations/web/ai-strategy-1920.webp", "assets/illustrations/web/ai-strategy-plate.webp", 30, 0.012, "down"),
     "chuk": ("assets/clients/chuk-plate-hero.webp", "assets/clients/chuk-plate-hero-plate.webp", 26, 0.012),
     "valuecent": ("assets/illustrations/web/case-valuecent-hero.webp", "assets/illustrations/web/case-valuecent-hero-plate.webp", 20, 0.03, "rows"),
 }

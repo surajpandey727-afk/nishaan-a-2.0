@@ -20,6 +20,8 @@
 <meta name="twitter:title" content="nishaan-a | Cross-Border Brand &amp; Growth Strategy Consulting">
 <meta name="twitter:description" content="Cultural and commercial understanding under one roof, for brands across India, the UK and beyond.">
 <link rel="icon" type="image/png" href="public/brand/home_ox_64.png">
+<script src="public/vendor/react-18.3.1.production.min.js"></script>
+<script src="public/vendor/react-dom-18.3.1.production.min.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -53,6 +55,11 @@ a:hover{color:#3E000C}
 [data-tilt]::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glare,rgba(255,255,255,.2)),transparent 62%);opacity:0;transition:opacity .5s ease}
 [data-tilt].is-tilt::after{opacity:1}
 [data-form-state="wait"] img{opacity:0}
+img[data-pic="missing"]{opacity:0!important}
+img[data-pic="back"]{animation:napic .4s ease both}
+@keyframes napic{from{opacity:0}}
+@media(max-width:600px){.na-org{font-size:12px;letter-spacing:.08em}}
+@media(min-width:761px){.na-org{white-space:nowrap;font-size:clamp(11px,1.12vw,15px);letter-spacing:.1em}}
 [data-fade-state="wait"] img{opacity:0}
 canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
@@ -78,7 +85,16 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 .na-tablist li>span:first-child{flex:none}
 .na-bul{flex:none;font-family:'Segoe UI Symbol','Cambria Math','STIX Two Math','Noto Sans Math','DejaVu Sans',sans-serif;font-size:1.5em;line-height:0.8;font-weight:400;color:#3E000C}
 .na-tabpanel[data-state="on"] .na-tablist li{opacity:1;transform:none;transition:opacity .5s ease calc(.18s + var(--d) * 70ms),transform .6s cubic-bezier(.22,1,.36,1) calc(.18s + var(--d) * 70ms)}
-@media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;border-radius:16px}.na-tab{min-height:58px;padding:12px 10px;font-size:clamp(14px,3.9vw,16px)}}
+/* Phones: the four tabs are a quadrant. No outline; on the grey ground a fine plus sign grows from the centre to three
+   quarters of the box each way, its tips fading out, and the selected pill floats inside its own quarter. */
+@media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:15px;padding:8px;border:0;border-radius:20px}
+.na-tabbar::before,.na-tabbar::after{content:"";position:absolute;pointer-events:none;--ln:rgba(62,0,12,0.34);--fade:transparent,var(--ln) 14%,var(--ln) 86%,transparent}
+.na-tabbar::before{left:50%;top:12.5%;height:75%;width:1px;margin-left:-.5px;background:linear-gradient(to bottom,var(--fade))}
+.na-tabbar::after{top:50%;left:12.5%;width:75%;height:1px;margin-top:-.5px;background:linear-gradient(to right,var(--fade))}
+.na-tab{min-height:80px;padding:12px 3px;font-size:clamp(12.5px,3.75vw,16px);line-height:1.3;letter-spacing:-.012em}}
+/* Desktop: the services sit in columns of three at most. An even number splits evenly; five go three and two. */
+@media(min-width:761px){.na-tablist{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,3),auto);grid-auto-columns:minmax(0,max-content);justify-content:start;column-gap:clamp(20px,2.4vw,36px)}.na-tablist li{font-size:clamp(16px,1.25vw,18px)}}
+@media(min-width:761px) and (max-width:1080px){.na-tablist{column-gap:56px}.na-tabline{max-width:none}}
 /* Rolling figures: each digit is a reel that spins up through 0-9 and settles on its value once the card is on screen. */
 .na-reel{display:block;height:1.5em;overflow:hidden}
 .na-strip{display:flex;flex-direction:column;transform:translateY(0);transition-property:transform;transition-timing-function:cubic-bezier(.12,.8,.18,1)}
@@ -213,7 +229,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div class="na-tabpanels">
 <sc-for list="{{ offers }}" as="k" hint-placeholder-count="4"><div id="{{ k.pid }}" role="tabpanel" aria-labelledby="{{ k.bid }}" aria-hidden="{{ k.hid }}" tabindex="{{ k.pti }}" class="na-tabpanel" data-state="{{ k.state }}" style="--x:{{ k.x }};grid-template-columns:{{ m.accCols }};gap:{{ m.accGap }}">
 <p class="na-tabline">{{ k.line }}</p>
-<ul role="list" class="na-tablist">
+<ul role="list" class="na-tablist" style="--rows:{{ k.rows }}">
 <sc-for list="{{ k.items }}" as="it" hint-placeholder-count="5"><li style="--d:{{ it.d }}"><span class="na-bul" aria-hidden="true">⊹</span><span>{{ it.t }}</span></li></sc-for>
 </ul>
 </div></sc-for>
@@ -252,10 +268,10 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 id="tst-h" data-rv="h" style="position:sticky;top:{{ m.tstTop }};margin:0 0 {{ tst.headMb }};font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20">Testimonials</h2>
 <div data-stack="" style="position:relative;margin-top:{{ tst.stackMt }}">
-<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><a data-stack-card="" href="{{ q.href }}" aria-label="{{ q.aria }}" style="position:sticky;top:{{ q.top }};display:flex;width:100%;aspect-ratio:16/7;min-height:{{ m.qMinH }};margin:{{ q.mt }} 0 {{ q.mb }};transform-origin:50% 0;border-radius:10px;background:{{ q.bg }};color:#F7EFEC;cursor:{{ q.cur }};text-decoration:none">
+<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><a data-stack-card="" href="{{ q.href }}" aria-label="{{ q.aria }}" style="position:sticky;top:{{ q.top }};display:flex;width:100%;aspect-ratio:16/7;min-height:{{ m.qMinH }};margin:{{ q.mt }} 0 {{ q.mb }};transform-origin:50% 0;border-radius:0;background:{{ q.bg }};color:#F7EFEC;cursor:{{ q.cur }};text-decoration:none">
 <figure style="margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,30px);padding:{{ m.qPad }};text-align:center">
 <blockquote style="margin:0"><p style="margin:0 auto;max-width:780px;font-size:{{ m.qFs }};line-height:1.25;font-weight:500;letter-spacing:-0.015em;text-wrap:balance">“{{ q.line }}”</p></blockquote>
-<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;letter-spacing:0.12em;text-transform:uppercase;text-wrap:balance"><span style="color:#F7EFEC;font-weight:700">{{ q.name }}</span><span style="color:rgba(247,239,236,0.68)">{{ q.role }}</span></figcaption>
+<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;letter-spacing:0.12em;text-transform:uppercase;text-wrap:balance"><span style="color:#F7EFEC;font-weight:700">{{ q.name }}</span><span style="color:rgba(247,239,236,0.86)">{{ q.role }}</span><span class="na-org" style="color:rgba(247,239,236,0.68)">{{ q.org }}</span></figcaption>
 </figure>
 </a></sc-for>
 <div aria-hidden="true" style="height:{{ m.qHold }}"></div>
@@ -339,7 +355,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 </div>
 </section>
-<div data-form="" data-plate="{{ cat.plate }}" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" sizes="(max-width: 1300px) 92vw, 1180px" alt="{{ cat.alt }}" fetchpriority="high" decoding="async"></div>
+<div data-form="" data-plate="{{ cat.plate }}" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" sizes="(max-width: 1300px) 92vw, 1180px" alt="{{ cat.alt }}" fetchpriority="high" decoding="async" style="object-fit:{{ cat.fit }}"></div>
 <section aria-label="In short" style="padding:clamp(40px,5vw,76px) 0 clamp(28px,3.4vw,52px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <p data-rv="b" style="margin:0;max-width:920px;font-size:clamp(26px,3.3vw,46px);line-height:1.16;font-weight:500;letter-spacing:-0.022em;color:#231F20;text-wrap:balance">{{ cat.line }}</p>
@@ -464,9 +480,9 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </section>
 </sc-if>
 <sc-if value="{{ cs.hasQuote }}" hint-placeholder-val="{{ false }}">
-<figure data-rv="r" data-rv-i="0" style="position:relative;margin:0;border-radius:10px;background:{{ cs.qBg }};color:{{ cs.qInk }};padding:clamp(44px,6vw,96px) clamp(24px,7vw,112px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,2.8vw,36px);text-align:center;overflow:hidden">
+<figure data-rv="r" data-rv-i="0" style="position:relative;margin:0;border-radius:0;background:{{ cs.qBg }};color:{{ cs.qInk }};padding:clamp(44px,6vw,96px) clamp(24px,7vw,112px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,2.8vw,36px);text-align:center;overflow:hidden">
 <blockquote style="margin:0"><p style="margin:0 auto;max-width:860px;font-size:clamp(19px,1.9vw,27px);line-height:1.45;font-weight:500;letter-spacing:-0.005em;text-wrap:pretty">“{{ cs.quote.text }}”</p></blockquote>
-<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;letter-spacing:0.12em;text-transform:uppercase"><span style="font-weight:700">{{ cs.quote.name }}</span><span style="opacity:0.72">{{ cs.quote.role }}</span></figcaption>
+<figcaption style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;letter-spacing:0.12em;text-transform:uppercase"><span style="font-weight:700">{{ cs.quote.name }}</span><span style="opacity:0.88">{{ cs.quote.role }}</span><span class="na-org" style="opacity:0.72">{{ cs.quote.org }}</span></figcaption>
 </figure>
 </sc-if>
 </div>
@@ -527,27 +543,28 @@ const OFFERS = [
   { n:'04', name:'AI Strategy & Adoption', line:'Where to use AI and how to make it part of everyday work.', list:'Implementation · Automation · Data & Analytics' },
 ];
 // Offering pages: same names, one-liners and services as the home tabs, plus artwork and related work.
-// Artwork: build_offers.py (the supplied images, colours untouched, enlarged to 8K with a srcset).
+// Artwork: build_offers.py (the supplied images, colours untouched, resized for a srcset). bg is each image's own flat
+// background; fit:'contain' keeps a tall symbol whole in the wide banner, where bg continues the picture unseen.
 const ART = {
-  'growth-strategy': { img:'assets/illustrations/web/growth-strategy-1920.webp 1920w, assets/illustrations/web/growth-strategy-3840.webp 3840w, assets/illustrations/web/growth-strategy-7680.webp 7680w', bg:'#055A3B', fx:'50%', fy:'48%',
-    alt:'An arrow rising from a stem whose crossbars widen towards the top, drawn in glowing white on deep green', cases:['chuk','posh-gosh'], plate:'assets/illustrations/web/growth-strategy-plate.webp' },
-  'brand-strategy': { img:'assets/illustrations/web/brand-strategy-1920.webp 1920w, assets/illustrations/web/brand-strategy-3840.webp 3840w, assets/illustrations/web/brand-strategy-7680.webp 7680w', bg:'#7D96F4', fx:'50%', fy:'50%',
-    alt:'Three corners of a triangle drawn around a single point, in soft white on periwinkle blue', cases:['valuecent','posh-gosh'], plate:'assets/illustrations/web/brand-strategy-plate.webp' },
-  'customer-market-research': { img:'assets/illustrations/web/customer-market-research-1920.webp 1920w, assets/illustrations/web/customer-market-research-3840.webp 3840w, assets/illustrations/web/customer-market-research-7680.webp 7680w', bg:'#FCAA3C', fx:'49%', fy:'48%',
-    alt:'An open eye drawn in glowing white on warm orange', cases:['chuk','valuecent','posh-gosh'], plate:'assets/illustrations/web/customer-market-research-plate.webp' },
-  'ai-strategy-adoption': { img:'assets/illustrations/web/ai-strategy-1920.webp 1920w, assets/illustrations/web/ai-strategy-3840.webp 3840w, assets/illustrations/web/ai-strategy-7680.webp 7680w', bg:'#04126E', fx:'50%', fy:'72%',
-    alt:'A glowing network of connected points rising like a landscape against a deep blue sky', cases:[], plate:'assets/illustrations/web/ai-strategy-plate.webp' },
+  'growth-strategy': { img:'assets/illustrations/web/growth-strategy-v2-1920.webp 1920w, assets/illustrations/web/growth-strategy-v2-3840.webp 3840w, assets/illustrations/web/growth-strategy-v2-6688.webp 6688w', bg:'#025438', fx:'50%', fy:'48%',
+    alt:'An arrow rising from a stem whose crossbars widen towards the top, drawn in soft glowing white on deep green', cases:['chuk','posh-gosh'], plate:'assets/illustrations/web/growth-strategy-v2-plate.webp' },
+  'brand-strategy': { img:'assets/illustrations/web/brand-strategy-v2-1920.webp 1920w, assets/illustrations/web/brand-strategy-v2-3840.webp 3840w, assets/illustrations/web/brand-strategy-v2-6688.webp 6688w', bg:'#8AA1F7', fx:'50%', fy:'50%',
+    alt:'Three corners of a triangle drawn around a single point, in soft white on periwinkle blue', cases:['valuecent','posh-gosh'], plate:'assets/illustrations/web/brand-strategy-v2-plate.webp' },
+  'customer-market-research': { img:'assets/illustrations/web/customer-market-research-v2-1920.webp 1920w, assets/illustrations/web/customer-market-research-v2-3840.webp 3840w, assets/illustrations/web/customer-market-research-v2-6688.webp 6688w', bg:'#FCA32B', fx:'50%', fy:'50%', fit:'contain',
+    alt:'A solid point inside two nested circles, all resting towards the same base, in soft glowing white on warm orange', cases:['chuk','valuecent','posh-gosh'], plate:'assets/illustrations/web/customer-market-research-v2-plate.webp' },
+  'ai-strategy-adoption': { img:'assets/illustrations/web/ai-strategy-v2-1920.webp 1920w, assets/illustrations/web/ai-strategy-v2-3840.webp 3840w, assets/illustrations/web/ai-strategy-v2-6688.webp 6688w', bg:'#060E20', fx:'50%', fy:'72%',
+    alt:'A network of connected points rising and falling like a landscape, in pale glowing blue on near-black navy', cases:[], plate:'assets/illustrations/web/ai-strategy-v2-plate.webp' },
 };
 const slugOf = name => name.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const CATS = OFFERS.map(o => { const slug = slugOf(o.name), a = ART[slug];
-  return { slug, n: o.n, name: o.name, line: o.line, services: o.list.split(' · '), img: a.img, bg: a.bg, ratio:'4/3', fx: a.fx, fy: a.fy, alt: a.alt, cases: a.cases, plate: a.plate }; });
+  return { slug, n: o.n, name: o.name, line: o.line, services: o.list.split(' · '), img: a.img, bg: a.bg, ratio:'4/3', fx: a.fx, fy: a.fy, alt: a.alt, fit: a.fit || 'cover', cases: a.cases, plate: a.plate }; });
 const CASES = [
   { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-hero.webp', thumbBg:'#FCBD33', fx:'50%', fy:'48%',
     hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33', plate:'assets/clients/chuk-plate-hero-plate.webp',
     alt:'Illustration of a CHUK three-compartment compostable tray, embossed with the CHUK logo and “100% compostable”, on a yellow background',
     metrics:[{v:'$284K → $714K',l:'B2C Revenue',count:true},{v:'Over 150%',l:'YoY Growth',count:true}],
     quote:{ text:'nishaan-a helped us shape our B2C strategy and put it into action. The result has been significant growth for CHUK in the segment. What I appreciate most is how proactive they are. They bring us ideas and directions for the brand and often go beyond what we expect.',
-      line:'nishaan-a helped us shape our B2C strategy and put it into action.', name:'Pranay Pasricha', role:'Brand and Marketing Head, Pakka (CHUK)' },
+      line:'nishaan-a helped us shape our B2C strategy and put it into action.', name:'Pranay Pasricha', role:'Brand and Marketing Head', org:'Pakka (CHUK)' },
     scope:['Customer Segmentation','Consumer Research','Pricing','Route-to-Market'],
     blocks:[
       {label:'Challenge', text:'PAKKA, India’s first manufacturing B Corp, wanted to move CHUK, its compostable tableware brand, toward a premium consumer position. Since its business ran primarily through restaurants and quick-service chains, with limited presence among households, the question was where consumer growth would come from.'},
@@ -558,7 +575,7 @@ const CASES = [
     alt:'A dotted globe on a deep blue field, with corridors arcing from India to offices in the UK, Netherlands, US and UAE and lighter routes reaching markets worldwide',
     metrics:[],
     quote:{ text:'nishaan-a repositioned Valuecent and defined a category we can credibly own. Where one of our ideas would not hold up, they said so and offered a stronger option. Their challenge gave us a position that sets us apart. Working with them has been a great experience, and I would recommend nishaan-a to any firm that wants an honest read on where it stands and where it could go next.',
-      line:'nishaan-a repositioned Valuecent and defined a category we can credibly own.', name:'Neha Chaturvedi', role:'Founder and Director, Valuecent Group' },
+      line:'nishaan-a repositioned Valuecent and defined a category we can credibly own.', name:'Neha Chaturvedi', role:'Founder and Director', org:'Valuecent Group' },
     scope:['Repositioning','Competitor Analysis','Business Advisory'],
     blocks:[
       {label:'Challenge', text:'Valuecent Consultancy, a cross-border professional services firm with owned offices in the UK, US, UAE, and Netherlands, nearly 400 corporate clients, and a ~98% retention rate, wanted to build an institutional identity independent of its founder. But the market read the business as a bookkeeping or accounting outsourcing platform, because it described itself in the language of a vendor rather than the work it actually ran.'},
@@ -586,7 +603,7 @@ const LEGAL = {"privacy": {"title": "Privacy Policy", "blocks": [["p", "Last upd
 const ENDORSEMENTS = [
   { from:'chuk' },
   { from:'valuecent' },
-  { line:'Their work is precise and keeps business and creative moving in tandem.', name:'Pradeep Kumar', role:'Senior Creative Director (McCann Erickson, MullenLowe Lintas, Ogilvy, Leo Burnett)' },
+  { line:'Their work is precise and keeps business and creative moving in tandem.', name:'Pradeep Kumar', role:'Senior Creative Director', org:'McCann\u00A0Erickson, MullenLowe\u00A0Lintas, Ogilvy, Leo\u00A0Burnett' },
 ];
 const LOGO_W = [120, 84, 150, 64, 132, 96, 164, 76];
 const ALIAS = { 'what-we-do':'how-we-can-help', 'case-studies':'clients' };
@@ -720,7 +737,7 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this._onScroll, { passive:true });
     this._onScroll();
     this._scanReveal();
-    this._formScan(); this._fadeScan();
+    this._picScan(); this._formScan(); this._fadeScan();
     this._globeScan();
     this._rollScan();
     this._carStart();
@@ -728,6 +745,10 @@ class Component extends DCLogic {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._tabPaint());
     this._initTilt();
     this._initParticles();
+    this._picWake = () => { if (!document.hidden) this._picNudge(); };
+    ['online', 'pageshow', 'focus'].forEach(t => window.addEventListener(t, this._picWake));
+    document.addEventListener('visibilitychange', this._picWake);
+    this._warmT = setTimeout(() => this._warm(), 1800);
   }
 
   // Carousel (cases with slides): one image fills the frame; every 3.5s the next one slides in from the right
@@ -791,7 +812,7 @@ class Component extends DCLogic {
     }
     const W = bar.clientWidth, H = bar.clientHeight, bl = bar.clientLeft, bt = bar.clientTop;
     const l = t.offsetLeft, tp = t.offsetTop, r = W - l - t.offsetWidth, btm = H - tp - t.offsetHeight;
-    const clip = 'inset(' + tp + 'px ' + r + 'px ' + btm + 'px ' + l + 'px round 13px)';
+    const clip = 'inset(' + tp + 'px ' + r + 'px ' + btm + 'px ' + l + 'px round ' + (getComputedStyle(t).borderTopLeftRadius || '0px') + ')';
     if (pill.style.clipPath === clip) return;
     if (!this._tabPlaced) { pill.style.transition = 'none'; pill.style.clipPath = clip; void pill.offsetWidth; pill.style.transition = ''; this._tabPlaced = true; }
     else pill.style.clipPath = clip;
@@ -821,65 +842,136 @@ class Component extends DCLogic {
     if (!cs.length) return;
     if (!this._globeLoad) this._globeLoad = new Promise((res, rej) => {
       const el = document.createElement('script');
-      el.src = 'assets/illustrations/valuecent-globe.js?v=2'; el.async = true;
+      el.src = 'assets/illustrations/valuecent-globe.js?v=3' + (this._globeN ? '&again=' + this._globeN : ''); el.async = true;
       el.onload = res; el.onerror = rej; document.head.appendChild(el);
     });
-    this._globeLoad.then(() => { if (window.NAGlobe) cs.forEach(c => { if (c.isConnected) window.NAGlobe.mount(c); }); }, () => { this._globeLoad = null; });
+    this._globeLoad.then(() => { if (window.NAGlobe) cs.forEach(c => { if (c.isConnected) window.NAGlobe.mount(c); }); }, () => { if (!this._globeLoad) return; this._globeLoad = null; this._globeN = (this._globeN || 0) + 1; if (this._globeN < 6) setTimeout(() => { if (!this._gone) this._globeScan(); }, 1000 * this._globeN * this._globeN); });
   }
 
-  // Page illustrations form once: wait until the image has decoded and is on screen, reveal it from its
-  // origin, then leave the finished image still. Keyed by image src, so a new
-  // case/offering (link, back/forward, refresh or direct URL) replays it and ordinary re-renders never do.
-  // Reduced motion, a failed image or a slow network all fall through to the finished state.
+  // ---- Pictures always arrive. A file that fails to load, or is still missing 8s after it was needed, is asked for
+  // again under a fresh address (so a bad copy is never reused), a little later each time and for as long as the
+  // page is open; coming back online or back to the tab tries at once. From the second try the smallest size will
+  // do. Until it lands the picture is invisible on its own background colour, never a broken-image icon.
+  _picKey(im) { return (im.getAttribute('srcset') || im.getAttribute('src') || '').replace(/\?again=\d+/g, ''); }
+  _picOk(im) {
+    const cur = im.currentSrc || '';
+    return !!cur && !cur.startsWith('data:') && im.complete && im.naturalWidth > 1 && (im.getAttribute('srcset') || im.getAttribute('src') || '').includes(cur.split('/').pop());
+  }
+  _picAgain(key, n) { return (n > 1 && key.includes(',') ? key.split(',')[0].trim().split(' ')[0] : key).replace(/(\.(?:webp|jpe?g|png))/g, '$1?again=' + n); }
+  _picScan() {
+    document.querySelectorAll('img').forEach(im => {
+      const key = this._picKey(im);
+      if (!key || key.startsWith('data:') || key.includes('{{') || im._pk === key) return;
+      clearTimeout(im._pt); im._pk = key; im._pn = 0; im._pt = 0; im.removeAttribute('data-pic');
+      if (!im._pw) {
+        im._pw = true;
+        im.addEventListener('load', () => {
+          if (!this._picOk(im)) return;
+          clearTimeout(im._pt); im._pt = 0;
+          if (im.getAttribute('data-pic') === 'missing') im.setAttribute('data-pic', 'back');
+        });
+        im.addEventListener('error', () => { im.setAttribute('data-pic', 'missing'); this._picLater(im, 300); });
+      }
+      if (this._picOk(im)) return;
+      if (!window.IntersectionObserver) return this._picLater(im, 8000);
+      if (!this._picIO) this._picIO = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        this._picIO.unobserve(e.target); if (!e.target._pt && !this._picOk(e.target)) this._picLater(e.target, 8000);
+      }), { rootMargin: '300px' });
+      this._picIO.unobserve(im); this._picIO.observe(im);
+    });
+  }
+  _picLater(im, ms) { clearTimeout(im._pt); im._pt = setTimeout(() => this._picTry(im), ms); }
+  _picTry(im) {
+    im._pt = 0;
+    if (this._gone || !im.isConnected || this._picOk(im)) return;
+    if (navigator.onLine === false) return this._picLater(im, 2000);
+    const key = im._pk, n = ++im._pn, url = this._picAgain(key, n), probe = new Image();
+    if (im.sizes) probe.sizes = im.sizes;
+    const mine = () => im._pk === key && im._pn === n && im.isConnected && !this._picOk(im);
+    probe.onload = () => { if (!mine()) return; clearTimeout(im._pt); im._pt = 0; im.setAttribute(im.hasAttribute('srcset') ? 'srcset' : 'src', url); };
+    probe.onerror = () => { if (mine()) this._picLater(im, [600, 1500, 3000, 6000][n - 1] || 12000); };
+    this._picLater(im, 20000);                 // a try that neither lands nor fails is itself replaced
+    if (im.hasAttribute('srcset')) probe.srcset = url; else probe.src = url;
+  }
+  _picNudge() { document.querySelectorAll('img').forEach(im => { if (im._pt && !this._picOk(im)) { clearTimeout(im._pt); this._picTry(im); } }); }
+  // One image on its own (a plate, the hero mark), with the same patience: resolves when it lands, gives up after `tries`.
+  _picGet(url, tries = 4) {
+    return new Promise((res, rej) => {
+      let n = 0;
+      const go = () => { const im = new Image(); im.decoding = 'async'; im.onload = () => res(im); im.onerror = () => { if (this._gone || ++n >= tries) return rej(new Error(url)); setTimeout(go, [300, 900, 2500][n - 1] || 6000); }; im.src = n ? url + '?again=' + n : url; };
+      go();
+    });
+  }
+  // decode() can stay pending on some browsers; never wait on it for more than a moment.
+  _decoded(im) { return Promise.race([(im.decode ? im.decode() : Promise.resolve()).catch(() => {}), new Promise(r => setTimeout(r, 600))]); }
+  // Once the first screen has settled, quietly fetch the pictures of the other pages (two at a time, lowest priority)
+  // so they are already here when a visitor opens one. Skipped on data-saver and very slow connections.
+  _warm() {
+    const net = navigator.connection || {}; if (this._gone || net.saveData || /2g/.test(net.effectiveType || '')) return;
+    const list = [
+      ...CASES.map(c => ({ srcset: c.img })), ...CASES.map(c => ({ srcset: c.hero })),
+      ...CATS.map(c => ({ srcset: c.img, sizes: '(max-width: 860px) 90vw, 560px' })),
+      ...CASES.concat(CATS).filter(c => c.plate).map(c => ({ srcset: c.plate })) ];
+    this._warmed = [];
+    const next = () => {
+      const it = list.shift(); if (!it || this._gone) return;
+      const im = new Image(); if ('fetchPriority' in im) im.fetchPriority = 'low';
+      im.onload = im.onerror = next; if (it.sizes) im.sizes = it.sizes; im.srcset = it.srcset; this._warmed.push(im);
+    };
+    next(); next();
+  }
+
   // Grain forming (CHUK's and Valuecent's case heroes, the How We Can Help illustrations): the first time a
-  // [data-form] frame is on screen in a visit, its object (the plate, the globe, the symbol) gathers out of a
-  // flowing mass of grains in its own colours, the way the hero logo forms but easing in with no overshoot, and
-  // is whole by 1.3s. The background is the real image the whole time and never moves: a "plate" (the picture
-  // with the object painted out, alpha = the object's footprint, made by assets/illustrations/build_plates.py)
-  // hides only the object, and each cell a grain lands on lifts the plate there, so the real object shows
-  // through underneath. When the last grain lands the plate is gone and the overlay is simply removed: nothing
-  // is swapped or crossfaded, so there is no blink. Once per screen per visit; reduced motion, a missing plate
-  // or a 4s load stall shows the picture as it is.
+  // [data-form] frame is on screen in a visit, its object (the plate, the globe, the symbol) rises out of the bottom
+  // edge as a stream of grains in its own colours and builds from its base to its top, easing in with no overshoot,
+  // whole by 1.3s. Every grain travels one way: up. The background is the real image the whole time and never moves:
+  // a "plate" (the picture with the object painted out, alpha = the object's footprint, made by
+  // assets/illustrations/build_plates.py) hides only the object, and each cell a grain lands on lifts the plate
+  // there, so the real object shows through underneath. When the last grain lands the plate is gone and the overlay
+  // is simply removed: nothing is swapped or crossfaded, so there is no blink. Once per screen per visit.
+  // The picture always wins: once it has loaded it waits at most 1.2s for its plate, the overlay is taken away on a
+  // timer even if the animation is starved, and any error, or reduced motion, shows it as it is.
   _formScan() {
     document.querySelectorAll('[data-form-state]:not([data-form])').forEach(el => { this._formStop(el); el._fk = null; });
     const formed = this._formed || (this._formed = new Set());
     document.querySelectorAll('[data-form]').forEach(el => {
       const img = el.querySelector('img'), pu = el.getAttribute('data-plate'); if (!img) return;
-      const key = (location.hash || '#/') + '|' + (img.getAttribute('srcset') || img.getAttribute('src'));   // once per screen
+      const key = (location.hash || '#/') + '|' + this._picKey(img);   // once per screen
       if (el._fk === key) return;
       this._formStop(el); el._fk = key;
       if (!pu || formed.has(key) || this._reduce || !window.IntersectionObserver) return;
       el.setAttribute('data-form-state', 'wait');
-      const plate = new Image(); plate.decoding = 'async'; plate.src = pu;
-      let seen = false, imgOk = false, plateOk = false, done = false;
+      let seen = false, imgOk = false, plate = null, done = false;
+      const mine = () => !done && el._fk === key;
+      const bail = () => { if (!mine()) return; done = true; this._formStop(el); };
       const go = () => {
-        if (done || !seen || !imgOk || !plateOk || el._fk !== key) return;
+        if (!mine() || !seen || !imgOk) return;
+        if (!plate) { clearTimeout(el._ft); el._ft = setTimeout(bail, 1200); return; }
         done = true; clearTimeout(el._ft); formed.add(key);
-        if (!this._grainForm(el, img, plate)) this._formStop(el);
+        let ok = false; try { ok = this._grainForm(el, img, plate); } catch (e) { ok = false; }
+        if (!ok) this._formStop(el);
       };
-      const bail = () => { if (done || el._fk !== key) return; done = true; this._formStop(el); };
-      const whenReady = (im, set) => {
-        if (im.complete && im.naturalWidth > 1) { set(); return; }
-        im.addEventListener('load', () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { set(); go(); }); }, { once: true });
-        im.addEventListener('error', bail, { once: true });
-      };
-      whenReady(img, () => { imgOk = true; }); whenReady(plate, () => { plateOk = true; });
-      el._fo = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        seen = true; el._fo.disconnect(); el._fo = null;
-        el._ft = setTimeout(bail, 4000); go();
+      const landed = () => { if (!mine() || !this._picOk(img)) return; img.removeEventListener('load', landed); this._decoded(img).then(() => { imgOk = true; go(); }); };
+      el._fl = () => img.removeEventListener('load', landed);
+      img.addEventListener('load', landed); landed();
+      this._picGet(pu, 3).then(p => { plate = p; go(); }, bail);
+      el._fo = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        seen = true; if (el._fo) { el._fo.disconnect(); el._fo = null; } go();
       }, { threshold: 0.15 });
       el._fo.observe(el);
     });
   }
-  // Posh Gosh's first image settles in once per screen per visit: it fades up out of a soft blur (0.6s) while
-  // easing down from a slight zoom (0.9s, expo-out), like a lens finding focus. Waits for the image to decode and be on screen; reduced motion or a stall skips it.
+  // Posh Gosh's first image settles in once per screen per visit: it fades up out of a soft blur (0.3s) while
+  // easing down from a slight zoom (0.4s, expo-out), like a lens finding focus. Waits for the image to decode and
+  // be on screen; reduced motion skips it.
   _fadeScan() {
     const formed = this._formed || (this._formed = new Set());
     document.querySelectorAll('[data-fade-state]:not([data-fade])').forEach(el => this._fadeStop(el));
     document.querySelectorAll('[data-fade]').forEach(el => {
       const img = el.querySelector('img'); if (!img) return;
-      const key = 'fade|' + (location.hash || '#/') + '|' + (img.getAttribute('srcset') || img.getAttribute('src'));
+      const key = 'fade|' + (location.hash || '#/') + '|' + this._picKey(img);
       if (el._dk === key) return;
       this._fadeStop(el); el._dk = key;
       if (formed.has(key) || this._reduce || !img.animate || !window.IntersectionObserver) return;
@@ -889,17 +981,15 @@ class Component extends DCLogic {
         if (done || !seen || !ready || el._dk !== key) return;
         done = true; clearTimeout(el._dt); formed.add(key);
         el.setAttribute('data-fade-state', 'run');
-        const fade = img.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)' });
-        const settle = img.animate([{ transform: 'translateX(0) scale(1.06)' }, { transform: 'translateX(0) scale(1)' }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' });
+        const fade = img.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)' });
+        const settle = img.animate([{ transform: 'translateX(0) scale(1.06)' }, { transform: 'translateX(0) scale(1)' }], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' });
         el._da = [fade, settle];
         settle.finished.then(() => { if (el._dk === key) el.removeAttribute('data-fade-state'); }, () => {});
       };
-      const isReal = () => img.currentSrc && !img.currentSrc.startsWith('data:') && img.complete && img.naturalWidth > 1;
-      if (isReal()) ready = true;
-      else img.addEventListener('load', function onL() { if (!isReal()) return; img.removeEventListener('load', onL); (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { ready = true; go(); }); });
-      el._do = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen = true; el._do.disconnect(); el._do = null; go(); } }, { threshold: 0.15 });
+      const landed = () => { if (done || el._dk !== key || !this._picOk(img)) return; img.removeEventListener('load', landed); this._decoded(img).then(() => { ready = true; go(); }); };
+      img.addEventListener('load', landed); landed();
+      el._do = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen = true; if (el._do) { el._do.disconnect(); el._do = null; } go(); } }, { threshold: 0.15 });
       el._do.observe(el);
-      el._dt = setTimeout(() => { if (!done && el._dk === key) { done = true; this._fadeStop(el); } }, 4000);
     });
   }
   _fadeStop(el) {
@@ -909,7 +999,7 @@ class Component extends DCLogic {
   }
   _formStop(el) {
     if (el._fo) { el._fo.disconnect(); el._fo = null; }
-    clearTimeout(el._ft); cancelAnimationFrame(el._fr);
+    clearTimeout(el._ft); cancelAnimationFrame(el._fr); if (el._fl) { el._fl(); el._fl = null; }
     if (el._fc) { el._fc.remove(); el._fc = null; }
     el.removeAttribute('data-form-state');
   }
@@ -946,16 +1036,15 @@ class Component extends DCLogic {
     const gc = document.createElement('canvas'); gc.width = W; gc.height = H;
     const gctx = gc.getContext('2d'), frame = gctx.createImageData(W, H), buf = new Uint32Array(frame.data.buffer);
     const n = ids.length, sx = new Float32Array(n), sy = new Float32Array(n), lag = new Float32Array(n), ph = new Float32Array(n), left = new Uint8Array(n).fill(1);
-    const fx = (parseFloat(el.getAttribute('data-fx')) || 50) / 100 * W, fy = (parseFloat(el.getAttribute('data-fy')) || 50) / 100 * H;
-    const reach = Math.hypot(Math.max(fx, W - fx), Math.max(fy, H - fy)) || 1;
-    // Start as the object drawn out into long, folded sheets of grain (a few slow waves plus a little scatter).
-    const p1 = Math.random() * 6.283, p2 = Math.random() * 6.283, p3 = Math.random() * 6.283, p4 = Math.random() * 6.283;
-    const AX = W * 0.42, AY = H * 0.5, JX = W * 0.05, JY = H * 0.06;
+    // Every grain starts below the bottom edge, under its own place (long slow folds bend the stream, a little scatter
+    // softens it), and rises. The base of the object fills first, its top last.
+    let top = H, base = 0; for (const i of ids) { const y = ((i / cw) | 0) * cell; if (y < top) top = y; if (y > base) base = y; }
+    const p1 = Math.random() * 6.283, p2 = Math.random() * 6.283, span = Math.max(1, base - top);
     for (let k = 0; k < n; k++) {
-      const i = ids[k], tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
-      sx[k] = tx + AX * (0.6 * Math.sin(ty / H * 5.2 + p1) + 0.4 * Math.sin((tx + ty) / W * 3.1 + p2)) + (Math.random() - 0.5) * 2 * JX;
-      sy[k] = ty + AY * (0.6 * Math.cos(tx / W * 4.3 + p3) + 0.4 * Math.sin((tx - ty) / H * 2.7 + p4)) + (Math.random() - 0.5) * 2 * JY;
-      lag[k] = 0.4 * (0.55 * Math.random() + 0.45 * Math.hypot(tx - fx, ty - fy) / reach); ph[k] = Math.random() * 6.283;
+      const i = ids[k], tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell, up = (base - ty) / span;
+      sx[k] = tx + W * 0.07 * Math.sin(ty / H * 4.6 + p1) + W * 0.04 * Math.sin(tx / W * 7 + p2) + (Math.random() - 0.5) * W * 0.05;
+      sy[k] = H + cell + (0.04 + 0.3 * Math.random()) * H;
+      lag[k] = 0.4 * (0.72 * up + 0.28 * Math.random()); ph[k] = Math.random() * 6.283;
     }
     const g = Math.max(1, cell - 1), amp = Math.min(36, W * 0.03), TRAVEL = 0.9;
     const block = (x, y, v) => {
@@ -971,9 +1060,9 @@ class Component extends DCLogic {
         const i = ids[k], tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
         const t = Math.min(1, Math.max(0, (sec - lag[k]) / TRAVEL));
         if (t >= 1) { left[k] = 0; still--; hd.data[i * 4 + 3] = 0; landed = true; continue; }
-        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, a = (1 - e) * amp;   // ease in-out, no overshoot
+        const e = 1 - Math.pow(1 - t, 2.4), a = (1 - e) * amp;   // a rise that slows into place, no overshoot
         block(sx[k] + (tx - sx[k]) * e + Math.sin(ph[k] + wob + ty * 0.012) * a,
-              sy[k] + (ty - sy[k]) * e + Math.cos(ph[k] * 1.6 + wob * 0.8 + tx * 0.01) * a, col[i]);
+              sy[k] + (ty - sy[k]) * e, col[i]);
       }
       if (landed) hctx.putImageData(hd, 0, 0);
       gctx.putImageData(frame, 0, 0);
@@ -986,7 +1075,7 @@ class Component extends DCLogic {
     const step = (now) => {
       if (el._fc !== c) return;
       if (!t0) t0 = now;
-      paint((now - t0) / 1000);
+      try { paint((now - t0) / 1000); } catch (e) { this._formStop(el); return; }
       if (still > 0) { el._fr = requestAnimationFrame(step); return; }
       this._formStop(el);                      // the plate is all lifted: the overlay is empty, take it away
     };
@@ -994,6 +1083,7 @@ class Component extends DCLogic {
     el.appendChild(c); el._fc = c;
     el.setAttribute('data-form-state', 'run');
     el._fr = requestAnimationFrame(step);
+    el._ft = setTimeout(() => { if (el._fc === c) this._formStop(el); }, 2600);   // starved of frames: show the picture
     return true;
   }
 
@@ -1055,7 +1145,7 @@ class Component extends DCLogic {
   componentDidUpdate(prev) {
     if (this._navWas !== this.state.navOpen) { const was = !!this._navWas; this._navWas = this.state.navOpen; this._syncNav(was); }
     this._scanReveal();
-    this._formScan(); this._fadeScan();
+    this._picScan(); this._formScan(); this._fadeScan();
     this._globeScan();
     this._rollScan();
     this._tabPaint();
@@ -1146,8 +1236,9 @@ class Component extends DCLogic {
     const stop = () => { this._live = false; if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; } if (this._settled) { parts = []; mask = comp = mctx = cctx = null; } };
     this._stopParticles = stop;
     if (this._reduce) { this._settled = true; this.setState({ marked: true }); return; }
+    let tries = 0;
     img.onload = () => { build(); start(); };
-    if (img.complete && img.naturalWidth) { build(); start(); }
+    img.onerror = () => { if (this._gone || this._settled) return; if (++tries > 4) { this._settled = true; this.setState({ marked: true }); return; } setTimeout(() => { img.src = 'public/brand/logo_ivory_crop.webp?again=' + tries; }, 300 * tries * tries); };
     img.src = 'public/brand/logo_ivory_crop.webp';
     this._vis = new IntersectionObserver(([e]) => { e.isIntersecting ? start() : stop(); }, { threshold: 0 });
     const landing = document.getElementById('landing'); if (landing) this._vis.observe(landing);
@@ -1169,6 +1260,10 @@ class Component extends DCLogic {
     [this._rio, this._vis, this._fro, this._fio, this._ro, this._tabRO].forEach(o => o && o.disconnect());
     document.querySelectorAll('[data-form],[data-form-state]').forEach(el => this._formStop(el));
     document.querySelectorAll('[data-fade],[data-fade-state]').forEach(el => this._fadeStop(el));
+    clearTimeout(this._warmT); if (this._picIO) this._picIO.disconnect(); this._gone = true;
+    ['online', 'pageshow', 'focus'].forEach(t => window.removeEventListener(t, this._picWake));
+    document.removeEventListener('visibilitychange', this._picWake);
+    document.querySelectorAll('img').forEach(im => clearTimeout(im._pt));
     if (this._retry) cancelAnimationFrame(this._retry);
     if (this._tickRaf) cancelAnimationFrame(this._tickRaf);
     if (this._doneT) clearTimeout(this._doneT);
@@ -1256,12 +1351,12 @@ class Component extends DCLogic {
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
       hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.plate ? '' : undefined, plate: c.plate,
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
-      hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', ruleTop: c.quote ? 'clamp(30px,3.4vw,48px)' : '0', qInk: inkOn(c.heroBg || '#3E000C'),
+      hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'', org:'' }, qBg: c.heroBg || '#3E000C', ruleTop: c.quote ? 'clamp(30px,3.4vw,48px)' : '0', qInk: inkOn(c.heroBg || '#3E000C'),
       metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ': ' + m.l : m.v, inl: ': ' + m.l, lDisp: m.inline ? 'none' : 'block', vMar: m.inline ? '-0.15em 0' : '-0.32em 0 -0.15em', lHid: m.inline ? 'true' : undefined })) }));
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
     const helpTab = s.helpTab;
     const offers = OFFERS.map((o, i) => { const on = helpTab === i; return { ...o, i0: i,
-      items: o.list.split(' · ').map((t, j) => ({ t, d: j })),
+      items: o.list.split(' · ').map((t, j) => ({ t, d: j })), rows: (n => n <= 3 ? n : Math.ceil(n / 2))(o.list.split(' · ').length),
       bid: 'offer-t-' + i, pid: 'offer-p-' + i, sel: on ? 'true' : 'false', ti: on ? '0' : '-1', pti: on ? '0' : undefined,
       hid: on ? undefined : 'true', state: on ? 'on' : 'off', x: on ? '0px' : (i < helpTab ? '-56px' : '56px'),
       pick: (e) => { if (this.state.helpTab === i) return; this.setState({ helpTab: i }); this._burst(e.currentTarget); } }; });
@@ -1308,16 +1403,16 @@ class Component extends DCLogic {
         sc: cur ? 'translateX(0)' : prev ? 'translateX(' + (50 * dir) + '%)' : 'translateX(' + (-50 * dir) + '%)',
         tr: cur || prev ? SLIDE_T : 'none', itr: cur || prev ? SLIDE_T : 'none',
         load: j ? 'lazy' : 'eager', fade: j ? undefined : '', go: () => this._slideTo(j) }; }) };
-    // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall).
+    // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall, 304px on phones).
     const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;
     const clampN = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
     const inner = Math.min(1180, Math.min(1300, vw) - 2 * clampN(20, vw * 0.04, 40)) - 2 * clampN(24, vw * 0.06, 80);
-    const qH = Math.max(260, Math.round(inner * 7 / 16));
+    const qMin = narrow ? 304 : 260, qH = Math.max(qMin, Math.round(inner * 7 / 16));
     const qBg = ['#3E000C', '#4A0815', '#330009'];
     const quotes = ENDORSEMENTS.map((q, i, all) => { const c = q.from ? CASES.find(x => x.slug === q.from).quote : q;
       const step = narrow ? 12 : 16, lift = Math.round(qH / 2 + step * (all.length - 1) / 2);
       const to = q.from ? CASES.find(x => x.slug === q.from) : null;
-      return { line: c.line, name: c.name, role: c.role, bg: qBg[i % qBg.length],
+      return { line: c.line, name: c.name, role: c.role, org: c.org, bg: qBg[i % qBg.length],
         href: to ? caseHref(to) : undefined, cur: to ? 'pointer' : 'default', aria: to ? c.name + ' on ' + to.name + ': ' + c.line + ' Open the ' + to.name + ' case' : undefined,
         top: 'max(' + ((narrow ? 136 : 172) + i * step) + 'px, calc(50vh - ' + lift + 'px + ' + (i * step) + 'px))',
         mt: i ? (narrow ? '22vh' : '26vh') : '0', mb: ((all.length - 1 - i) * step) + 'px' }; });
@@ -1364,14 +1459,14 @@ class Component extends DCLogic {
         titleFs: narrow ? 'clamp(20px,5.4vw,28px)' : 'clamp(24px,2.8vw,36px)',
         bGap: narrow ? 'clamp(30px,7vw,40px)' : 'clamp(36px,3.4vw,52px)',
         qTop: narrow ? 'clamp(18px,4vw,26px)' : 'clamp(20px,2.4vw,36px)',
-        qPad: narrow ? '36px 24px' : 'clamp(48px,6vw,88px) clamp(48px,8vw,128px)', qMinH: '260px', tstTop: narrow ? '76px' : '92px', qHold: narrow ? '22vh' : '26vh',
+        qPad: narrow ? '36px 24px' : 'clamp(48px,6vw,88px) clamp(48px,8vw,128px)', qMinH: qMin + 'px', tstTop: narrow ? '76px' : '92px', qHold: narrow ? '22vh' : '26vh',
         qFs: narrow ? 'clamp(20px,5.4vw,24px)' : 'clamp(24px,2.6vw,36px)',
         gridCols: narrow ? '1fr' : 'repeat(auto-fit,minmax(min(220px,100%),1fr))',
         gridGap: narrow ? 'clamp(10px,2vw,16px)' : 'clamp(14px,1.6vw,22px)',
         cardPad: narrow ? 'clamp(18px,4vw,26px) clamp(16px,4vw,22px)' : 'clamp(24px,2.6vw,32px) clamp(22px,2.4vw,30px)',
         cardMinH: narrow ? 'unset' : 'clamp(100px,10vw,120px)', cardOvf: narrow ? 'visible' : 'hidden',
         scopeGap: narrow ? '8px' : '10px',
-        accCols: s.w <= 760 ? '1fr' : 'minmax(0,5fr) minmax(0,6fr)', accGap: s.w <= 760 ? '20px' : 'clamp(32px,5vw,80px)',
+        accCols: s.w <= 1080 ? '1fr' : 'minmax(0,3fr) minmax(0,5fr)', accGap: s.w <= 1080 ? '20px' : 'clamp(24px,3.4vw,48px)',
         accPad: narrow ? '0 clamp(14px,3.5vw,20px) clamp(30px,7vw,40px)' : '0 clamp(20px,3vw,40px) clamp(36px,4vw,56px)',
         pillPad: narrow ? '6.25px 13.75px' : '8.75px 16.25px', pillFs: 'clamp(13.75px,1.125vw,15.875px)', pillWs: narrow ? 'normal' : 'nowrap',
         labelFs: narrow ? 'clamp(13px,3.5vw,15px)' : 'clamp(13px,1.1vw,15px)',

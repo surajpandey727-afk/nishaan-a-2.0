@@ -164,11 +164,12 @@
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
       if (!started) {
         if (host && host.hasAttribute('data-form-state')) return loop();   // let the still finish forming first
-        started = true; canvas.style.opacity = '1'; dt = 0;
+        started = true; dt = 0;
       }
       t += dt;
       for (var i = 0; i < launches.length; i++) launches[i].age += dt;
-      var iz = frame(t);
+      var iz;
+      try { iz = frame(t); canvas.style.opacity = '1'; } catch (e) { canvas.style.opacity = '0'; return stop(); }   // never cover the still with a bad frame
       nextLaunch -= dt;
       if (nextLaunch <= 0 && iz > 0.1 && launches.length < 5) {
         var busy = launches.map(function (l) { return l.i; }), free = [];
@@ -180,7 +181,7 @@
     }
     function loop() { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(tick); }
     function pause() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; }
-    var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) loop(); else pause(); }) : null;
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; if (onScreen) loop(); else pause(); }) : null;
     var ro = window.ResizeObserver ? new ResizeObserver(function () { size(); if (started) frame(t); }) : null;
     function onVis() { if (document.hidden) pause(); else loop(); }
     function stop() { pause(); if (io) io.disconnect(); if (ro) ro.disconnect(); document.removeEventListener('visibilitychange', onVis); canvas._globeOn = false; }

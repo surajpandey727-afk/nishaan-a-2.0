@@ -31,6 +31,14 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (fail-safe pictures, new artwork, quadrant, testimonials)
+- Pictures: every image is retried under a fresh address until it lands (`_picScan`), stays invisible on its own colour until then, and is retried at once on reconnect or return to the tab. Other pages' pictures are fetched quietly after the first screen. Plates, the globe script and the hero mark retry too; no animation can hide a picture that has loaded.
+- React is served from `public/vendor/` (same files and hashes as before); unpkg is now only the fallback.
+- How We Can Help artwork replaced with the 2026-12-29 set (`<name>-v2-*`, `build_offers.py`; vectors in `offers-src/2026-12-29/`).
+- Grain forming runs one way: up from the bottom edge, base first, whole by about 1.3s. The hero logo is unchanged.
+- Home tabs: on phones a quadrant with a centred plus at 3/4 length and no outline; on desktop the services sit in balanced columns, three at most.
+- Testimonials: square corners; name, role and company on separate lines. Posh Gosh reveal 0.4s in all.
+
 ### Sync 2026-12-18 (Posh Gosh reveal)
 - Posh Gosh first image: the radial reveal is replaced by a 0.9s settle: fades up out of a soft blur (0.6s) while easing down from a 6% zoom (expo-out); once per screen per visit
 
