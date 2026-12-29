@@ -156,7 +156,7 @@
       return ip[2];
     }
 
-    var HOLD = 1, RAMP = 1.4, shown = 0;             // seconds: stand still while fading in over the still, then ease into the turn
+    var RAMP = 0.6, shown = 0;                       // seconds to ease from standing (matching the still) to full speed
     var t = 0, last = 0, raf = 0, onScreen = true, started = false, nextLaunch = 1.2;
     var host = canvas.parentElement;
     function tick(now) {
@@ -164,10 +164,12 @@
       if (!canvas.isConnected) return stop();
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
       if (!started) {
-        if (host && host.hasAttribute('data-form-state')) return loop();   // let the still finish forming first
+        var fs = host && host.getAttribute('data-form-state');
+        if (fs === 'wait' || fs === 'run') return loop();   // until the last grain lands
+        if (fs === 'melt') canvas.style.transition = 'none';   // the grains cover it: be there at once, turning as they clear
         started = true; dt = 0;
       }
-      shown += dt; var go = Math.min(1, Math.max(0, (shown - HOLD) / RAMP)); dt *= go * go * (3 - 2 * go);   // a turning globe over a still one shows double
+      shown += dt; var go = Math.min(1, shown / RAMP); dt *= go * go * (3 - 2 * go);   // hardly moves while the still clears, so it never shows double
       t += dt;
       for (var i = 0; i < launches.length; i++) launches[i].age += dt;
       var iz;

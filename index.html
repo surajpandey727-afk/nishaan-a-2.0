@@ -251,7 +251,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
 <div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" decoding="sync" style="object-fit:{{ c.thumbFit }}">
-<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
+<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.25s ease;"></canvas></sc-if>
 </div>
 <span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
 <span class="na-vp" style="font-size:16px">View project<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
@@ -385,7 +385,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);color:#231F20">
 <div style="position:relative;aspect-ratio:7/5;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" decoding="sync" style="object-fit:{{ c.thumbFit }}">
-<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
+<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.25s ease;"></canvas></sc-if>
 </div>
 <span style="font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.05;letter-spacing:-0.02em">{{ c.name }}</span>
 <span class="na-vp" style="font-size:16px">View project<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
@@ -415,7 +415,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
 <div style="position:relative;aspect-ratio:16/8;min-height:280px;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" decoding="sync" style="object-fit:{{ c.thumbFit }}">
-<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if>
+<sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.25s ease;"></canvas></sc-if>
 </div>
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <span style="font-size:clamp(32px,4.4vw,60px);font-weight:700;line-height:1;letter-spacing:-0.025em">{{ c.name }}</span>
@@ -439,7 +439,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-plate="{{ cs.plate }}" data-way="{{ cs.way }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
+<sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-plate="{{ cs.plate }}" data-way="{{ cs.way }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.25s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" tabindex="0" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.focus }}" onBlur="{{ car.blur }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" onKeyDown="{{ car.key }}" style="position:relative;width:100%;aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C;touch-action:pan-y;user-select:none;-webkit-user-select:none">
 <sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" data-fade="{{ sl.fade }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
@@ -837,7 +837,7 @@ class Component extends DCLogic {
 
   // Valuecent's case hero and its client thumbnails carry a live globe (assets/illustrations/valuecent-globe.js)
   // on a canvas over the still. The script loads only when such a canvas is shown; under reduced motion it
-  // never loads and the still stays. On the hero the globe fades in once the still has formed; every globe
+  // never loads and the still stays. On the hero the globe starts turning beneath the grains the moment the last one lands; every globe
   // pauses off screen and stops itself when its canvas leaves the page.
   _globeScan() {
     if (this._reduce) return;
@@ -845,7 +845,7 @@ class Component extends DCLogic {
     if (!cs.length) return;
     if (!this._globeLoad) this._globeLoad = new Promise((res, rej) => {
       const el = document.createElement('script');
-      el.src = 'assets/illustrations/valuecent-globe.js?v=4' + (this._globeN ? '&again=' + this._globeN : ''); el.async = true;
+      el.src = 'assets/illustrations/valuecent-globe.js?v=5' + (this._globeN ? '&again=' + this._globeN : ''); el.async = true;
       el.onload = res; el.onerror = rej; document.head.appendChild(el);
     });
     this._globeLoad.then(() => { if (window.NAGlobe) cs.forEach(c => { if (c.isConnected) window.NAGlobe.mount(c); }); }, () => { if (!this._globeLoad) return; this._globeLoad = null; this._globeN = (this._globeN || 0) + 1; if (this._globeN < 6) setTimeout(() => { if (!this._gone) this._globeScan(); }, 1000 * this._globeN * this._globeN); });
@@ -1088,7 +1088,7 @@ class Component extends DCLogic {
       if (still > 0) {
         try { paint(sec); } catch (e) { this._formStop(el); return; }
       } else {
-        if (!whole) whole = sec;
+        if (!whole) { whole = sec; el.setAttribute('data-form-state', 'melt'); }   // the live globe starts turning here, beneath
         const m = (sec - whole) / MELT; if (m >= 1) { this._formStop(el); return; }
         c.style.opacity = (1 - m).toFixed(3);
       }

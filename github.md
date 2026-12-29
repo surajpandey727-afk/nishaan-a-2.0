@@ -33,7 +33,7 @@ date: 2026-12-16 (Claude Code second refinement pass)
 
 ### Sync 2026-12-29 (CHUK and globe form like the logo)
 - CHUK's and Valuecent's case heroes gather from all over the frame like the hero logo (`way:'gather'`). Only Customer Research and AI Strategy still rise from the bottom.
-- Live globe (valuecent-globe.js v4): stands still for 1s while it fades in over the still picture, then eases into its turn, so two globes never show out of step.
+- Live globe (valuecent-globe.js v5): comes in beneath the grains the moment the last one lands (`data-form-state="melt"`) and is turning before they have cleared, easing up over 0.6s from the still's exact position so it never shows double. Elsewhere it fades in over 0.25s.
 
 ### Sync 2026-12-29 (services not clickable)
 - Home tabs: the services are one list, each below the last, at every width (no columns).
