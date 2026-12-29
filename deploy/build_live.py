@@ -30,8 +30,7 @@ wr('index.html', page)
 wr('404.html', '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | nishaan-a</title><meta http-equiv="refresh" content="0;url=/#/page-not-found/"></head><body style="margin:0;background:#FEFEEC;color:#231F20;font-family:sans-serif"><p style="padding:40px"><a href="/" style="color:#3E000C">nishaan-a</a></p></body></html>')
 wr('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>%s/</loc></url>\n</urlset>\n' % SITE)
-from PIL import Image
-Image.open(os.path.join(ROOT, 'public/brand/home_ox_180.png')).convert('RGBA').save(os.path.join(D, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+shutil.copy2(os.path.join(ROOT, 'public/brand/favicon.ico'), os.path.join(D, 'favicon.ico'))
 
 ORB = 'public/vendor/brand-orb-linkedin.html'
 # unsafe-eval: the page engine compiles its own template on load. No visitor input ever reaches it.

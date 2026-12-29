@@ -34,6 +34,7 @@ date: 2026-12-16 (Claude Code second refinement pass)
 ### Sync 2026-12-29 (live on nishaan-a.com)
 - 2.0 is live on nishaan-a.com (Vercel project `nishaan-a`). Build and release: `deploy/build_live.py`, `deploy/README.md`. The page is unchanged; the build adds the domain's share image, Search Console tag, security headers (strict CSP), redirects from real paths, 404, robots and sitemap.
 - The enquiry form has no backend: it opens the visitor's e-mail app.
+- Browser tab and phone icons are the nishaan-a logo, ivory on oxblood (`assets/build_icons.py`), in place of the "n" arch.
 
 ### Sync 2026-12-29 (CHUK and globe form like the logo)
 - CHUK's and Valuecent's case heroes gather from all over the frame like the hero logo (`way:'gather'`). Only Customer Research and AI Strategy still rise from the bottom.
