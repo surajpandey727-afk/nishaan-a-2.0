@@ -37,7 +37,7 @@ ORB = 'public/vendor/brand-orb-linkedin.html'
 CSP = "default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
 ORB_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
 h = lambda **k: [{'key': a.replace('_', '-'), 'value': b} for a, b in k.items()]
-common = h(Strict_Transport_Security='max-age=63072000', X_Content_Type_Options='nosniff', X_Frame_Options='SAMEORIGIN', Referrer_Policy='strict-origin-when-cross-origin',
+common = h(Strict_Transport_Security='max-age=63072000; includeSubDomains', X_Content_Type_Options='nosniff', X_Frame_Options='SAMEORIGIN', Referrer_Policy='strict-origin-when-cross-origin',
            Cross_Origin_Opener_Policy='same-origin', Permissions_Policy='camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()', Access_Control_Allow_Origin=SITE)
 routes = ['privacy', 'terms', 'clients', 'how-we-can-help'] + ['clients/' + s for s in ('chuk', 'valuecent', 'posh-gosh')] + ['how-we-can-help/' + s for s in ('growth-strategy', 'brand-strategy', 'customer-market-research', 'ai-strategy-adoption')]
 wr('../vercel.json', json.dumps({

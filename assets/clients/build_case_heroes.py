@@ -51,9 +51,21 @@ def carousel(n, W=2000):
     print(out.name, out.stat().st_size // 1024, 'KB', 'profile' if src.info.get('icc_profile') else 'no profile')
 
 
+def pint():
+    """Posh Gosh's outside picture (Downloads/PICK 2.png) at its full 1785x881, no crop or resize. Lossless WebP on a
+    3-level grid, so no pixel moves by more than 1/255 and the file is half the size."""
+    src = Image.open(SLIDES / 'PICK 2.png'); assert src.mode == 'RGB', src.mode
+    a = np.asarray(src, int); b = np.clip(np.round(a / 3) * 3, 0, 255).astype(np.uint8)
+    assert np.abs(b.astype(int) - a).max() <= 1
+    out = HERE.parent / 'illustrations' / 'web' / 'case-posh-gosh-pint.webp'
+    Image.fromarray(b).save(out, 'WEBP', lossless=True, quality=100, method=6)
+    print(out.name, src.size, out.stat().st_size // 1024, 'KB')
+
+
 if __name__ == '__main__':
     chuk()
     for n in (1, 28, 29):
         slide(n)
     for n in (3, 5, 6, 7, 8):
         carousel(n)
+    pint()

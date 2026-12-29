@@ -31,6 +31,11 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (Posh Gosh outside picture, security pass)
+- Posh Gosh thumbnail: the supplied beer glass at its full 1785x881 (case-posh-gosh-pint.webp, within 1/255 of the original); nothing inside the case changed
+- Posh Gosh carousel markers are centred under the picture
+- Privacy Policy now describes this site (no database, no analytics, enquiry opens the visitor's email app); LinkedIn link is noopener noreferrer; HSTS covers subdomains
+
 ### Sync 2026-12-29 (Posh Gosh: eight slides)
 - Posh Gosh carousel: five supplied pictures added at the places their file names give (3 cards, 5 bus, 6 to 8 box); the three existing ones hold 1, 2 and 4. The next picture is fetched while the current one shows, and the markers shrink to fit on phones.
 
