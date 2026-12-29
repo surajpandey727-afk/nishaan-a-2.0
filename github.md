@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (services not clickable)
+- How We Can Help: service titles and illustrations are plain, with no arrow and no link. The individual service pages still exist at their addresses, but nothing on the site leads to them now.
+
 ### Sync 2026-12-29 (one-line descriptors, testimonial format)
 - Home tabs: the descriptor runs on one line from 761px up (it wraps on phones), with its services beneath it in the same columns.
 - Growth and Brand Strategy form the way the hero logo does (`data-way="gather"`: grains drift in from all over the frame); the rest still rise from the bottom.
