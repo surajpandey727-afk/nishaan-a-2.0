@@ -8,6 +8,7 @@ here first, so the browser never has to crop into them:
             keeps every pixel of air above and below it.
   Posh Gosh brand-book slides 1, 28, 29 (A4 landscape, 3508x2481) -> posh-gosh-work-{1,28,29}.jpg
             Exported whole at 2000px wide for the parallax carousel, which shows each slide at its own shape.
+            Later set, numbered by their place in the carousel (Downloads/PoshGosh) -> posh-gosh-slide-{3,5,6,7,8}.webp
 
     python assets/clients/build_case_heroes.py [path/to/brand-book-slides-folder]
 """
@@ -41,7 +42,18 @@ def slide(n, W=2000):
     print(out.name, out_im.size)
 
 
+def carousel(n, W=2000):
+    """A supplied slide whose number is its place in the carousel, whole, at its own A4 shape."""
+    src = Image.open(next((SLIDES / 'PoshGosh').glob(f'PoshGosh Brand Book - Slide {n}*.jpg')))
+    assert src.mode == 'RGB', src.mode
+    out = HERE / f'posh-gosh-slide-{n}.webp'
+    src.resize((W, round(W * src.height / src.width)), Image.LANCZOS).save(out, 'WEBP', quality=72 if n == 3 else 86, method=6, use_sharp_yuv=True, icc_profile=src.info.get('icc_profile'))
+    print(out.name, out.stat().st_size // 1024, 'KB', 'profile' if src.info.get('icc_profile') else 'no profile')
+
+
 if __name__ == '__main__':
     chuk()
     for n in (1, 28, 29):
         slide(n)
+    for n in (3, 5, 6, 7, 8):
+        carousel(n)

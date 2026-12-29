@@ -31,6 +31,9 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (Posh Gosh: eight slides)
+- Posh Gosh carousel: five supplied pictures added at the places their file names give (3 cards, 5 bus, 6 to 8 box); the three existing ones hold 1, 2 and 4. The next picture is fetched while the current one shows, and the markers shrink to fit on phones.
+
 ### Sync 2026-12-29 (live on nishaan-a.com)
 - 2.0 is live on nishaan-a.com (Vercel project `nishaan-a`). Build and release: `deploy/build_live.py`, `deploy/README.md`. The page is unchanged; the build adds the domain's share image, Search Console tag, security headers (strict CSP), redirects from real paths, 404, robots and sitemap.
 - The enquiry form has no backend: it opens the visitor's e-mail app.

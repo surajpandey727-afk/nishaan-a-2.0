@@ -444,10 +444,10 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-plate="{{ cs.plate }}" data-way="{{ cs.way }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.25s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" tabindex="0" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.focus }}" onBlur="{{ car.blur }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" onKeyDown="{{ car.key }}" style="position:relative;width:100%;aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C;touch-action:pan-y;user-select:none;-webkit-user-select:none">
-<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" data-fade="{{ sl.fade }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
+<sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="8"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" data-fade="{{ sl.fade }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,14px)">
-<div style="display:flex;align-items:center;margin-left:-8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:28px;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.dop }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
+<div style="display:flex;flex:1 1 auto;min-width:0;align-items:center;margin:0 -8px"><sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="8"><button type="button" onClick="{{ sl.go }}" aria-label="{{ sl.dot }}" aria-current="{{ sl.cur }}" style="display:flex;flex:0 1 44px;min-width:0;align-items:center;height:36px;padding:0 8px;border:none;background:none;cursor:pointer"><span style="display:block;width:100%;height:2px;border-radius:2px;background:#3E000C;opacity:{{ sl.dop }};transition:opacity 0.4s ease;"></span></button></sc-for></div>
 </div>
 </sc-if>
 </div>
@@ -589,10 +589,16 @@ const CASES = [
     services:['brand-strategy','customer-market-research'] },
   { slug:'posh-gosh', name:'Posh Gosh', client:'Posh Gosh', sector:'Beerware & Glassware', tags:['D2C'], img:'assets/illustrations/web/case-posh-gosh-glass.webp', thumbBg:'#43020F', fx:'50%', fy:'38%',
     hero:'assets/clients/posh-gosh-work-1.webp', heroBg:'#2A1A0C', still:true,
+    // In order: the supplied files are numbered by their place in the carousel (3, 5, 6, 7, 8).
     slides:[
       { src:'assets/clients/posh-gosh-work-1.webp', alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”' },
       { src:'assets/clients/posh-gosh-work-28.webp', alt:'Three pint glasses wrapped in Posh Gosh stickers: Party Crew, the Posh Gosh bottle-cap badge and Good Beer Only' },
-      { src:'assets/clients/posh-gosh-work-29.webp', alt:'A skateboard deck carrying Posh Gosh stickers, among them Sink A Few, Party Crew and Good Beer Only' }],
+      { src:'assets/clients/posh-gosh-slide-3.webp', alt:'A stack of white textured Posh Gosh cards on burnt orange, with line drawings of a tumbler and a martini glass' },
+      { src:'assets/clients/posh-gosh-work-29.webp', alt:'A skateboard deck carrying Posh Gosh stickers, among them Sink A Few, Party Crew and Good Beer Only' },
+      { src:'assets/clients/posh-gosh-slide-5.webp', alt:'A red London double-decker bus with a black and white Posh Gosh banner reading “You make the moment, we make the glass”' },
+      { src:'assets/clients/posh-gosh-slide-6.webp', alt:'A Posh Gosh glass box seen from the corner: the round Posh Gosh logo above a clear window, with illustrated hands raising beer glasses' },
+      { src:'assets/clients/posh-gosh-slide-7.webp', alt:'The side of the Posh Gosh box, illustrated with a DJ playing to a crowd under stage lights' },
+      { src:'assets/clients/posh-gosh-slide-8.webp', alt:'The other side of the Posh Gosh box, illustrated with a pool party under the line “We make the glass, you make the moment”' }],
     alt:'Close-up of beer in a glass, the foam carrying the Posh Gosh wordmark and “Sink a Few”',
     metrics:[{v:'UK',l:'Market'},{v:'0 → 1',l:'Brand Build',count:true,hold:1,inline:true}],
     scope:['Consumer Research','Brand Naming','Positioning','Go-to-Market'],
@@ -1419,7 +1425,7 @@ class Component extends DCLogic {
         ft: cur ? 'translateX(0)' : prev ? 'translateX(' + (-100 * dir) + '%)' : 'translateX(' + (100 * dir) + '%)',
         sc: cur ? 'translateX(0)' : prev ? 'translateX(' + (50 * dir) + '%)' : 'translateX(' + (-50 * dir) + '%)',
         tr: cur || prev ? SLIDE_T : 'none', itr: cur || prev ? SLIDE_T : 'none',
-        load: j ? 'lazy' : 'eager', fade: j ? undefined : '', go: () => this._slideTo(j) }; }) };
+        load: cur || prev || j === (si + 1) % slides.length || j === s.slideIn ? 'eager' : 'lazy', fade: j ? undefined : '', go: () => this._slideTo(j) }; }) };
     // Card size = a case-page hero at this viewport: the full content width at 16:7 (never under 260px tall, 304px on phones).
     const vw = typeof document !== 'undefined' ? document.documentElement.clientWidth || s.w : s.w;
     const clampN = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
