@@ -32,6 +32,7 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - See AUDIT-premium-ux.md
 
 ### Sync 2026-12-29 (services not clickable)
+- Home tabs: the services are one list, each below the last, at every width (no columns).
 - Home tabs: less empty space around the pills (below: 78px to 34px at 1440; above: 63px to 37px).
 - How We Can Help: service titles and illustrations are plain, with no arrow and no link. The individual service pages still exist at their addresses, but nothing on the site leads to them now.
 

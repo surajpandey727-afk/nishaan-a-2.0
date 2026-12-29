@@ -95,8 +95,8 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 .na-tab{min-height:clamp(54px,15vw,64px);padding:7px 3px;font-size:clamp(12.5px,3.75vw,16px);line-height:1.25;letter-spacing:-.012em;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 /* no trace of a tap: no hover tint, no pointer, no spark (see offers.pick) */
 .na-tab:hover,.na-tab:active{background-color:transparent}.na-tab:hover:not([aria-selected="true"]){color:rgba(35,31,32,0.62)}.na-tab:focus:not(:focus-visible){outline:0}}
-/* Desktop: the services sit in columns of three at most. An even number splits evenly; five go three and two, three go two and one. */
-@media(min-width:761px){.na-tablist{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,3),auto);grid-auto-columns:minmax(0,max-content);justify-content:start;column-gap:clamp(40px,5vw,80px)}.na-tablist li{font-size:clamp(16px,1.25vw,18px)}}
+/* Desktop: the services are one list, each below the last, under a one-line descriptor. */
+@media(min-width:761px){.na-tablist{gap:0}.na-tablist li{font-size:clamp(16px,1.25vw,18px)}}
 @media(min-width:761px){.na-tabline{max-width:none;white-space:nowrap;font-size:clamp(17px,2.15vw,29px)}}
 /* Rolling figures: each digit is a reel that spins up through 0-9 and settles on its value once the card is on screen. */
 .na-reel{display:block;height:1.5em;overflow:hidden}
@@ -232,7 +232,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div class="na-tabpanels">
 <sc-for list="{{ offers }}" as="k" hint-placeholder-count="4"><div id="{{ k.pid }}" role="tabpanel" aria-labelledby="{{ k.bid }}" aria-hidden="{{ k.hid }}" tabindex="{{ k.pti }}" class="na-tabpanel" data-state="{{ k.state }}" style="--x:{{ k.x }};grid-template-columns:minmax(0,1fr);gap:{{ m.accGap }}">
 <p class="na-tabline">{{ k.line }}</p>
-<ul role="list" class="na-tablist" style="--rows:{{ k.rows }}">
+<ul role="list" class="na-tablist">
 <sc-for list="{{ k.items }}" as="it" hint-placeholder-count="5"><li style="--d:{{ it.d }}"><span class="na-bul" aria-hidden="true">⊹</span><span>{{ it.t }}</span></li></sc-for>
 </ul>
 </div></sc-for>
@@ -1371,7 +1371,7 @@ class Component extends DCLogic {
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
     const helpTab = s.helpTab;
     const offers = OFFERS.map((o, i) => { const on = helpTab === i; return { ...o, i0: i,
-      items: o.list.split(' · ').map((t, j) => ({ t, d: j })), rows: Math.ceil(o.list.split(' · ').length / 2),
+      items: o.list.split(' · ').map((t, j) => ({ t, d: j })),
       bid: 'offer-t-' + i, pid: 'offer-p-' + i, sel: on ? 'true' : 'false', ti: on ? '0' : '-1', pti: on ? '0' : undefined,
       hid: on ? undefined : 'true', state: on ? 'on' : 'off', x: on ? '0px' : (i < helpTab ? '-56px' : '56px'),
       pick: (e) => { if (this.state.helpTab === i) return; this.setState({ helpTab: i }); if (this.state.w > 760) this._burst(e.currentTarget); } }; });
