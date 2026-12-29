@@ -4,3 +4,6 @@ screenshots/
 .thumbnail
 Thumbs.db
 .DS_Store
+dist/
+.vercel
+.env*

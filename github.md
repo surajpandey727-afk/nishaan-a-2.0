@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (live on nishaan-a.com)
+- 2.0 is live on nishaan-a.com (Vercel project `nishaan-a`). Build and release: `deploy/build_live.py`, `deploy/README.md`. The page is unchanged; the build adds the domain's share image, Search Console tag, security headers (strict CSP), redirects from real paths, 404, robots and sitemap.
+- The enquiry form has no backend: it opens the visitor's e-mail app.
+
 ### Sync 2026-12-29 (CHUK and globe form like the logo)
 - CHUK's and Valuecent's case heroes gather from all over the frame like the hero logo (`way:'gather'`). Only Customer Research and AI Strategy still rise from the bottom.
 - Live globe (valuecent-globe.js v5): comes in beneath the grains the moment the last one lands (`data-form-state="melt"`) and is turning before they have cleared, easing up over 0.6s from the still's exact position so it never shows double. Elsewhere it fades in over 0.25s.
