@@ -31,6 +31,12 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (one-line descriptors, testimonial format)
+- Home tabs: the descriptor runs on one line from 761px up (it wraps on phones), with its services beneath it in the same columns.
+- Growth and Brand Strategy form the way the hero logo does (`data-way="gather"`: grains drift in from all over the frame); the rest still rise from the bottom.
+- Testimonials: Pranay and Neha are back to name, then "role, company"; Pradeep keeps three lines.
+- Work thumbnails load up front and paint with the page (`decoding="sync"`), so their background colour never shows alone while a loaded picture decodes.
+
 ### Sync 2026-12-29 (grains settle, no line; menu, footer, quadrant)
 - Grain forming: each grain is a chip of the picture and stays where it lands, so nothing is uncovered row by row and no line runs through it; a stall pauses the motion instead of skipping it. 1.45s in all.
 - Home tabs: three services split two and one. The phone quadrant shows no trace of a tap (no spark, hover tint or pointer) and is about 30% shorter.
