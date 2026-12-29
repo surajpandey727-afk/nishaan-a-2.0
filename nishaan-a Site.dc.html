@@ -87,12 +87,12 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 .na-tabpanel[data-state="on"] .na-tablist li{opacity:1;transform:none;transition:opacity .5s ease calc(.18s + var(--d) * 70ms),transform .6s cubic-bezier(.22,1,.36,1) calc(.18s + var(--d) * 70ms)}
 /* Phones: the four tabs are a quadrant. No outline, square corners; on the grey ground a fine plus sign grows from the centre to three
    quarters of the box each way, its tips fading out, and the selected pill floats inside its own quarter. */
-@media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:15px;padding:8px;border:0;border-radius:0}
+@media(max-width:760px){.na-tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:11px;padding:6px;border:0;border-radius:0}
 .na-tabbar::before,.na-tabbar::after{content:"";position:absolute;pointer-events:none;--ln:rgba(62,0,12,0.34);--fade:transparent,var(--ln) 14%,var(--ln) 86%,transparent}
 .na-tabbar::before{left:50%;top:12.5%;height:75%;width:1px;margin-left:-.5px;background:linear-gradient(to bottom,var(--fade))}
 .na-tabbar::after{top:50%;left:12.5%;width:75%;height:1px;margin-top:-.5px;background:linear-gradient(to right,var(--fade))}
 .na-tab,.na-tab:focus-visible{border-radius:0}
-.na-tab{min-height:80px;padding:12px 3px;font-size:clamp(12.5px,3.75vw,16px);line-height:1.3;letter-spacing:-.012em;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.na-tab{min-height:clamp(54px,15vw,64px);padding:7px 3px;font-size:clamp(12.5px,3.75vw,16px);line-height:1.25;letter-spacing:-.012em;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 /* no trace of a tap: no hover tint, no pointer, no spark (see offers.pick) */
 .na-tab:hover,.na-tab:active{background-color:transparent}.na-tab:hover:not([aria-selected="true"]){color:rgba(35,31,32,0.62)}.na-tab:focus:not(:focus-visible){outline:0}}
 /* Desktop: the services sit in columns of three at most. An even number splits evenly; five go three and two, three go two and one. */

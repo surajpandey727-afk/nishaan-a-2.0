@@ -33,7 +33,7 @@ date: 2026-12-16 (Claude Code second refinement pass)
 
 ### Sync 2026-12-29 (grains settle, no line; menu, footer, quadrant)
 - Grain forming: each grain is a chip of the picture and stays where it lands, so nothing is uncovered row by row and no line runs through it; a stall pauses the motion instead of skipping it. 1.45s in all.
-- Home tabs: three services split two and one. The phone quadrant shows no trace of a tap (no spark, hover tint or pointer).
+- Home tabs: three services split two and one. The phone quadrant shows no trace of a tap (no spark, hover tint or pointer) and is about 30% shorter.
 - Menu highlight and close button are oxblood again (#3E000C). Privacy and Terms in the footer are plain text, not links; the pages still exist at their addresses.
 
 ### Sync 2026-12-29 (fail-safe pictures, new artwork, quadrant, testimonials)
