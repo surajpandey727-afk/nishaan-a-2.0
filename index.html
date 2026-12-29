@@ -439,7 +439,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 </div>
 </section>
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-plate="{{ cs.plate }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
+<sc-if value="{{ cs.noSlides }}" hint-placeholder-val="{{ true }}"><div data-form="{{ cs.form }}" data-plate="{{ cs.plate }}" data-way="{{ cs.way }}" data-fx="{{ cs.fx }}" data-fy="{{ cs.fy }}" style="position:relative;width:100%;aspect-ratio:{{ cs.heroAr }};min-height:{{ cs.heroMin }};background:{{ cs.heroBg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cs.hero }}" alt="{{ cs.alt }}" fetchpriority="high" decoding="async" style="object-position:{{ cs.heroPos }}"><sc-if value="{{ cs.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.9s ease;"></canvas></sc-if></div></sc-if>
 <sc-if value="{{ cs.hasSlides }}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-roledescription="carousel" aria-label="{{ cs.name }} work" tabindex="0" onMouseEnter="{{ car.hold }}" onMouseLeave="{{ car.free }}" onFocus="{{ car.focus }}" onBlur="{{ car.blur }}" onPointerDown="{{ car.down }}" onPointerUp="{{ car.up }}" onKeyDown="{{ car.key }}" style="position:relative;width:100%;aspect-ratio:2000/1414;overflow:hidden;background:#2A1A0C;touch-action:pan-y;user-select:none;-webkit-user-select:none">
 <sc-for list="{{ car.slides }}" as="sl" hint-placeholder-count="3"><div role="group" aria-roledescription="slide" aria-label="{{ sl.label }}" aria-hidden="{{ sl.hid }}" data-fade="{{ sl.fade }}" style="position:absolute;inset:0;overflow:hidden;z-index:{{ sl.z }};transform:{{ sl.ft }};transition:{{ sl.tr }};"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ sl.src }}" alt="{{ sl.alt }}" draggable="false" loading="{{ sl.load }}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:{{ sl.sc }};transition:{{ sl.itr }};"></div></sc-for>
@@ -563,7 +563,7 @@ const CATS = OFFERS.map(o => { const slug = slugOf(o.name), a = ART[slug];
   return { slug, n: o.n, name: o.name, line: o.line, services: o.list.split(' · '), img: a.img, bg: a.bg, ratio:'4/3', fx: a.fx, fy: a.fy, alt: a.alt, fit: a.fit || 'cover', cases: a.cases, plate: a.plate, way: a.way }; });
 const CASES = [
   { slug:'chuk', name:'CHUK', client:'CHUK, by PAKKA', sector:'Compostable Tableware', tags:['B2B','B2C'], img:'assets/clients/chuk-plate-hero.webp', thumbBg:'#FCBD33', fx:'50%', fy:'48%',
-    hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33', plate:'assets/clients/chuk-plate-hero-plate.webp',
+    hero:'assets/clients/chuk-plate-hero.webp', heroBg:'#FCBD33', plate:'assets/clients/chuk-plate-hero-plate.webp', way:'gather',
     alt:'Illustration of a CHUK three-compartment compostable tray, embossed with the CHUK logo and “100% compostable”, on a yellow background',
     metrics:[{v:'$284K → $714K',l:'B2C Revenue',count:true},{v:'Over 150%',l:'YoY Growth',count:true}],
     quote:{ text:'nishaan-a helped us shape our B2C strategy and put it into action. The result has been significant growth for CHUK in the segment. What I appreciate most is how proactive they are. They bring us ideas and directions for the brand and often go beyond what we expect.',
@@ -574,7 +574,7 @@ const CASES = [
       {label:'Shift', text:'The B2B space was crowded, which resulted in lower margins for CHUK. So we set out to identify their actual buyer, across three cities, and what would justify a higher price. Willingness to pay rose sharply once functional and health-related quality criteria were met. That let the brand raise its prices instead of competing on cost, and shaped a distribution plan built around modern retail, market by market, with quick commerce as the interim channel while that presence grew.'},
       {label:'Outcome', text:'CHUK’s B2C revenue grew from roughly $284,000 to $714,000. PAKKA’s most recent public statements describe B2C as its fastest-growing channel, with continued growth expected ahead of B2B.'}],
     credit:'Fire & Waterr', services:['growth-strategy','customer-market-research'] },
-  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent-hero.webp', thumbBg:'#00193C', hero:'assets/illustrations/web/case-valuecent-hero.webp', plate:'assets/illustrations/web/case-valuecent-hero-plate.webp', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
+  { slug:'valuecent', name:'Valuecent', client:'Valuecent Consultancy', sector:'Cross-Border Professional Services', tags:['B2B'], img:'assets/illustrations/web/case-valuecent-hero.webp', thumbBg:'#00193C', hero:'assets/illustrations/web/case-valuecent-hero.webp', plate:'assets/illustrations/web/case-valuecent-hero-plate.webp', way:'gather', fx:'62%', fy:'46%', heroBg:'#00193C', globe:true,
     alt:'A dotted globe on a deep blue field, with corridors arcing from India to offices in the UK, Netherlands, US and UAE and lighter routes reaching markets worldwide',
     metrics:[],
     quote:{ text:'nishaan-a repositioned Valuecent and defined a category we can credibly own. Where one of our ideas would not hold up, they said so and offered a stronger option. Their challenge gave us a position that sets us apart. Working with them has been a great experience, and I would recommend nishaan-a to any firm that wants an honest read on where it stands and where it could go next.',
@@ -845,7 +845,7 @@ class Component extends DCLogic {
     if (!cs.length) return;
     if (!this._globeLoad) this._globeLoad = new Promise((res, rej) => {
       const el = document.createElement('script');
-      el.src = 'assets/illustrations/valuecent-globe.js?v=3' + (this._globeN ? '&again=' + this._globeN : ''); el.async = true;
+      el.src = 'assets/illustrations/valuecent-globe.js?v=4' + (this._globeN ? '&again=' + this._globeN : ''); el.async = true;
       el.onload = res; el.onerror = rej; document.head.appendChild(el);
     });
     this._globeLoad.then(() => { if (window.NAGlobe) cs.forEach(c => { if (c.isConnected) window.NAGlobe.mount(c); }); }, () => { if (!this._globeLoad) return; this._globeLoad = null; this._globeN = (this._globeN || 0) + 1; if (this._globeN < 6) setTimeout(() => { if (!this._gone) this._globeScan(); }, 1000 * this._globeN * this._globeN); });
@@ -928,7 +928,7 @@ class Component extends DCLogic {
   // Grain forming (CHUK's and Valuecent's case heroes, the How We Can Help illustrations): the first time a
   // [data-form] frame is on screen in a visit, its object (the plate, the globe, the symbol) rises out of the bottom
   // edge as a stream of grains in its own colours and builds from its base to its top, easing in with no overshoot,
-  // whole by 1.2s. Every grain travels one way: up. With data-way="gather" (Growth and Brand Strategy) it forms the way
+  // whole by 1.2s. Every grain travels one way: up. With data-way="gather" (CHUK, Valuecent, Growth and Brand Strategy) it forms the way
   // the hero logo does instead: grains scattered over the whole frame drift in from every side. The background is the real image the whole time and never moves:
   // a "plate" (the picture with the object painted out, alpha = the object's footprint) hides only the object.
   // Grains stay where they settle, each a tiny chip of the picture from that very spot, until together they ARE the
@@ -1364,7 +1364,7 @@ class Component extends DCLogic {
 
     const cats = CATS.map((c, i) => ({ ...c, href: catHref(c), i0: i, imgOrder: i % 2 ? 2 : 0, card: this._card('cat-' + c.slug) }));
     const cases = CASES.map((c, i) => ({ ...c, i0: i, n: idx(i), href: caseHref(c), credit: c.credit || '', subtitle: c.subtitle || '',
-      hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.plate ? '' : undefined, plate: c.plate,
+      hero: c.hero || c.img, heroAr: '16/7', heroMin: '260px', heroPos: c.heroPos || '50% 50%', heroBg: c.heroBg || '#3E000C', thumbBg: c.thumbBg || '#3E000C', thumbFit: c.thumbFit || 'cover', globe: !!c.globe, form: c.plate ? '' : undefined, plate: c.plate, way: c.way,
       logo: c.logo || '', hasLogo: !!c.logo, noLogo: !c.logo, hasSlides: !!c.slides, noSlides: !c.slides, hasMetrics: c.metrics.length > 0,
       hasQuote: !!c.quote, quote: c.quote || { text:'', name:'', role:'' }, qBg: c.heroBg || '#3E000C', ruleTop: c.quote ? 'clamp(30px,3.4vw,48px)' : '0', qInk: inkOn(c.heroBg || '#3E000C'),
       metrics: c.metrics.map(m => ({ ...m, chars: reels(m), inline: !!m.inline, said: m.inline ? m.v + ': ' + m.l : m.v, inl: ': ' + m.l, lDisp: m.inline ? 'none' : 'block', vMar: m.inline ? '-0.15em 0' : '-0.32em 0 -0.15em', lHid: m.inline ? 'true' : undefined })) }));

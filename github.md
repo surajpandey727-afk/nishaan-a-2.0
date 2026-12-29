@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (CHUK and globe form like the logo)
+- CHUK's and Valuecent's case heroes gather from all over the frame like the hero logo (`way:'gather'`). Only Customer Research and AI Strategy still rise from the bottom.
+- Live globe (valuecent-globe.js v4): stands still for 1s while it fades in over the still picture, then eases into its turn, so two globes never show out of step.
+
 ### Sync 2026-12-29 (services not clickable)
 - Home tabs: the services are one list, each below the last, at every width (no columns).
 - Home tabs: less empty space around the pills (below: 78px to 34px at 1440; above: 63px to 37px).

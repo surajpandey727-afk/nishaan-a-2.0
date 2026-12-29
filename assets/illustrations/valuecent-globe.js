@@ -156,6 +156,7 @@
       return ip[2];
     }
 
+    var HOLD = 1, RAMP = 1.4, shown = 0;             // seconds: stand still while fading in over the still, then ease into the turn
     var t = 0, last = 0, raf = 0, onScreen = true, started = false, nextLaunch = 1.2;
     var host = canvas.parentElement;
     function tick(now) {
@@ -166,6 +167,7 @@
         if (host && host.hasAttribute('data-form-state')) return loop();   // let the still finish forming first
         started = true; dt = 0;
       }
+      shown += dt; var go = Math.min(1, Math.max(0, (shown - HOLD) / RAMP)); dt *= go * go * (3 - 2 * go);   // a turning globe over a still one shows double
       t += dt;
       for (var i = 0; i < launches.length; i++) launches[i].age += dt;
       var iz;
