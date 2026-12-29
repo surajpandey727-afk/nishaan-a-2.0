@@ -92,8 +92,10 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 .na-tabbar::before{left:50%;top:12.5%;height:75%;width:1px;margin-left:-.5px;background:linear-gradient(to bottom,var(--fade))}
 .na-tabbar::after{top:50%;left:12.5%;width:75%;height:1px;margin-top:-.5px;background:linear-gradient(to right,var(--fade))}
 .na-tab,.na-tab:focus-visible{border-radius:0}
-.na-tab{min-height:80px;padding:12px 3px;font-size:clamp(12.5px,3.75vw,16px);line-height:1.3;letter-spacing:-.012em}}
-/* Desktop: the services sit in columns of three at most. An even number splits evenly; five go three and two. */
+.na-tab{min-height:80px;padding:12px 3px;font-size:clamp(12.5px,3.75vw,16px);line-height:1.3;letter-spacing:-.012em;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+/* no trace of a tap: no hover tint, no pointer, no spark (see offers.pick) */
+.na-tab:hover,.na-tab:active{background-color:transparent}.na-tab:hover:not([aria-selected="true"]){color:rgba(35,31,32,0.62)}.na-tab:focus:not(:focus-visible){outline:0}}
+/* Desktop: the services sit in columns of three at most. An even number splits evenly; five go three and two, three go two and one. */
 @media(min-width:761px){.na-tablist{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,3),auto);grid-auto-columns:minmax(0,max-content);justify-content:start;column-gap:clamp(20px,2.4vw,36px)}.na-tablist li{font-size:clamp(16px,1.25vw,18px)}}
 @media(min-width:761px) and (max-width:1080px){.na-tablist{column-gap:56px}.na-tabline{max-width:none}}
 /* Rolling figures: each digit is a reel that spins up through 0-9 and settles on its value once the card is on screen. */
@@ -130,12 +132,12 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <!-- SIDEBAR -->
 <div onClick="{{ closeNav }}" aria-hidden="true" style="position:fixed;inset:0;z-index:200;background:rgba(20,0,4,0.55);opacity:{{ navOverlayOpacity }};pointer-events:{{ navPE }};transition:opacity 0.4s ease;"></div>
 <nav id="site-sidebar" aria-label="Primary" style="position:fixed;top:0;right:0;bottom:0;z-index:201;width:420px;max-width:88vw;background:#FEFEEC;border-left:1px solid rgba(35,31,32,0.16);transform:{{ navTransform }};transition:transform 0.6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow-y:auto;padding:clamp(84px,9vw,104px) clamp(24px,3vw,40px) clamp(28px,3.4vw,44px)">
-<button onClick="{{ closeNav }}" aria-label="Close navigation" style="position:absolute;top:clamp(12px,1.6vw,18px);right:clamp(20px,4vw,48px);width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(35,31,32,0.22);background:none;color:#231F20;cursor:pointer;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#DB3D1D;color:#FEFEEC;border-color:#DB3D1D"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<button onClick="{{ closeNav }}" aria-label="Close navigation" style="position:absolute;top:clamp(12px,1.6vw,18px);right:clamp(20px,4vw,48px);width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(35,31,32,0.22);background:none;color:#231F20;cursor:pointer;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
 <div style="font-family:inherit;font-size:11px;color:rgba(35,31,32,0.63);letter-spacing:0.18em;margin-bottom:16px">MENU</div>
 <ul role="list" style="list-style:none;margin:0;padding:0;border-top:1px solid rgba(35,31,32,0.12)">
 <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
 <li>
-<sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" onClick="{{ n.onClick }}" aria-current="{{ n.cur }}" onMouseEnter="{{ n.row.enter }}" onMouseLeave="{{ n.row.leave }}" onFocus="{{ n.row.enter }}" onBlur="{{ n.row.leave }}" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};outline-offset:-2px" style-focus="outline:2px solid #3E000C"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:{{ n.row.flood }};background:#DB3D1D;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:{{ n.row.tc }};transition:color 0.4s ease;">{{ n.label }}</span><span style="display:flex;color:{{ n.row.ac }};transform:{{ n.row.nudge }};transition:color 0.4s ease,transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-if>
+<sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" onClick="{{ n.onClick }}" aria-current="{{ n.cur }}" onMouseEnter="{{ n.row.enter }}" onMouseLeave="{{ n.row.leave }}" onFocus="{{ n.row.enter }}" onBlur="{{ n.row.leave }}" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};outline-offset:-2px" style-focus="outline:2px solid #3E000C"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:{{ n.row.flood }};background:#3E000C;z-index:-1;transition:clip-path 0.55s cubic-bezier(.22,1,.36,1);"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:{{ n.row.tc }};transition:color 0.4s ease;">{{ n.label }}</span><span style="display:flex;color:{{ n.row.ac }};transform:{{ n.row.nudge }};transition:color 0.4s ease,transform 0.45s cubic-bezier(.22,1,.36,1);"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:20px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></sc-if>
 <sc-if value="{{ n.soon }}" hint-placeholder-val="{{ false }}"><div aria-disabled="true" style="position:relative;z-index:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-bottom:1px solid rgba(35,31,32,0.12);opacity:{{ nv.o }};transform:{{ nv.t }};transition:opacity 0.45s ease {{ n.delay }},transform 0.5s cubic-bezier(.22,1,.36,1) {{ n.delay }};cursor:default;user-select:none;pointer-events:none"><span aria-hidden="true" style="position:absolute;top:0;left:0;height:100%;width:100%;clip-path:inset(0 calc(100% - 4px) 0 0);background:rgba(35,31,32,0.18);z-index:-1;"></span><span style="font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15;letter-spacing:-0.015em;color:rgba(35,31,32,0.4)">{{ n.label }}<span class="na-sr"> (coming soon)</span></span><span aria-hidden="true" style="display:flex;align-items:center"><span style="font-family:inherit;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:999px;color:rgba(35,31,32,0.5);white-space:nowrap">Coming Soon</span></span></div></sc-if>
 </li>
 </sc-for>
@@ -178,8 +180,8 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="max-width:1180px;width:100%;margin:clamp(32px,3.6vw,52px) auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,28px)">
 <a href="#/" aria-label="nishaan-a, home" style="display:block"><img src="public/brand/logo_ivory_crop.webp" alt="" style="height:40px;width:auto;display:block"></a>
 <a href="https://www.linkedin.com/company/nishaan-a/" target="_blank" rel="noopener" aria-label="nishaan-a on LinkedIn (opens in a new tab)" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;opacity:0.9;transition:opacity 0.25s;" style-hover="opacity:1"><span style="display:block;width:36px;height:36px;border-radius:10px;overflow:hidden;line-height:0"><iframe src="public/vendor/brand-orb-linkedin.html" title="" aria-hidden="true" tabindex="-1" sandbox="allow-scripts" loading="lazy" style="display:block;width:56px;height:56px;border:0;background:#050608;transform:scale(0.6429);transform-origin:0 0;pointer-events:none;filter:brightness(2) saturate(1.15)"></iframe></span></a>
-<a href="#/privacy/" style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Privacy</a>
-<a href="#/terms/" style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.25s;" style-hover="color:#F7EFEC">Terms</a>
+<span style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;cursor:default">Privacy</span>
+<span style="display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.14em;text-transform:uppercase;cursor:default">Terms</span>
 <span style="font-family:inherit;font-size:14px;color:rgba(247,239,236,0.72);letter-spacing:0.06em">© 2026 nishaan-a. All rights reserved.</span>
 </div>
 </div>
@@ -926,11 +928,11 @@ class Component extends DCLogic {
   // Grain forming (CHUK's and Valuecent's case heroes, the How We Can Help illustrations): the first time a
   // [data-form] frame is on screen in a visit, its object (the plate, the globe, the symbol) rises out of the bottom
   // edge as a stream of grains in its own colours and builds from its base to its top, easing in with no overshoot,
-  // whole by 1.3s. Every grain travels one way: up. The background is the real image the whole time and never moves:
-  // a "plate" (the picture with the object painted out, alpha = the object's footprint, made by
-  // assets/illustrations/build_plates.py) hides only the object, and each cell a grain lands on lifts the plate
-  // there, so the real object shows through underneath. When the last grain lands the plate is gone and the overlay
-  // is simply removed: nothing is swapped or crossfaded, so there is no blink. Once per screen per visit.
+  // whole by 1.2s. Every grain travels one way: up. The background is the real image the whole time and never moves:
+  // a "plate" (the picture with the object painted out, alpha = the object's footprint) hides only the object.
+  // Grains stay where they settle, each a tiny chip of the picture from that very spot, until together they ARE the
+  // picture. Nothing is uncovered row by row, so no edge or line ever runs through it; only when every grain is home
+  // does the overlay melt off the identical picture beneath (0.28s), which cannot be seen. Once per screen per visit.
   // The picture always wins: once it has loaded it waits at most 1.2s for its plate, the overlay is taken away on a
   // timer even if the animation is starved, and any error, or reduced motion, shows it as it is.
   _formScan() {
@@ -1008,34 +1010,34 @@ class Component extends DCLogic {
     const r = el.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
     const iw = img.naturalWidth, ih = img.naturalHeight;
     if (W < 8 || H < 8 || iw < 2 || ih < 2 || plate.naturalWidth < 2) return false;
-    // One grain per cell; cells grow on big frames so no frame moves more than ~42k grains.
-    const cell = Math.max(2, Math.ceil(Math.sqrt(W * H / 42000))), cw = Math.ceil(W / cell), ch = Math.ceil(H / cell);
     // Where the picture sits in its frame (object-fit and object-position as the browser lays it out).
     const st = getComputedStyle(img), sc = st.objectFit === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih);
     const dw = iw * sc, dh = ih * sc, pos = (st.objectPosition || '50% 50%').split(' ');
     const at = (v, free) => { const n = parseFloat(v); return isNaN(n) ? free / 2 : /%$/.test(v) ? free * n / 100 : n; };
     const ox = at(pos[0] || '50%', W - dw), oy = at(pos[1] || '50%', H - dh);
-    // Per cell: the picture's colour there, and whether the plate (the object's footprint) covers it.
-    const off = document.createElement('canvas'); off.width = cw; off.height = ch;
-    const octx = off.getContext('2d', { willReadFrequently: true }); octx.imageSmoothingQuality = 'high';
-    let col, foot;
-    try {
-      octx.drawImage(img, ox / cell, oy / cell, dw / cell, dh / cell); col = new Uint32Array(octx.getImageData(0, 0, cw, ch).data.buffer.slice(0));
-      octx.clearRect(0, 0, cw, ch); octx.drawImage(plate, ox / cell, oy / cell, dw / cell, dh / cell); foot = octx.getImageData(0, 0, cw, ch).data;
-    } catch (e) { return false; }
-    const ids = []; for (let i = 0; i < cw * ch; i++) if (foot[i * 4 + 3] > 6) ids.push(i);
+    // One grain per cell the plate (the object's footprint) covers, as fine as the budget allows: 2px cells unless the
+    // object needs more than 64k of them. pic = the picture at frame size, which the grains are cut from.
+    let cell = 1, cw, ch, foot, ids, pic;
+    const off = document.createElement('canvas');
+    do {
+      cell++; cw = Math.ceil(W / cell); ch = Math.ceil(H / cell); off.width = cw; off.height = ch;
+      const octx = off.getContext('2d', { willReadFrequently: true }); octx.imageSmoothingQuality = 'high';
+      try {
+        octx.drawImage(plate, ox / cell, oy / cell, dw / cell, dh / cell); foot = octx.getImageData(0, 0, cw, ch).data;
+        ids = []; for (let i = 0; i < cw * ch; i++) if (foot[i * 4 + 3] > 6) ids.push(i);
+      } catch (e) { return false; }
+    } while (ids.length > 64000 && cell < 8);
     if (!ids.length) return false;
+    try {
+      off.width = W; off.height = H; const octx = off.getContext('2d'); octx.imageSmoothingQuality = 'high';
+      octx.drawImage(img, ox, oy, dw, dh); pic = new Uint32Array(octx.getImageData(0, 0, W, H).data.buffer);
+    } catch (e) { return false; }
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     c.setAttribute('data-grain', ''); c.setAttribute('aria-hidden', 'true');
     const ctx = c.getContext('2d'); if (!ctx) return false;
-    // hold = which cells still hide the object (one pixel per cell, scaled up softly)
-    const hold = document.createElement('canvas'); hold.width = cw; hold.height = ch;
-    const hctx = hold.getContext('2d'), hd = hctx.createImageData(cw, ch);
-    for (const i of ids) hd.data[i * 4 + 3] = 255;
-    hctx.putImageData(hd, 0, 0);
     const gc = document.createElement('canvas'); gc.width = W; gc.height = H;
-    const gctx = gc.getContext('2d'), frame = gctx.createImageData(W, H), buf = new Uint32Array(frame.data.buffer);
+    const gctx = gc.getContext('2d'), frame = gctx.createImageData(W, H), buf = new Uint32Array(frame.data.buffer), home = new Uint32Array(W * H);   // home = grains already in place
     const n = ids.length, sx = new Float32Array(n), sy = new Float32Array(n), lag = new Float32Array(n), ph = new Float32Array(n), left = new Uint8Array(n).fill(1);
     // Every grain starts below the bottom edge, under its own place (long slow folds bend the stream, a little scatter
     // softens it), and rises. The base of the object fills first, its top last.
@@ -1045,46 +1047,52 @@ class Component extends DCLogic {
       const i = ids[k], tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell, up = (base - ty) / span;
       sx[k] = tx + W * 0.07 * Math.sin(ty / H * 4.6 + p1) + W * 0.04 * Math.sin(tx / W * 7 + p2) + (Math.random() - 0.5) * W * 0.05;
       sy[k] = H + cell + (0.04 + 0.3 * Math.random()) * H;
-      lag[k] = 0.4 * (0.72 * up + 0.28 * Math.random()); ph[k] = Math.random() * 6.283;
+      lag[k] = 0.36 * (0.5 * up + 0.5 * Math.random()); ph[k] = Math.random() * 6.283;   // wide scatter: no row ever lands together
     }
-    const g = Math.max(1, cell - 1), amp = Math.min(36, W * 0.03), TRAVEL = 0.9;
-    const block = (x, y, v) => {
-      const x0 = Math.max(0, x | 0), y0 = Math.max(0, y | 0), x1 = Math.min(W, (x | 0) + g), y1 = Math.min(H, (y | 0) + g);
-      for (let yy = y0; yy < y1; yy++) { const row = yy * W; for (let xx = x0; xx < x1; xx++) buf[row + xx] = v; }
+    const amp = Math.min(36, W * 0.03), TRAVEL = 0.84, MELT = 0.28, ground = getComputedStyle(el).backgroundColor;
+    const chip = (to, x, y, tx, ty) => {        // lay the picture's cell (tx, ty) down at (x, y)
+      const X = Math.floor(x), Y = Math.floor(y), w = Math.min(cell, W - tx), h = Math.min(cell, H - ty);
+      for (let r = 0; r < h; r++) {
+        const yy = Y + r; if (yy < 0 || yy >= H) continue;
+        for (let q = 0; q < w; q++) { const xx = X + q; if (xx >= 0 && xx < W) to[yy * W + xx] = pic[(ty + r) * W + tx + q]; }
+      }
     };
-    let t0 = 0, still = n;
+    let prev = 0, sec = 0, still = n, whole = 0;
     const paint = (sec) => {
-      buf.fill(0);
-      let landed = false; const wob = sec * 1.4;
+      buf.set(home); const wob = sec * 1.4;
       for (let k = 0; k < n; k++) {
         if (!left[k]) continue;
         const i = ids[k], tx = (i % cw) * cell, ty = ((i / cw) | 0) * cell;
         const t = Math.min(1, Math.max(0, (sec - lag[k]) / TRAVEL));
-        if (t >= 1) { left[k] = 0; still--; hd.data[i * 4 + 3] = 0; landed = true; continue; }
+        if (t >= 1) { left[k] = 0; still--; chip(home, tx, ty, tx, ty); chip(buf, tx, ty, tx, ty); continue; }
         const e = 1 - Math.pow(1 - t, 2.4), a = (1 - e) * amp;   // a rise that slows into place, no overshoot
-        block(sx[k] + (tx - sx[k]) * e + Math.sin(ph[k] + wob + ty * 0.012) * a,
-              sy[k] + (ty - sy[k]) * e, col[i]);
+        chip(buf, sx[k] + (tx - sx[k]) * e + Math.sin(ph[k] + wob + ty * 0.012) * a, sy[k] + (ty - sy[k]) * e, tx, ty);
       }
-      if (landed) hctx.putImageData(hd, 0, 0);
       gctx.putImageData(frame, 0, 0);
       ctx.globalCompositeOperation = 'copy'; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(plate, ox * dpr, oy * dpr, dw * dpr, dh * dpr);
-      ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(hold, 0, 0, cw * cell * dpr, ch * cell * dpr);
-      ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false; ctx.globalAlpha = Math.min(1, sec / 0.18);
-      ctx.drawImage(gc, 0, 0, W * dpr, H * dpr); ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(gc, 0, 0, W * dpr, H * dpr);
+      // the picture's own background eases in from the frame's flat colour instead of snapping on
+      const veil = 1 - Math.min(1, sec / 0.3); if (veil > 0) { ctx.globalAlpha = veil; ctx.fillStyle = ground; ctx.fillRect(0, 0, c.width, c.height); ctx.globalAlpha = 1; }
     };
     const step = (now) => {
       if (el._fc !== c) return;
-      if (!t0) t0 = now;
-      try { paint((now - t0) / 1000); } catch (e) { this._formStop(el); return; }
-      if (still > 0) { el._fr = requestAnimationFrame(step); return; }
-      this._formStop(el);                      // the plate is all lifted: the overlay is empty, take it away
+      if (prev) sec += Math.min(0.1, (now - prev) / 1000);   // a stall pauses the grains, it never makes them jump
+      prev = now;
+      if (still > 0) {
+        try { paint(sec); } catch (e) { this._formStop(el); return; }
+      } else {
+        if (!whole) whole = sec;
+        const m = (sec - whole) / MELT; if (m >= 1) { this._formStop(el); return; }
+        c.style.opacity = (1 - m).toFixed(3);
+      }
+      el._fr = requestAnimationFrame(step);
     };
     paint(0);                                  // object hidden before the picture is shown, so it never flashes
     el.appendChild(c); el._fc = c;
     el.setAttribute('data-form-state', 'run');
     el._fr = requestAnimationFrame(step);
-    el._ft = setTimeout(() => { if (el._fc === c) this._formStop(el); }, 2600);   // starved of frames: show the picture
+    el._ft = setTimeout(() => { if (el._fc === c) this._formStop(el); }, 6000);   // starved of frames: show the picture
     return true;
   }
 
@@ -1357,10 +1365,10 @@ class Component extends DCLogic {
     const helpRows = cats.map((c, i) => ({ ...c, i0: i, row: this._row('help-' + c.slug, false) }));
     const helpTab = s.helpTab;
     const offers = OFFERS.map((o, i) => { const on = helpTab === i; return { ...o, i0: i,
-      items: o.list.split(' · ').map((t, j) => ({ t, d: j })), rows: (n => n <= 3 ? n : Math.ceil(n / 2))(o.list.split(' · ').length),
+      items: o.list.split(' · ').map((t, j) => ({ t, d: j })), rows: Math.ceil(o.list.split(' · ').length / 2),
       bid: 'offer-t-' + i, pid: 'offer-p-' + i, sel: on ? 'true' : 'false', ti: on ? '0' : '-1', pti: on ? '0' : undefined,
       hid: on ? undefined : 'true', state: on ? 'on' : 'off', x: on ? '0px' : (i < helpTab ? '-56px' : '56px'),
-      pick: (e) => { if (this.state.helpTab === i) return; this.setState({ helpTab: i }); this._burst(e.currentTarget); } }; });
+      pick: (e) => { if (this.state.helpTab === i) return; this.setState({ helpTab: i }); if (this.state.w > 760) this._burst(e.currentTarget); } }; });
     const tabKey = (e) => {
       const n = OFFERS.length, cur = this.state.helpTab;
       const to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (cur + 1) % n : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (cur - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;

@@ -31,6 +31,11 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-29 (grains settle, no line; menu, footer, quadrant)
+- Grain forming: each grain is a chip of the picture and stays where it lands, so nothing is uncovered row by row and no line runs through it; a stall pauses the motion instead of skipping it. 1.45s in all.
+- Home tabs: three services split two and one. The phone quadrant shows no trace of a tap (no spark, hover tint or pointer).
+- Menu highlight and close button are oxblood again (#3E000C). Privacy and Terms in the footer are plain text, not links; the pages still exist at their addresses.
+
 ### Sync 2026-12-29 (fail-safe pictures, new artwork, quadrant, testimonials)
 - Pictures: every image is retried under a fresh address until it lands (`_picScan`), stays invisible on its own colour until then, and is retried at once on reconnect or return to the tab. Other pages' pictures are fetched quietly after the first screen. Plates, the globe script and the hero mark retry too; no animation can hide a picture that has loaded.
 - React is served from `public/vendor/` (same files and hashes as before); unpkg is now only the fallback.
