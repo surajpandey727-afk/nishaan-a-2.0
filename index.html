@@ -75,7 +75,7 @@ canvas[data-grain]{position:absolute;inset:0;width:100%;height:100%;pointer-even
 @media(hover:hover){.na-tab:hover{color:#3E000C;background-color:rgba(62,0,12,0.06)}}
 .na-tab[aria-selected="true"]{color:#FEFEEC;background-color:transparent;cursor:default}
 .na-tab:focus-visible{outline:2px solid #3E000C;outline-offset:2px;border-radius:13px}
-.na-tabpanels{display:grid;padding-top:clamp(44px,5.4vw,80px);transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+.na-tabpanels{display:grid;padding-top:clamp(26px,2.4vw,34px);transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
 .na-tabpanel{grid-area:1/1;align-self:start;display:grid;align-items:start;align-content:start;padding:0 clamp(4px,1.6vw,24px);opacity:0;visibility:hidden;transform:translateX(var(--x));filter:blur(6px);transition:opacity .4s ease,transform .62s cubic-bezier(.22,1,.36,1),filter .5s ease,visibility 0s linear .62s}
 .na-tabpanel[data-state="on"]{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .55s ease .08s,transform .7s cubic-bezier(.22,1,.36,1) .04s,filter .55s ease .04s,visibility 0s}
 .na-tabpanel:focus-visible{outline:2px solid #3E000C;outline-offset:12px}
@@ -223,7 +223,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
 <h2 data-rv="h" style="margin:0 0 clamp(14px,1.6vw,20px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20"><a href="#/how-we-can-help/" style="color:inherit;text-decoration:none;transition:color 0.3s ease;" style-hover="color:#3E000C">How We Can Help</a></h2>
-<p data-rv="b" style="margin:0 0 clamp(36px,4.4vw,64px);font-size:clamp(17px,1.6vw,22px);line-height:1.55;color:rgba(35,31,32,0.86)">Commission one service or combine several</p>
+<p data-rv="b" style="margin:0 0 clamp(26px,2.6vw,38px);font-size:clamp(17px,1.6vw,22px);line-height:1.55;color:rgba(35,31,32,0.86)">Commission one service or combine several</p>
 <div data-rv="r" class="na-tabs">
 <div role="tablist" aria-label="Services" data-tabbar="" class="na-tabbar" onKeyDown="{{ tabKey }}">
 <span aria-hidden="true" data-tabpill="" class="na-tabpill"></span>
