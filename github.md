@@ -36,7 +36,7 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - React is served from `public/vendor/` (same files and hashes as before); unpkg is now only the fallback.
 - How We Can Help artwork replaced with the 2026-12-29 set (`<name>-v2-*`, `build_offers.py`; vectors in `offers-src/2026-12-29/`).
 - Grain forming runs one way: up from the bottom edge, base first, whole by about 1.3s. The hero logo is unchanged.
-- Home tabs: on phones a quadrant with a centred plus at 3/4 length and no outline; on desktop the services sit in balanced columns, three at most.
+- Home tabs: on phones a quadrant with a centred plus at 3/4 length, square corners and no outline; on desktop the services sit in balanced columns, three at most.
 - Testimonials: square corners; name, role and company on separate lines. Posh Gosh reveal 0.4s in all.
 
 ### Sync 2026-12-18 (Posh Gosh reveal)
