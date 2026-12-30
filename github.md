@@ -31,6 +31,10 @@ date: 2026-12-16 (Claude Code second refinement pass)
 - No blur, neutral shadows, clip-path row flood, illustrations ~20 MB -> ~0.8 MB
 - See AUDIT-premium-ux.md
 
+### Sync 2026-12-30 (one-line headers on phones, Safari width)
+- Page titles, service names, the home How We Can Help title and the Privacy/Terms subheads stay on one line up to 932px wide (data-fit; size follows the length of the words). Desktop unchanged
+- Work page pictures no longer run past the screen in Safari (min-height was turned into width through aspect-ratio)
+
 ### Sync 2026-12-29 (Posh Gosh outside picture, security pass)
 - Posh Gosh thumbnail: the supplied beer glass at its full 1785x881 (case-posh-gosh-pint.webp, within 1/255 of the original); nothing inside the case changed
 - Posh Gosh carousel markers are centred under the picture

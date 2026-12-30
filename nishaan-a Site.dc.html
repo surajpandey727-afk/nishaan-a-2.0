@@ -49,6 +49,11 @@ a:hover{color:#3E000C}
 /* Illustrations: the finished image is the resting state. On case-study and offering pages it forms once
    (soft radial reveal from a per-image origin), then stays still. Thumbnails do not animate on their own. */
 @property --r{syntax:'<percentage>';inherits:false;initial-value:160%}
+/* Headers stay on one line on phones and small tablets: each is as large as its usual size, or as large as its
+   words allow. --n is how wide the text is in ems, taken from the widest font a visitor may be given. */
+@media(max-width:932px){[data-fit]{white-space:nowrap;font-size:min(var(--fs),calc((100vw - max(48px,12vw))/var(--n)))!important}
+[data-fit="page"]{--fs:clamp(44px,7vw,96px);--n:9.3}[data-fit="page-m"]{--fs:clamp(44px,7vw,96px);--n:10.4}[data-fit="page-l"]{--fs:clamp(44px,7vw,96px);--n:13.4}
+[data-fit="list"]{--fs:clamp(26px,3.2vw,42px);--n:13.7}[data-fit="sec"]{--fs:clamp(30px,4vw,48px);--n:8.9}[data-fit="sub"]{--fs:clamp(20px,2.2vw,28px);--n:15.9}}
 .na-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* Tilt: only the figure cards inside case pages. A gentle lean that follows the pointer softly, a faint glare,
    no shadow. Work thumbnails stay still. Touch and reduced motion: flat. */
@@ -224,7 +229,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <section id="help" style="padding:0 0 clamp(18px,2.1vw,30px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <hr aria-hidden="true" style="margin:0 0 clamp(28px,3.5vw,52px);border:0;border-top:1px solid rgba(35,31,32,0.16)">
-<h2 data-rv="h" style="margin:0 0 clamp(14px,1.6vw,20px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20"><a href="#/how-we-can-help/" style="color:inherit;text-decoration:none;transition:color 0.3s ease;" style-hover="color:#3E000C">How We Can Help</a></h2>
+<h2 data-fit="sec" data-rv="h" style="margin:0 0 clamp(14px,1.6vw,20px);font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-0.01em;color:#231F20"><a href="#/how-we-can-help/" style="color:inherit;text-decoration:none;transition:color 0.3s ease;" style-hover="color:#3E000C">How We Can Help</a></h2>
 <p data-rv="b" style="margin:0 0 clamp(26px,2.6vw,38px);font-size:clamp(17px,1.6vw,22px);line-height:1.55;color:rgba(35,31,32,0.86)">Commission one service or combine several</p>
 <div data-rv="r" class="na-tabs">
 <div role="tablist" aria-label="Services" data-tabbar="" class="na-tabbar" onKeyDown="{{ tabKey }}">
@@ -328,7 +333,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div data-screen-label="How We Can Help">
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(36px,4.4vw,64px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">How We Can Help</h1>
+<h1 data-fit="page" data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">How We Can Help</h1>
 </div>
 </section>
 <section style="padding:0 0 clamp(33px,4.05vw,54px)">
@@ -338,7 +343,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div class="na-help-art" data-form="" data-plate="{{ k.plate }}" data-way="{{ k.way }}" data-fx="{{ k.fx }}" data-fy="{{ k.fy }}" style="display:block;position:relative;aspect-ratio:{{ k.ratio }};height:100%;background:{{ k.bg }};overflow:hidden;order:{{ k.imgOrder }}"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ k.img }}" sizes="(max-width: 860px) 90vw, 560px" alt="" decoding="async"></div>
 <div style="display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,2.6vw,34px)">
 <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)">
-<h2 style="margin:0;padding-bottom:6px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20">{{ k.name }}</h2>
+<h2 data-fit="list" style="margin:0;padding-bottom:6px;font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;color:#231F20">{{ k.name }}</h2>
 <p style="margin:0;max-width:460px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:#231F20;text-wrap:balance">{{ k.line }}</p>
 </div>
 <ul style="list-style:none;margin:0;padding:0">
@@ -357,7 +362,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <article data-screen-label="Service category">
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(36px,4.4vw,64px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
+<h1 data-fit="{{ cat.fit }}" data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ cat.name }}</h1>
 </div>
 </section>
 <div data-form="" data-plate="{{ cat.plate }}" data-way="{{ cat.way }}" data-fx="{{ cat.fx }}" data-fy="{{ cat.fy }}" style="position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/7;min-height:240px;background:{{ cat.bg }};overflow:hidden"><img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ cat.img }}" sizes="(max-width: 1300px) 92vw, 1180px" alt="{{ cat.alt }}" fetchpriority="high" decoding="async" style="object-fit:{{ cat.fit }}"></div>
@@ -411,11 +416,11 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <div data-screen-label="Work">
 <section style="padding:clamp(8px,1.08vw,14px) 0 clamp(33px,4.05vw,54px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
-<h1 data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
+<h1 data-fit="page" data-rv="h" style="margin:0 0 clamp(24px,3vw,40px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Our Clients in Action</h1>
 <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);color:#231F20">
-<div style="position:relative;aspect-ratio:16/8;min-height:280px;background:{{ c.thumbBg }};overflow:hidden">
+<div style="position:relative;width:100%;aspect-ratio:16/8;min-height:280px;background:{{ c.thumbBg }};overflow:hidden">
 <img class="na-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" srcset="{{ c.img }}" alt="" decoding="sync" style="object-fit:{{ c.thumbFit }}">
 <sc-if value="{{ c.globe }}" hint-placeholder-val="{{ false }}"><canvas data-globe="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.25s ease;"></canvas></sc-if>
 </div>
@@ -500,10 +505,10 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <article data-screen-label="Legal" style="padding:clamp(8px,1.08vw,14px) 0 clamp(44px,5.4vw,72px)">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px)">
 <div style="max-width:780px">
-<h1 style="margin:0 0 clamp(12px,1.4vw,18px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ legal.title }}</h1>
+<h1 data-fit="page" style="margin:0 0 clamp(12px,1.4vw,18px);font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">{{ legal.title }}</h1>
 <sc-for list="{{ legal.blocks }}" as="b" hint-placeholder-count="8">
 <sc-if value="{{ b.meta }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 clamp(18px,2vw,26px);font-family:inherit;font-size:12px;letter-spacing:0.08em;color:rgba(35,31,32,0.68)">{{ b.text }}</p></sc-if>
-<sc-if value="{{ b.h2 }}" hint-placeholder-val="{{ false }}"><h2 style="margin:clamp(24px,2.8vw,36px) 0 10px;font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ b.text }}</h2></sc-if>
+<sc-if value="{{ b.h2 }}" hint-placeholder-val="{{ false }}"><h2 data-fit="sub" style="margin:clamp(24px,2.8vw,36px) 0 10px;font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">{{ b.text }}</h2></sc-if>
 <sc-if value="{{ b.h3 }}" hint-placeholder-val="{{ false }}"><h3 style="margin:clamp(16px,1.8vw,22px) 0 6px;font-size:clamp(16px,1.4vw,19px);font-weight:700;line-height:1.25">{{ b.text }}</h3></sc-if>
 <sc-if value="{{ b.p }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 14px;font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:{{ b.color }};text-wrap:pretty">{{ b.text }}</p></sc-if>
 </sc-for>
@@ -516,7 +521,7 @@ a:hover .na-vp,a:focus-visible .na-vp{color:#3E000C;text-decoration-color:curren
 <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ false }}">
 <section data-screen-label="Perspectives" style="padding:clamp(8px,1.08vw,14px) 0 clamp(44px,5.4vw,72px);min-height:60vh">
 <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px)">
-<h1 data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Perspectives</h1>
+<h1 data-fit="page" data-rv="h" style="margin:0;font-size:clamp(44px,7vw,96px);line-height:0.98;font-weight:700;letter-spacing:-0.03em">Perspectives</h1>
 <span data-rv="b" style="align-self:flex-start;font-family:inherit;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3E000C;border:1px solid #3E000C;border-radius:999px;padding:8px 16px">Coming Soon</span>
 <p data-rv="b" style="margin:clamp(12px,1.6vw,20px) 0 0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:rgba(35,31,32,0.72)">In the meantime, the work speaks for itself.</p>
 <div data-rv="b" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(8px,1vw,14px)"><a href="#/clients/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">Work<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#help" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #231F20;border-radius:999px;font-size:15px;font-weight:500;color:#231F20;transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease;" style-hover="background:#3E000C;color:#FEFEEC;border-color:#3E000C">How We Can Help<svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;font-size:16px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
@@ -1400,7 +1405,7 @@ class Component extends DCLogic {
     const lg = isLegal ? LEGAL[p[0]] : null, lgLast = lg ? lg.blocks.length - 1 : -1;
     const legal = lg ? { title: lg.title, blocks: lg.blocks.map(([t, text], j) => ({ text, meta: t === 'p' && j === 0, h2: t === 'h2', h3: t === 'h3', p: t === 'p' && j > 0, color: j === lgLast ? 'rgba(35,31,32,0.63)' : 'rgba(35,31,32,0.86)' })) } : { title: '', blocks: [] };
 
-    const cat = curCat ? { ...curCat,
+    const cat = curCat ? { ...curCat, fit: { 'customer-market-research':'page-l', 'ai-strategy-adoption':'page-m' }[curCat.slug] || 'page',
       svcBlocks: curCat.services.map((name, j) => ({ name, i: idx(j), i0: j, id: name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-') })),
       caseCards: curCat.cases.map((sl, j) => ({ ...cases.find(x => x.slug === sl), j })),
       hasCases: curCat.cases.length > 0,
